@@ -1,45 +1,28 @@
 {
-  "updated_at": "2026-12-04T14:32:15Z",
-  "total_articles": 15,
-  "market_pulse_note": "Tổng hợp 15 tín hiệu mới (8 tin thị trường việc làm) trên 4 lĩnh vực xoay quanh Robotics, Cơ khí, ABB, Tuyển dụng, Power Electronics; tiêu điểm là \"Tuyển dụng Kỹ sư Giải pháp Cơ khí Robotics tại ABB Khu Công nghệ cao TP.HCM\".",
+  "updated_at": "2026-12-04T14:41:15Z",
+  "total_articles": 22,
+  "market_pulse_note": "Tổng hợp 22 tín hiệu mới (12 tin thị trường việc làm) trên 5 lĩnh vực xoay quanh Power Electronics, Smart Grid, Transformer, Embedded, PCB; tiêu điểm là \"Tuyển dụng Kỹ sư Trưởng Điện - Máy biến áp tại GE Vernova Hải Phòng\".",
   "articles": [
     {
-      "title": "Tuyển dụng Kỹ sư Giải pháp Cơ khí Robotics tại ABB Khu Công nghệ cao TP.HCM",
-      "summary": "Tập đoàn ABB đang tuyển dụng vị trí Kỹ sư Giải pháp Cơ khí cho xưởng robotics tại Khu Công nghệ cao Quận 9, TP.HCM. Công việc đòi hỏi chuyên môn vững vàng về cơ khí tự động hóa và thiết kế giải pháp công nghiệp. Đây là cơ hội hấp dẫn cho các kỹ sư phát triển sự nghiệp trong lĩnh vực công nghệ cao và robot công nghiệp.",
-      "category": "job_market",
-      "tags": [
-        "Robotics",
-        "Cơ khí",
-        "ABB",
-        "Tuyển dụng"
-      ],
-      "relevance_score": 9,
-      "id": "37dd443bee50",
-      "domain": "Cơ khí",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/mechanical-solution-engineer-robotics-worshop-hi-tech-park-q9-hcm-at-abb-4495830545",
-      "published_at": "2026-12-04T14:29:10Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư Trưởng Điện - Máy biến áp tại GE Vernova (Hải Phòng)",
-      "summary": "GE Vernova đang tuyển dụng vị trí Kỹ sư Trưởng Điện chuyên ngành máy biến áp tại khu vực Hải Phòng và Thái Bình. Vị trí này đòi hỏi chuyên môn vững chắc về Power Electronics, hệ thống điện công nghiệp và khả năng quản lý dự án kỹ thuật cao. Đây là cơ hội nghề nghiệp hấp dẫn cho các kỹ sư điện muốn phát triển trong tập đoàn năng lượng hàng đầu.",
+      "title": "Tuyển dụng Kỹ sư Trưởng Điện - Máy biến áp tại GE Vernova Hải Phòng",
+      "summary": "GE Vernova đang tìm kiếm Kỹ sư Trưởng Điện chuyên trách mảng Máy biến áp tại khu vực Hải Phòng và Thái Bình. Vị trí này đòi hỏi chuyên môn vững chắc về thiết kế và hệ thống điện công nghiệp, mở ra cơ hội phát triển nghề nghiệp hấp dẫn trong lĩnh vực năng lượng và thiết bị điện.",
       "category": "job_market",
       "tags": [
         "Power Electronics",
         "Smart Grid",
-        "Embedded",
-        "PCB"
+        "Transformer",
+        "Embedded"
       ],
       "relevance_score": 9,
       "id": "22437c976b95",
       "domain": "Điện",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/lead-electrical-engineer-transformer-haiphong-vietnam-at-ge-vernova-4489753426",
-      "published_at": "2026-12-04T14:29:06Z"
+      "published_at": "2026-12-04T14:38:16Z"
     },
     {
-      "title": "Hitachi Energy tuyển dụng chuyên gia R&D điện từ và ngắn mạch máy biến áp",
-      "summary": "Hitachi Energy tại Bắc Ninh đang tìm kiếm chuyên gia nghiên cứu và phát triển (R&D) phụ trách hành vi điện từ và ngắn mạch cho dòng máy biến áp phân phối ngâm dầu DTR. Vị trí này đòi hỏi chuyên môn cao về thiết kế điện và là cơ hội hấp dẫn cho các kỹ sư điện phát triển sự nghiệp trong lĩnh vực năng lượng.",
+      "title": "Tuyển dụng Chuyên gia R&D Điện từ và Ngắn mạch máy biến áp tại Hitachi Energy Bắc Ninh",
+      "summary": "Hitachi Energy đang tuyển dụng vị trí R&D Expert Professional chuyên về hành vi điện từ và ngắn mạch cho máy biến áp phân phối ngâm dầu tại Bắc Ninh. Vị trí này đòi hỏi chuyên môn sâu về kỹ thuật điện, điện từ học và thiết kế máy biến áp để đáp ứng các tiêu chuẩn khắt khe của ngành năng lượng.",
       "category": "job_market",
       "tags": [
         "Power Electronics",
@@ -52,208 +35,345 @@
       "domain": "Điện",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
-      "published_at": "2026-12-04T14:29:06Z"
+      "published_at": "2026-12-04T14:38:16Z"
     },
     {
-      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies",
-      "summary": "Infineon Technologies đang tìm kiếm kỹ sư phần cứng và tài chính hệ thống tại Thành phố Hồ Chí Minh. Vị trí này đòi hỏi năng lực chuyên môn vững chắc về thiết kế phần cứng vi mạch, mang lại cơ hội phát triển nghề nghiệp hấp dẫn trong ngành bán dẫn tại Việt Nam.",
+      "title": "Tuyển dụng Kỹ sư chuyên gia Hệ thống Truyền tải Điện Cao áp và Cáp tại Fichtner",
+      "summary": "Công ty Fichtner tại Hà Nội đang tuyển dụng vị trí Kỹ sư chuyên gia về hệ thống truyền tải điện cao áp và cáp ngầm. Vị trí này đòi hỏi kiến thức chuyên sâu về lưới điện thông minh và điện tử công suất, mở ra cơ hội phát triển nghề nghiệp hấp dẫn trong lĩnh vực hạ tầng năng lượng.",
+      "category": "job_market",
+      "tags": [
+        "Smart Grid",
+        "Power Electronics",
+        "Tuyển dụng",
+        "Hạ tầng điện"
+      ],
+      "relevance_score": 9,
+      "id": "2a6a760bd3c5",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/specialist-engineer-for-high-voltage-power-transmission-and-cable-systems-m-f-x-at-fichtner-4342131042",
+      "published_at": "2026-12-04T14:38:16Z"
+    },
+    {
+      "title": "Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech",
+      "summary": "Viettel High Tech đang tìm kiếm Kỹ sư chính FPGA làm việc tại Hà Nội, chuyên trách thiết kế và phát triển các hệ thống vi mạch tích hợp. Vị trí này yêu cầu năng lực chuyên môn vững vàng về RTL và xử lý tín hiệu số, mở ra cơ hội phát triển sự nghiệp hấp dẫn trong ngành công nghiệp bán dẫn tại Việt Nam.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "RTL",
+        "Semiconductor",
+        "ASIC"
+      ],
+      "relevance_score": 9,
+      "id": "16a4ea861678",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-ch%C3%ADnh-fpga-fpga-engineer-at-viettel-high-tech-4352126812",
+      "published_at": "2026-12-04T14:38:13Z"
+    },
+    {
+      "title": "Tuyển dụng Senior FPGA Designer tại Zhone Technologies",
+      "summary": "Zhone Technologies đang tìm kiếm kỹ sư thiết kế FPGA cao cấp làm việc tại Hà Nội trong lĩnh vực vi mạch. Vị trí này đòi hỏi năng lực chuyên môn vững vàng về phần cứng và thiết kế hệ thống số, mở ra cơ hội phát triển sự nghiệp hấp dẫn cho các kỹ sư tài năng tại thị trường Việt Nam.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Semiconductor",
+        "Job Market"
+      ],
+      "relevance_score": 9,
+      "id": "9ae8d2a94101",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
+      "published_at": "2026-12-04T14:38:13Z"
+    },
+    {
+      "title": "Cơ hội việc làm Kỹ sư Mô phỏng FPGA tại Qualcomm Việt Nam",
+      "summary": "Qualcomm đang tuyển dụng vị trí Kỹ sư Mô phỏng FPGA từ cấp bậc Senior đến Principal tại khu vực Thành phố Hồ Chí Minh. Vị trí này đòi hỏi chuyên môn vững chắc về thiết kế vi mạch và RTL để phục vụ các dự án phát triển sản phẩm bán dẫn tiên tiến. Đây là cơ hội lớn cho các kỹ sư tài năng tham gia vào hệ sinh thái vi mạch đang phát triển mạnh mẽ tại Việt Nam.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "RTL",
+        "Semiconductor",
+        "ASIC"
+      ],
+      "relevance_score": 9,
+      "id": "7d5f3d55de72",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
+      "published_at": "2026-12-04T14:38:13Z"
+    },
+    {
+      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies TP.HCM",
+      "summary": "Infineon Technologies đang tuyển dụng vị trí System FP&A & Hardware Engineer tại Thành phố Hồ Chí Minh, cơ hội hấp dẫn cho các kỹ sư phần cứng phát triển sự nghiệp trong ngành bán dẫn. Ứng dụng các kỹ năng chuyên sâu về thiết kế phần cứng và tài chính hệ thống trong môi trường công nghệ quốc tế năng động. Đây là cơ hội lớn cho nhân sự ngành vi mạch tại Việt Nam tiếp cận các tiêu chuẩn kỹ thuật toàn cầu.",
       "category": "job_market",
       "tags": [
         "Hardware Engineer",
         "Semiconductor",
         "Infineon",
-        "FP&A"
+        "FPGA"
       ],
       "relevance_score": 9,
       "id": "c4dfa360cab0",
       "domain": "Vi mạch",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/system-fp-a-hardware-engineer-senior-engineer-at-infineon-technologies-4459303122",
-      "published_at": "2026-12-04T14:29:04Z"
+      "published_at": "2026-12-04T14:38:13Z"
     },
     {
-      "title": "Phân biệt chiến lược caching Write-through và Write-back trong Backend",
-      "summary": "Hiểu rõ sự khác biệt cốt lõi giữa write-through và write-back caching giúp lập trình viên backend xử lý dữ liệu an toàn và tối ưu hiệu suất hệ thống. Bài viết phân tích chi tiết luồng ghi dữ liệu và cơ chế hoạt động thực tế qua mã nguồn Python.",
-      "category": "tech_innovation",
+      "title": "Tuyển dụng Middle và Senior AI Engineer tại Titan DMS",
+      "summary": "Công ty Titan Dealer Management Solutions đang tìm kiếm các kỹ sư trí tuệ nhân tạo cấp độ từ trung cấp đến cao cấp làm việc tại Thành phố Hồ Chí Minh. Vị trí này đòi hỏi năng lực chuyên môn vững vàng về công nghệ AI cùng kinh nghiệm thực chiến trong các dự án phát triển phần mềm tiên tiến. Đây là cơ hội nghề nghiệp hấp dẫn cho nhân sự IT Việt Nam muốn khẳng định bản thân trong môi trường quốc tế.",
+      "category": "job_market",
       "tags": [
-        "Backend",
-        "Python",
-        "Data Engineering"
+        "AI Engineer",
+        "Titan DMS",
+        "Vietnam IT",
+        "Job Market"
       ],
       "relevance_score": 9,
-      "id": "136ba2b0e63d",
+      "id": "02461b99aa72",
       "domain": "IT & AI",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/darshan_turakhia/write-through-vs-write-back-caching-where-does-the-data-live-when-you-acknowledge-a-write-5410",
-      "published_at": "2026-12-04T14:04:07Z"
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/middle-senior-ai-engineer-at-titan-dealer-management-solutions-titan-dms-4443286351",
+      "published_at": "2026-12-04T14:38:10Z"
     },
     {
-      "title": "Đóng gói tiên tiến và chip AI thúc đẩy đổi mới vật liệu bán dẫn",
-      "summary": "Nhu cầu bùng nổ về chip AI cùng công nghệ đóng gói tiên tiến đang định hình lại chiến lược phát triển vật liệu bán dẫn của Merck KGaA. Xu hướng này tạo ra những bước đột phá về kỹ thuật và mở ra nhiều cơ hội nghề nghiệp chuyên sâu trong ngành công nghiệp vi mạch.",
+      "title": "Tuyển dụng Senior AI/ML Engineer tại Clearer, Củ Chi, TP.HCM",
+      "summary": "Công ty Clearer tại Củ Chi, TP.HCM đang tìm kiếm Senior AI/ML Engineer để phát triển các giải pháp trí tuệ nhân tạo tiên tiến. Vị trí này đòi hỏi kinh nghiệm chuyên sâu về thuật toán học máy và kỹ thuật dữ liệu, mang đến cơ hội hấp dẫn cho các kỹ sư AI muốn khẳng định năng lực trong môi trường công nghệ đang phát triển.",
+      "category": "job_market",
+      "tags": [
+        "AI/ML Engineer",
+        "Tuyển dụng IT",
+        "Data Engineering",
+        "AI Agent"
+      ],
+      "relevance_score": 9,
+      "id": "35b935d7161a",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-ai-ml-engineer-at-clearer-4485267982",
+      "published_at": "2026-12-04T14:38:10Z"
+    },
+    {
+      "title": "Tuyển dụng Senior AI/ML Engineer tại Clearer",
+      "summary": "Công ty Clearer tại khu vực Quân Phuong Ha Trai, Việt Nam đang tìm kiếm vị trí Senior AI/ML Engineer trong lĩnh vực IT & AI. Đây là cơ hội hấp dẫn cho các kỹ sư giàu kinh nghiệm phát triển hệ thống trí tuệ nhân tạo và học máy tiên tiến.",
+      "category": "job_market",
+      "tags": [
+        "AI/ML",
+        "Tuyển dụng IT",
+        "Senior Engineer",
+        "Việt Nam"
+      ],
+      "relevance_score": 9,
+      "id": "cba89ffe874d",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-ai-ml-engineer-at-clearer-4498278594",
+      "published_at": "2026-12-04T14:38:10Z"
+    },
+    {
+      "title": "Tuyển dụng Senior Backend Engineer (AI) tại PLAYSTUDIOS",
+      "summary": "Công ty PLAYSTUDIOS tại Hà Nội đang tìm kiếm nhân sự vị trí Senior Backend Engineer chuyên về AI để phát triển các hệ thống backend quy mô lớn. Ứng dụng công nghệ Backend hiện đại và tích hợp AI Agent đòi hỏi nền tảng lập trình vững chắc, mang lại cơ hội nghề nghiệp hấp dẫn cho các kỹ sư công nghệ.",
+      "category": "job_market",
+      "tags": [
+        "Backend",
+        "AI Agent",
+        "Python",
+        "Job Market"
+      ],
+      "relevance_score": 9,
+      "id": "11ff8b8032fb",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-backend-engineer-ai-at-playstudios-4495483160",
+      "published_at": "2026-12-04T14:38:10Z"
+    },
+    {
+      "title": "Chuyển giao khách hàng từ AI sang người trong bán hàng: Giải pháp kỹ thuật chốnga bịa giá",
+      "summary": "Trợ lý bán hàng AI hiệu quả cần được kiểm soát bằng mã nguồn thay vì lời nhắc (prompt) để tuân thủ bảng giá niêm yết và tự động chuyển giao cuộc hội thoại cho nhân viên khi phát sinh yêu cầu đặc biệt. Giải pháp này giúp doanh nghiệp nhỏ khắc phục tình trạng thiếu minh bạch về giá và nâng cao trải nghiệm khách hàng.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "Data Engineering",
+        "Backend"
+      ],
+      "relevance_score": 9,
+      "id": "b0c6aeff0504",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/victorgallomx/ai-to-human-handoff-for-sales-a-warm-transfer-that-never-invents-a-price-53ia",
+      "published_at": "2026-12-04T14:28:13Z"
+    },
+    {
+      "title": "Microsoft mở rộng hệ thống Azure Maia lên quy mô đa gigawatt cùng TSMC",
+      "summary": "Microsoft chuẩn bị mở rộng nền tảng vi mạch tăng tốc AI tùy chỉnh Azure Maia lên quy mô đa gigawatt từ năm 2027. Điều này củng cố quan hệ đối tác chiến lược với TSMC, đồng thời thúc đẩy nhu cầu tuyển dụng kỹ sư thiết kế phần cứng và tối ưu hóa hạ tầng bán dẫn.",
       "category": "industry_trend",
       "tags": [
         "Semiconductor",
         "ASIC",
         "TSMC",
-        "EDA"
+        "Industry Trend"
       ],
       "relevance_score": 9,
-      "id": "873008cd7f2d",
+      "id": "d34fa228d2a0",
       "domain": "Vi mạch",
-      "source_name": "EE Times",
-      "url": "https://www.eetimes.com/advanced-packaging-and-ai-chips-drive-materials-innovation",
-      "published_at": "2026-12-04T08:52:11Z"
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/376981-microsoft-to-expand-azure-maia-system-to-multi-gigawatt-deployments-with-tsmc",
+      "published_at": "2026-12-04T14:00:16Z"
     },
     {
-      "title": "Phân tích kiến trúc vi mạch Venice cùng chuyên gia AMD Mahesh Subramony",
-      "summary": "Bài viết cung cấp góc nhìn sâu sắc về thiết kế kiến trúc vi mạch tiên tiến và xu hướng phát triển công nghệ bán dẫn từ chuyên gia hàng đầu tại AMD. Đây là nguồn tài nguyên hữu ích cho các kỹ sư thiết kế RTL và FPGA muốn cập nhật công nghệ mới.",
-      "category": "tech_innovation",
-      "tags": [
-        "Semiconductor",
-        "AMD",
-        "RTL",
-        "FPGA"
-      ],
-      "relevance_score": 9,
-      "id": "c4a59bbe1d8c",
-      "domain": "Vi mạch",
-      "source_name": "Chips and Cheese",
-      "url": "https://chipsandcheese.com/p/talking-venice-with-mahesh-subramony",
-      "published_at": "2026-11-16T20:32:28Z"
-    },
-    {
-      "title": "Kỹ thuật thiết kế đường dây tải điện trên không chịu bão băng và gió lớn",
-      "summary": "Bài viết kỹ thuật này phân tích tác động cộng hưởng của băng giá, gió mạnh và thảm thực vật lên đường dây phân phối điện trên không. Các kỹ sư điện sẽ nắm bắt giải pháp nâng cao độ bền hệ thống, từ việc sử dụng cáp đệm chịu lực đến đánh giá toàn diện kết cấu cột điện.",
-      "category": "industry_trend",
-      "tags": [
-        "Power Electronics",
-        "Smart Grid",
-        "Embedded",
-        "PCB"
-      ],
-      "relevance_score": 9,
-      "id": "a9c874132469",
-      "domain": "Điện",
-      "source_name": "IEEE Spectrum",
-      "url": "https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain",
-      "published_at": "2026-11-13T11:00:02Z"
-    },
-    {
-      "title": "Toàn cảnh tuyển dụng và việc làm IT tại khu vực Thành phố Hồ Chí Minh",
-      "summary": "Thị trường tuyển dụng IT tại Thành phố Hồ Chí Minh đang tập trung mạnh vào các vị trí Backend, Data Engineering và phát triển AI Agent với mức đãi ngộ cạnh tranh. Các nhà tuyển dụng ưu tiên ứng viên có nền tảng vững chắc về Python, C++ cùng khả năng giải quyết bài toán thực tế. Đây là cơ hội lớn cho các kỹ sư công nghệ và lập trình viên Fresher hoặc Intern tại Việt Nam gia nhập các dự án đổi mới sáng tạo.",
-      "category": "job_market",
-      "tags": [
-        "Việc làm IT",
-        "Tuyển dụng IT",
-        "Fresher IT",
-        "Data Engineering"
-      ],
-      "relevance_score": 9,
-      "id": "22b82a8c060b",
-      "domain": "IT & AI",
-      "source_name": "ITviec / Google News",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4xNzlWcXVDbEhYM3VuMDY2akRNUFZjdXlZcmNSbmNJZTBtSG5pN1BsRGVhRjZ6TnltcnQzTmVTRFRQRUZaT2JqNnJzS3NuOXc0YU1fTHpjN1loZw?oc=5",
-      "published_at": "2016-10-14T12:52:24Z"
-    },
-    {
-      "title": "Central Retail tuyển dụng Project Manager IT tại Việt Nam",
-      "summary": "Central Retail đang tìm kiếm vị trí Project Manager nhằm dẫn dắt các dự án công nghệ trọng điểm tại thị trường Việt Nam. Ứng dụng thành công các kỹ năng quản lý dự án linh hoạt, phối hợp chặt chẽ cùng đội ngũ kỹ thuật là yêu cầu cốt lõi. Cơ hội này mang lại mức đãi ngộ hấp dẫn cùng môi trường làm việc năng động cho nhân sự IT.",
-      "category": "job_market",
-      "tags": [
-        "Project Manager",
-        "Tuyển dụng IT",
-        "Central Retail",
-        "IT Việt Nam"
-      ],
-      "relevance_score": 8,
-      "id": "d47ae3ce0ff4",
-      "domain": "IT & AI",
-      "source_name": "ITviec / Google News",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZHJxUGF0ZEhwQnVtSFFqSVFyU291R2NPaG82U0hhanRJSHhmLVllUnZIMU4wakZDMkdZSC1yRjA3RFNtcjg0dkcwTnlBdkdmYXlqaW1URkpPdk9fVk1FOGo0dHl4RDFUczdNcTg3RFZycGNHV0Q5NEd0cFA2Wms4aEc5TlJzbVpjSkk1dFdCVVVSeDd2eXBEeEVn?oc=5",
-      "published_at": "2026-12-04T09:34:03Z"
-    },
-    {
-      "title": "SkyLab tuyển dụng DevOps Engineer cấp độ Mid và Senior chuyên môn Kubernetes",
-      "summary": "SkyLab đang tìm kiếm các kỹ sư DevOps từ cấp độ Mid đến Senior để tham gia phát triển hệ thống hạ tầng. Công ty yêu cầu ứng viên có chuyên môn vững chắc về Kubernetes và hệ điều hành Linux để đáp ứng các dự án quy mô lớn. Đây là cơ hội nghề nghiệp hấp dẫn cho nhân sự IT Việt Nam muốn thử sức trong môi trường kỹ thuật cao.",
-      "category": "job_market",
-      "tags": [
-        "DevOps",
-        "Kubernetes",
-        "Linux",
-        "IT Vietnam"
-      ],
-      "relevance_score": 8,
-      "id": "0af4a2b5f7b5",
-      "domain": "IT & AI",
-      "source_name": "ITviec / Google News",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdURYLUtZa1JtUVJ0UDRWaTl4bUM5b0wzUE0xQVRUN1hHUHlpX0ZfRURscnRNRmZuT3JoalUyYTFYdTM2MTh6NHFQMmluYkhWUVNMRDMyMVJXSjRQTDBLTU50cXFkRXl2RlpZMWJ3a01xUERWX01XMTlhRnk2VEtLLWtheW9xNXVSWFE3VWtLNzh5XzZRal9ITkNuWTkyLWJaanZCeWUxbGNoZWdfQmhkX3lIZUM?oc=5",
-      "published_at": "2026-12-04T04:42:43Z"
-    },
-    {
-      "title": "Cơ hội việc làm lập trình viên Java tại Việt Nam trên ITviec",
-      "summary": "Thị trường tuyển dụng IT tại Việt Nam đang ghi nhận nhiều vị trí việc làm hấp dẫn dành cho lập trình viên Java với mức lương cạnh tranh. Các doanh nghiệp công nghệ tại Hà Nội và Thành phố Hồ Chí Minh liên tục tìm kiếm ứng viên có nền tảng vững chắc về lập trình hướng đối tượng, cơ sở dữ liệu và các framework phổ biến như Spring Boot.",
-      "category": "job_market",
-      "tags": [
-        "Java",
-        "Tuyển dụng IT",
-        "Việc làm IT",
-        "ITviec"
-      ],
-      "relevance_score": 8,
-      "id": "3fc22648cb41",
-      "domain": "IT & AI",
-      "source_name": "ITviec / Google News",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5Kbk9HeXR2bTR1cnNLQmJpMHlybDBaa1hieUpKellybTQ4M3g1cHRsNFl3a19IRjFadmxxa3NDR3hDWTFXVXc?oc=5",
-      "published_at": "2026-12-04T03:40:52Z"
-    },
-    {
-      "title": "Ưu đãi Black Friday: Giảm 15% các khóa học và gói PRO chuyên ngành điện",
-      "summary": "Chương trình ưu đãi nhân dịp Black Friday mang đến cơ hội tiếp cận các nguồn tài nguyên giáo dục hàng đầu cho kỹ sư điện và chuyên gia trong ngành. Với mức giảm giá 15% cho thành viên EEP Pro và các khóa học video, các kỹ sư có thể nâng cao năng lực chuyên môn về các công nghệ kỹ thuật điện mới nhất.",
-      "category": "industry_trend",
-      "tags": [
-        "Electrical Engineering",
-        "Smart Grid",
-        "Power Electronics"
-      ],
-      "relevance_score": 8,
-      "id": "beea14397c1a",
-      "domain": "Điện",
-      "source_name": "EEP – Electrical Engineering Portal",
-      "url": "https://electrical-engineering-portal.com/enjoy-black-friday-15-off-on-pro-plan-and-courses",
-      "published_at": "2026-11-27T07:59:54Z"
-    },
-    {
-      "title": "DARPA Thách thức các đội ngũ kỹ thuật đưa robot tham gia ứng phó thảm họa",
-      "summary": "Cuộc thi DARPA Triage Challenge với giải thưởng 2,5 triệu USD thúc đẩy các kỹ sư phát triển hệ thống robot tự hành và máyδ bay không người lái nhằm hỗ trợ lực lượng cứu hộ trong các thảm họa quy mô lớn. Sự kiện này thể hiện bước tiến quan trọng trong việc ứng dụng robot và công nghệ truyền động vào thực tế.",
+      "title": "Không quân Hoa Kỳ thử nghiệm robot hình người Digit trong kiểm tra máy bay",
+      "summary": "Không quân Hoa Kỳ chuẩn bị thử nghiệm robot hình người Digit để thực hiện các công việc kiểm tra chi tiết và thao tác trực tiếp trên máy bay. Sự kiện này đánh dấu bước tiến quan trọng trong việc ứng dụng Robotics và tự động hóa vào lĩnh vực bảo trì hàng không.",
       "category": "tech_innovation",
       "tags": [
         "Robotics",
         "Actuator",
-        "Digital Twin",
-        "AI"
+        "Automation",
+        "Digital Twin"
       ],
-      "relevance_score": 8,
-      "id": "d67bccbea50f",
+      "relevance_score": 9,
+      "id": "f90931b014ff",
       "domain": "Cơ khí",
-      "source_name": "IEEE Spectrum",
-      "url": "https://spectrum.ieee.org/darpa-triage-challenge-final-robots",
-      "published_at": "2026-11-25T15:00:03Z"
+      "source_name": "The Robot Report",
+      "url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections",
+      "published_at": "2026-12-03T22:58:50Z"
     },
     {
-      "title": "Glenn Zorpette và hành trình bốn thập kỷ định hình báo chí kỹ thuật điện và công nghệ",
-      "summary": "Bài viết nhìn lại sự nghiệp của biên tập viên Glenn Zorpette từ năm 1984 đến nay, phản ánh sự phát triển vượt bậc của hạ tầng công nghệ, hệ thống điện và truyền thông. Câu chuyện là nguồn cảm hứng lớn cho các kỹ sư và phóng viên kỹ thuật trong việc dấn thân trải nghiệm thực tế để nắm bắt các xu hướng đổi mới.",
+      "title": "Mốc son lịch sử hàng không: Nhìn lại các dấu mốc 100, 75, 50 và 25 năm vào tháng 12 năm 2026",
+      "summary": "Bài viết nhìn lại những cột mốc lịch sử quan trọng của ngành hàng không, từ cuộc kiểm định máy bay chính thức đầu tiên của Mỹ năm 1926 đến các bước tiến kỹ thuật định hình ngành quản lý bay. Những sự kiện này làm nổi bật sự tiến bộ vượt bậc trong công nghệ kiểm định, an toàn bay và phát triển cơ sở hạ tầng hàng không toàn cầu.",
       "category": "industry_trend",
       "tags": [
+        "Aerospace",
+        "Avionics",
+        "FAA",
+        "MRO"
+      ],
+      "relevance_score": 9,
+      "id": "2a74df866adf",
+      "domain": "Hàng không",
+      "source_name": "Aerospace America",
+      "url": "https://aerospaceamerica.aiaa.org/100-75-50-and-25-years-in-december-2026",
+      "published_at": "2026-12-03T15:42:15Z"
+    },
+    {
+      "title": "SafeWorld hợp tác cùng NVIDIA nâng cao quy trình kiểm tra an toàn cho robot",
+      "summary": "Thông qua quy trình kiểm tra an toàn và các bộ chuẩn kỹ thuật tiên tiến, SafeWorld định hướng thiết lập các tiêu chuẩn an toàn vững chắc hơn cho thế hệ robot tự hành mới. Sự hợp tác này thúc đẩy mạnh mẽ việc ứng dụng công nghệ mô phỏng số và trí tuệ nhân tạo trong thiết kế cơ khí chính xác.",
+      "category": "tech_innovation",
+      "tags": [
+        "Robotics",
+        "Digital Twin",
+        "Actuator",
+        "FEA"
+      ],
+      "relevance_score": 9,
+      "id": "81b4d118cfda",
+      "domain": "Cơ khí",
+      "source_name": "The Robot Report",
+      "url": "https://www.therobotreport.com/safeworld-collaborates-with-nvidia-to-further-safety-testing-for-robotics",
+      "published_at": "2026-12-02T22:37:42Z"
+    },
+    {
+      "title": "Hướng dẫn cơ bản thiết kế tủ điều khiển và rơ le máy biến áp 220kV",
+      "summary": "Tài liệu hướng dẫn kỹ sư thiết kế hoàn chỉnh hệ thống tủ điều khiển và rơ le cao thế cho máy biến áp 100MVA 220/110/11kV. Bài viết cung cấp kiến thức thực chiến quan trọng về phương pháp phối hợp tủ điều khiển kép nhằm nâng cao độ tin cậy và an toàn cho hệ thống điện.",
+      "category": "tech_innovation",
+      "tags": [
+        "Transformer",
+        "Relay Panel",
+        "Smart Grid",
+        "SCADA"
+      ],
+      "relevance_score": 9,
+      "id": "fb600caa61da",
+      "domain": "Điện",
+      "source_name": "EEP – Electrical Engineering Portal",
+      "url": "https://electrical-engineering-portal.com/beginners-guide-220kv-transformer-control-relay-panel-schematics",
+      "published_at": "2026-11-30T13:23:55Z"
+    },
+    {
+      "title": "Video Thứ Sáu: Drone tự co gọn thân để bay qua khe hẹp",
+      "summary": "Bài viết giới thiệu thiết kế quadrotor độc đáo kết hợp tối ưu hình học và cơ cấu tay đòn gập linh hoạt khi va chạm, cho phép thu gọn kích thước từ 31,3 cm xuống 14,1 cm. Công nghệ này mở ra bước tiến mới trong thiết kế cơ cấu truyền động và robotics cho môi trường chật hẹp.",
+      "category": "tech_innovation",
+      "tags": [
+        "Robotics",
+        "Actuator",
+        "CAD",
+        "Digital Twin"
+      ],
+      "relevance_score": 9,
+      "id": "59c71dfeced9",
+      "domain": "Cơ khí",
+      "source_name": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/video-friday-morphing-robots-quadrotor",
+      "published_at": "2026-11-20T17:30:03Z"
+    },
+    {
+      "title": "Nồi hơi tên lửa tích hợp bộ trao đổi nhiệt hiệu suất cao",
+      "summary": "Thiết kế lò đốt tên lửa tận dụng quá trình cháy thứ cấp để tối ưu hóa hiệu suất nhiệt và mở ra hướng ứng dụng mới trong chế tạo thiết bị nhiệt công nghiệp. Giải pháp này đòi hỏi kỹ sư cơ khí nắm vững công nghệ CAD, gia công CNC và phân tích nhiệt - lưu chất.",
+      "category": "tech_innovation",
+      "tags": [
+        "CNC",
+        "CAD",
+        "Nồi hơi",
+        "Nhiệt động lực học"
+      ],
+      "relevance_score": 8,
+      "id": "9cb2fac4fd7f",
+      "domain": "Cơ khí",
+      "source_name": "Blog – Hackaday",
+      "url": "https://hackaday.com/2026/12/03/a-rocket-boiler-with-an-extra-heat-exchanger",
+      "published_at": "2026-12-04T06:00:55Z"
+    },
+    {
+      "title": "Fortech Engineering tuyển dụng Full-Stack Software Developer cho hệ thống điện và tòa nhà thông minh",
+      "summary": "Fortech Engineering tại Waterloo đang tuyển dụng Lập trình viên Full-Stack làm việc từ xa với mức lương từ 100K đến 120K CAD cộng thưởng hiệu suất. Công việc tập trung phát triển phần mềm tự động hóa và xử lý dữ liệu kỹ thuật phức tạp cho hệ thống điện, chiếu sáng và HVAC. Đây là cơ hội tốt cho các kỹ sư phát triển giải pháp phần mềm chuyên sâu trong lĩnh vực hạ tầng kỹ thuật.",
+      "category": "job_market",
+      "tags": [
+        "Electrical",
         "Embedded",
         "Smart Grid",
-        "Tech Innovation"
+        "SCADA"
+      ],
+      "relevance_score": 8,
+      "id": "485bdfabf2a8",
+      "domain": "Điện",
+      "source_name": "HN Who's Hiring",
+      "url": "https://news.ycombinator.com/item?id=50756603",
+      "published_at": "2026-12-04T04:53:00Z"
+    },
+    {
+      "title": "e-con Systems ra mắt nền tảng tính toán AI biên Darsi Ultra cho hệ thống thị giác",
+      "summary": "Nền tảng tính toán AI biên Darsi Ultra giải quyết các yêu cầu xử lý đa camera và tính toán AI hiệu năng cao trong thời gian thực. Giải pháp này hỗ trợ đắc lực cho việc tích hợp hệ thống robot công nghiệp và tự động hóa hiện đại.",
+      "category": "tech_innovation",
+      "tags": [
+        "Robotics",
+        "Actuator",
+        "Edge AI"
+      ],
+      "relevance_score": 8,
+      "id": "ab2ff581cb03",
+      "domain": "Cơ khí",
+      "source_name": "The Robot Report",
+      "url": "https://www.therobotreport.com/e-con-systems-launches-the-darsi-ultra-edge-ai-compute-platform",
+      "published_at": "2026-12-03T20:12:30Z"
+    },
+    {
+      "title": "Hãng hàng không mang xu hướng thẻ giao dịch tới châu Âu nhân dịp kỷ niệm 70 năm",
+      "summary": "Hãng hàng không này kỷ niệm 70 năm thành lập bằng cách kết hợp giữa thẻ sưu tập vật lý truyền thống và yếu tố kỹ thuật số hiện đại. Sáng kiến này phản ánh xu hướng đổi mới trải nghiệm hành khách trong ngành hàng không thương mại.",
+      "category": "industry_trend",
+      "tags": [
+        "Airbus",
+        "Boeing",
+        "Aerospace",
+        "Industry Trend"
       ],
       "relevance_score": 6,
-      "id": "8d8e31b5f749",
-      "domain": "Điện",
-      "source_name": "IEEE Spectrum",
-      "url": "https://spectrum.ieee.org/glenn-zorpette-retires",
-      "published_at": "2026-12-01T14:00:01Z"
+      "id": "31eda6151289",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/austrian-airlines-trading-cards",
+      "published_at": "2026-12-04T14:31:29Z"
     }
   ]
 }
