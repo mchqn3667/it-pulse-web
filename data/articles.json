@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-04T10:17:41Z",
-  "total_articles": 15,
-  "market_pulse_note": "Ghi nhận 15 tin nổi bật xoay quanh AI Agent, Python, Backend, Tech Trend; dẫn đầu là \"Tính năng MCP Client: Elicitation, Roots và Sampling trong thực tế\".",
+  "updated_at": "2026-12-04T10:19:05Z",
+  "total_articles": 14,
+  "market_pulse_note": "Ghi nhận 14 tin nổi bật xoay quanh AI Agent, Backend, Python, MCP Protocol; dẫn đầu là \"Tính năng MCP Client: Elicitation, Roots và Sampling trong thực tế\".",
   "articles": [
     {
       "title": "Tính năng MCP Client: Elicitation, Roots và Sampling trong thực tế",
-      "summary": "Bài viết phân tích chiều đảo ngược tương tác trong Model Context Protocol, nơi MCP server chủ động yêu cầu đầu vào hoặc xác nhận từ client. Kiến thức này rất thiết thực cho các kỹ sư phát triển AI Agent và Python tại Việt Nam để nâng cao tính an toàn và tự động hóa hệ thống.",
+      "summary": "Bài viết phân tích chiều đảo ngược tương tác trong MCP Protocol, nơi server chủ động yêu cầu đầu vào hoặc xác thực từ client. Kiến thức này giúp các kỹ sư Backend và AI Agent tại Việt Nam xây dựng hệ thống tự động hóa an toàn hơn, áp dụng các tiêu chuẩn kỹ thuật mới nhất.",
       "category": "tech_innovation",
       "tags": [
         "AI Agent",
-        "Python",
         "Backend",
-        "Tech Trend"
+        "Python",
+        "MCP Protocol"
       ],
       "relevance_score": 9,
       "id": "36efed27263e",
@@ -20,55 +20,40 @@
       "published_at": "2026-12-04T10:15:57Z"
     },
     {
-      "title": "Xây Dựng Giao Kèo Stream Trước: Bài Tập Thực Hành Cùng Codex CLI",
-      "summary": "Bài viết hướng dẫn kỹ sư phần mềm thực hiện bài tập ghép đôi ngắn gọn để thiết lập giao kèo tiêu dùng và quyết định luồng dữ liệu rõ ràng khi tích hợp AI agent. Việc chuẩn hóa này giúp tự động hóa không bị gãy đổ và nâng cao độ ổn định cho các pipeline kỹ thuật dữ liệu.",
+      "title": "Độ trễ là yếu tố quyết định chất lượng của ứng dụng AI giọng nói",
+      "summary": "Tối ưu hóa vòng lặp xử lý âm thanh thời gian thực đóng vai trò then chốt trong việc xây dựng các ứng dụng AI giọng nói tương tác liền mạch. Kiến trúc tách rời các giai đoạn xử lý bằng Python và FastAPI mang lại cơ hội lớn cho các kỹ sư phần mềm nâng cao trải nghiệm người dùng và phát triển sản phẩm AI chuyên sâu.",
       "category": "tech_innovation",
       "tags": [
         "Python",
         "AI Agent",
-        "Data Engineering",
+        "FastAPI",
         "Backend"
       ],
       "relevance_score": 9,
-      "id": "2dbc8fc1e647",
+      "id": "601b1279626a",
       "source_name": "DEV Community: ai",
-      "url": "https://dev.to/codehub_1304/write-the-stream-contract-first-a-codex-cli-pairing-exercise-56n9",
-      "published_at": "2026-12-04T10:12:19Z"
+      "url": "https://dev.to/farzam_44ff1456106b3913c0/latency-is-the-whole-product-in-a-voice-ai-app-2b4l",
+      "published_at": "2026-12-04T10:13:13Z"
     },
     {
-      "title": "Phân biệt TCP và UDP trong phát triển Backend và cách TCP kết nối với HTTP",
-      "summary": "Bài viết phân tích chi tiết sự khác biệt cốt lõi giữa TCP và UDP ở tầng giao vận, giúp kỹ sư backend hiểu rõ khi nào nên ưu tiên độ tin cậy của TCP hay tốc độ của UDP. Kiến thức này rất cần thiết cho các lập trình viên khi thiết kế hệ thống mạng hiệu năng cao và chuẩn bị phỏng vấn kỹ thuật.",
+      "title": "Phân biệt OLTP, OLAP và HTAP trong thiết kế cơ sở dữ liệu cho kỹ sư phần mềm",
+      "summary": "Bài viết phân tích sự khác biệt cốt lõi giữa hệ thống xử lý giao dịch OLTP, phân tích dữ liệu OLAP và xu hướng kết hợp HTAP. Việc nắm vững kiến thức này giúp các kỹ sư phần mềm và lập trình viên Việt Nam tối ưu hóa hiệu năng ứng dụng và thiết kế hệ thống dữ liệu hiệu quả hơn.",
       "category": "industry_trend",
       "tags": [
         "Backend",
-        "Python",
-        "C++"
-      ],
-      "relevance_score": 9,
-      "id": "b52bf0a03dca",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/anirban60608763/tcp-vs-udp-when-to-use-what-and-how-tcp-relates-to-http-26p2",
-      "published_at": "2026-12-04T10:10:15Z"
-    },
-    {
-      "title": "Cơ sở dữ liệu tài liệu và cách MongoDB lưu trữ dữ liệu hiệu quả",
-      "summary": "Bài viết giải thích cách cơ sở dữ liệu tài liệu như MongoDB thu hẹp khoảng cách giữa mô hình quan hệ và đối tượng trong ứng dụng. Kỹ sư backend và lập trình viên cần nắm vững mô hình này để tối ưu hóa thiết kế lưu trữ nhúng hoặc tham chiếu.",
-      "category": "tech_innovation",
-      "tags": [
-        "Backend",
-        "MongoDB",
         "Database",
-        "Python"
+        "OLTP",
+        "OLAP"
       ],
       "relevance_score": 9,
-      "id": "8c515c361f9e",
+      "id": "ea9052f77309",
       "source_name": "DEV Community: backend",
-      "url": "https://dev.to/abdeldjalilchougui/document-databases-how-mongodb-stores-data-35c",
-      "published_at": "2026-12-04T09:41:59Z"
+      "url": "https://dev.to/abdeldjalilchougui/oltp-vs-olap-vs-htap-three-ways-a-database-is-used-4dpd",
+      "published_at": "2026-12-04T09:39:59Z"
     },
     {
       "title": "Tại sao SQLite có mặt ở mọi nơi: Cơ sở dữ liệu chỉ là một tập tin",
-      "summary": "SQLite không chạy như một tiến trình máy chủ độc lập mà được tích hợp trực tiếp vào ứng dụng, giúp giảm thiểu độ trễ và chi phí vận hành. Đây là kiến thức nền tảng quan trọng giúp các kỹ sư phần mềm tối ưu hóa việc lưu trữ dữ liệu cục bộ trên cả mobile, desktop và các tập lệnh Python.",
+      "summary": "SQLite là công cụ lưu trữ dữ liệu nhẹ nhàng, được tích hợp sẵn trong Python và các hệ điều hành phổ biến, giúp kỹ sư phần mềm loại bỏ chi phí vận hành máy chủ phức tạp. Hiểu rõ kiến trúc này là lợi thế lớn cho các lập trình viên Backend và Fresher khi xử lý dữ liệu cục bộ.",
       "category": "tech_innovation",
       "tags": [
         "Backend",
@@ -83,62 +68,94 @@
       "published_at": "2026-12-04T09:37:58Z"
     },
     {
-      "title": "Tôi rời Big Tech để tự xây dựng engine vật lý kỹ thuật bằng AI Agent",
-      "summary": "Một cựu kỹ sư phần cứng đã rời Big Tech để tự phát triển engine vật lý bằng AI Agent và LLM kết hợp trình giải toán tất quyết định. Trải nghiệm thực tế cho thấy các mô hình AI thế hệ mới giúp tối ưu hóa kiến trúc, tinh giản hàng nghìn dòng mã và mở ra hướng đi mới cho các nhà phát triển đơn lẻ.",
+      "title": "Xây dựng và giám sát ứng dụng iOS native với React, TypeScript và AI chạy trực tiếp trên thiết bị",
+      "summary": "Bài viết phân tích cách tích hợp các mô hình AI nhỏ gọn chạy trực tiếp trên thiết bị iOS để xử lý âm thanh và tạo tóm tắt mà không cần gửi dữ liệu lên đám mây. Đây là xu hướng công nghệ di động tiên tiến, mở ra cơ hội lớn cho các kỹ sư phần mềm tối ưu hóa hiệu năng và quản lý bộ nhớ.",
       "category": "tech_innovation",
       "tags": [
-        "AI Agent",
-        "Python",
-        "C++",
-        "Tech Trends"
-      ],
-      "relevance_score": 9,
-      "id": "7e2258c27f96",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://drawsolve.com/blog/building-with-ai",
-      "published_at": "2026-12-04T00:55:48Z"
-    },
-    {
-      "title": "Chạy mô hình DeepSeek-v4.1-Flash chưa sửa đổi trên một GPU RTX 4090",
-      "summary": "Bài viết nghiên cứu kỹ thuật khám phá khả năng tối ưu hóa để vận hành mượt mà mô hình DeepSeek-v4.1-Flash chỉ trên một card đồ họa RTX 4090 duy nhất mà không cần tinh chỉnh lại. Đây là bước tiến đáng chú ý giúp các kỹ sư AI và nhà phát triển Việt Nam tiết kiệm đáng kể chi phí phần cứng khi triển khai các tác vụ AI agent và phân tích dữ liệu tại chỗ.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "Data Engineering",
-        "Backend"
-      ],
-      "relevance_score": 9,
-      "id": "23975f90e815",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
-      "published_at": "2026-12-03T20:30:54Z"
-    },
-    {
-      "title": "5 Công cụ AI miễn phí cho lập trình viên và người mới bắt đầu trong 5 giờ",
-      "summary": "Khám phá năm công cụ AI miễn phí giúp kỹ sư phần mềm và người mới làm quen với AI tối ưu hóa quy trình làm việc từ phân tích tài liệu, xử lý hình ảnh đến tự động hóa tác vụ thực tế. Đây là cơ hội tuyệt vời để nâng cao kỹ năng công nghệ mà không tốn chi phí đầu tư.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "Fresher/Intern IT Việt Nam",
-        "Tech"
+        "iOS",
+        "React",
+        "TypeScript",
+        "AI"
       ],
       "relevance_score": 8,
-      "id": "5a1051ffff2e",
+      "id": "1bc096f7ca87",
       "source_name": "DEV Community: ai",
-      "url": "https://dev.to/curioandcase/5-free-ai-tools-worth-one-hour-each-a-beginners-plan-no-card-needed-14j3",
-      "published_at": "2026-12-04T10:14:57Z"
+      "url": "https://dev.to/studio1hq/build-and-monitor-native-ios-app-in-react-and-typescript-with-nitroui-and-measure-46ch",
+      "published_at": "2026-12-04T10:16:56Z"
     },
     {
-      "title": "Nợ trí tuệ trong kỷ nguyên trí tuệ nhân tạo tạo sinh",
-      "summary": "Bài viết phân tích hệ lụy kỹ thuật khi các hệ thống phần mềm lạm dụng mã nguồn do AI tạo ra mà thiếu sự kiểm soát chặt chẽ. Điều này tạo ra thách thức lớn cho các kỹ sư backend và nhà phát triển trong việc duy trì, kiểm thử và tối ưu hóa hệ thống dài hạn.",
+      "title": "Xây Dựng Giao Kèo Stream Trước: Bài Tập Thực Hành Cùng Codex CLI",
+      "summary": "Bài viết hướng dẫn kỹ sư phần mềm thực hiện bài tập ghép đôi ngắn gọn để thiết lập giao kèo tiêu thụ dữ liệu stream giữa các tiến trình agent và parser tự động. Việc này giúp ngăn ngừa lỗi hệ thống tiềm ẩn khi tích hợp các công cụ AI vào luồng xử lý dữ liệu và CI/CD.",
       "category": "tech_innovation",
       "tags": [
+        "Python",
         "AI Agent",
+        "Backend",
+        "Data Engineering"
+      ],
+      "relevance_score": 8,
+      "id": "2dbc8fc1e647",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/codehub_1304/write-the-stream-contract-first-a-codex-cli-pairing-exercise-56n9",
+      "published_at": "2026-12-04T10:12:19Z"
+    },
+    {
+      "title": "Cơ sở dữ liệu tài liệu và cách MongoDB lưu trữ dữ liệu thực tế",
+      "summary": "Bài viết giải thích cách MongoDB loại bỏ khoảng cách giữa mã nguồn ứng dụng và cơ sở dữ liệu quan hệ bằng mô hình tài liệu linh hoạt. Đây là kiến thức nền tảng quan trọng giúp các kỹ sư backend tối ưu hóa thiết kế hệ thống và truy vấn dữ liệu.",
+      "category": "tech_innovation",
+      "tags": [
+        "Backend",
+        "MongoDB",
+        "Database",
+        "Python"
+      ],
+      "relevance_score": 8,
+      "id": "8c515c361f9e",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/abdeldjalilchougui/document-databases-how-mongodb-stores-data-35c",
+      "published_at": "2026-12-04T09:41:59Z"
+    },
+    {
+      "title": "Đối chiếu phễu đăng ký xCaptcha với số liệu hoàn thành độc lập trong hệ thống Backend",
+      "summary": "Bài viết hướng dẫn kỹ sư backend sử dụng Python để tái tạo và xử lý sự lệch dữ liệu giữa phễu đăng ký xCaptcha và nhật ký ứng dụng. Đây là kỹ năng phân tích lỗi thực tế cực kỳ giá trị cho các lập trình viên khi giải quyết bài toán xác thực và tối ưu hệ thống.",
+      "category": "tech_innovation",
+      "tags": [
+        "Backend",
+        "Python",
+        "xCaptcha",
+        "Data Engineering"
+      ],
+      "relevance_score": 8,
+      "id": "62eea3aab42d",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/gresiuseo/reconcile-an-xcaptcha-signup-funnel-with-an-independent-completion-count-4i5h",
+      "published_at": "2026-12-04T09:30:38Z"
+    },
+    {
+      "title": "Thiết kế kiến trúc hệ thống thương mại điện tử có khả năng mở rộng cho lập trình viên",
+      "summary": "Xây dựng nền tảng thương mại điện tử đòi hỏi sự kết hợp chặt chẽ giữa danh mục sản phẩm, quản lý kho hàng và xử lý thanh toán để đáp ứng lưu lượng truy cập lớn. Việc lựa chọn kiến trúc mô-đun nguyên khối ngay từ đầu giúp kỹ sư phần mềm giảm thiểu độ phức tạp kỹ thuật và dễ dàng mở rộng trong tương lai.",
+      "category": "tech_innovation",
+      "tags": [
+        "Backend",
+        "Architecture",
+        "Scalability",
+        "Python"
+      ],
+      "relevance_score": 8,
+      "id": "152b16a12527",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/olivia_bennett_16e21cd348/designing-scalable-ecommerce-architecture-what-developers-should-consider-5e7g",
+      "published_at": "2026-12-04T07:56:22Z"
+    },
+    {
+      "title": "Nợ trí tuệ trong kỷ nguyên sau Trí tuệ Nhân tạo Tạo sinh",
+      "summary": "Bài viết phân tích hệ lụy kỹ thuật khi các hệ thống phần mềm lạm dụng AI tạo sinh, tạo ra khối lượng nợ trí tuệ khổng lồ mà các kỹ sư phải gánh chịu. Đối với lập trình viên Việt Nam, việc hiểu rõ vấn đề này giúp nâng cao năng lực bảo trì mã nguồn và kiểm soát chất lượng hệ thống.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI",
         "Python",
         "Backend",
-        "Tech Trend"
+        "Software Engineering"
       ],
       "relevance_score": 8,
       "id": "9142a8f6b9d8",
@@ -147,14 +164,14 @@
       "published_at": "2026-12-04T07:24:44Z"
     },
     {
-      "title": "OpenAI gặp khó khăn huy động vốn: Bong bóng AI đang xì hơi?",
-      "summary": "Việc OpenAI đối mặt với áp lực tài chính cho thấy thị trường AI đang bước vào giai đoạn sàng lọc thực chất hơn. Đối với kỹ sư phần mềm và lập trình viên tại Việt Nam, điều này nhấn mạnh tầm quan trọng của việc làm chủ kỹ thuật lõi thay vì chỉ phụ thuộc vào các API mô hình ngôn ngữ lớn.",
+      "title": "OpenAI gặp khó khăn huy động vốn: Bong bóng AI đang dần xẹp xuống",
+      "summary": "Những thách thức tài chính của OpenAI cho thấy thị trường công nghệ đang tái định giá các giải pháp AI và LLM. Điều này tác động trực tiếp đến chiến lược tuyển dụng và xu hướng phát triển của các kỹ sư AI Agent cũng như lập trình viên Python tại Việt Nam trong thời gian tới.",
       "category": "industry_trend",
       "tags": [
         "AI Agent",
         "Python",
         "Thị trường IT",
-        "Xu hướng công nghệ"
+        "Tech Trends"
       ],
       "relevance_score": 8,
       "id": "838c23a05f14",
@@ -164,13 +181,13 @@
     },
     {
       "title": "Đánh giá hiệu năng mô hình AI Qwen4-35B-A3B trên nền tảng Artificial Analysis",
-      "summary": "Mô hình ngôn ngữ lớn Qwen4-35B-A3B đang thu hút sự chú ý lớn từ cộng đồng lập trình viên quốc tế nhờ khả năng tối ưu hóa hiệu năng và chi phí inference. Đây là thông tin công nghệ quan trọng giúp các kỹ sư AI và nhà phát triển Backend tại Việt Nam nắm bắt xu hướng ứng dụng mô hình mã nguồn mở mới nhất.",
+      "summary": "Mô hình ngôn ngữ lớn Qwen4-35B-A3B đang thu hút sự chú ý lớn từ cộng đồng lập trình viên quốc tế nhờ khả năng tối ưu hiệu suất và chi phí suy luận. Đây là cơ hội để các kỹ sư AI và Data Engineering tại Việt Nam cập nhật xu hướng phát triển AI agent tiên tiến mới nhất.",
       "category": "tech_innovation",
       "tags": [
         "AI Agent",
         "Python",
-        "Tech Innovation",
-        "Open Source"
+        "Data Engineering",
+        "Tech Innovation"
       ],
       "relevance_score": 8,
       "id": "479aad624a0c",
@@ -179,68 +196,34 @@
       "published_at": "2026-12-04T02:12:12Z"
     },
     {
-      "title": "Phản ứng cứng rắn của Jensen Huang trước Ủy ban Thượng viện Mỹ và tác động đến ngành công nghệ",
-      "summary": "Việc Jensen Huang trực tiếp đối mặt và giải trình trước Thượng viện Mỹ không chỉ ảnh hưởng đến chuỗi cung ứng phần cứng AI toàn cầu mà còn tác động lớn đến chiến lược phát triển của các kỹ sư Data Engineering và AI Agent. Sự kiện này định hình lại bức tranh công nghệ, mở ra nhiều cơ hội lẫn thách thức mới cho thị trường việc làm IT tại Việt Nam trong lĩnh vực AI và phần cứng.",
-      "category": "industry_trend",
-      "tags": [
-        "AI Agent",
-        "Data Engineering",
-        "Tech Trends",
-        "Vietnam IT"
-      ],
-      "relevance_score": 8,
-      "id": "3c4256a50864",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
-      "published_at": "2026-12-03T23:09:47Z"
-    },
-    {
-      "title": "Flux 3.1: Đột phá công nghệ tạo ảnh AI thế hệ mới",
-      "summary": "Flux 3.1 ra mắt mang đến những cải tiến vượt trội về khả năng tạo ảnh bằng trí tuệ nhân tạo, mở ra cơ hội mới cho các kỹ sư AI và nhà phát triển tối ưu hóa mô hình học sâu. Công nghệ này hứa hẹn thúc đẩy xu hướng ứng dụng AI agent trong xử lý đa phương tiện tại Việt Nam.",
+      "title": "Hướng dẫn chèn watermark hoặc logo vào live stream trên Ant Media Server",
+      "summary": "Việc thêm watermark phía server giúp bảo vệ bản quyền video trực tiếp nhưng đòi hỏi tài nguyên xử lý mã hóa lớn, đặc biệt là GPU. Kiến thức này rất hữu ích cho các kỹ sư Backend và Streaming làm việc với hạ tầng thời gian thực.",
       "category": "tech_innovation",
       "tags": [
-        "AI Agent",
+        "Backend",
         "Python",
-        "Tech Innovation",
-        "Deep Learning"
-      ],
-      "relevance_score": 8,
-      "id": "797f46c05499",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://bfl.ai/blog/flux-3-1",
-      "published_at": "2026-12-03T18:30:20Z"
-    },
-    {
-      "title": "Đảm bảo an toàn cho kết nối HTTPS trên trình duyệt Chrome",
-      "summary": "Google công bố các cập nhật bảo mật mới giúp tăng cường độ an toàn cho các kết nối HTTPS trên trình duyệt Chrome. Đây là kiến thức nền tảng quan trọng giúp các kỹ sư phần mềm và lập trình viên backend hiểu rõ hơn về bảo mật mạng và cách bảo vệ dữ liệu người dùng.",
-      "category": "tech_innovation",
-      "tags": [
-        "Bảo mật",
-        "HTTPS",
-        "Chrome",
-        "Backend"
+        "C++"
       ],
       "relevance_score": 7,
-      "id": "949bc47968e5",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome",
-      "published_at": "2026-12-04T05:16:56Z"
+      "id": "a3081f2f64d2",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/balazs_jantek_8677186e05e/how-to-add-a-watermark-or-logo-to-an-ant-media-server-live-stream-5bja",
+      "published_at": "2026-12-04T08:17:46Z"
     },
     {
-      "title": "Giải pháp Hard-fork khẩn cấp để bảo vệ tài sản người dùng trước mối đe dọa lượng tử",
-      "summary": "Bài viết phân tích các phương án kỹ thuật thực hiện hard-fork blockchain nhằm cứu tài sản người dùng trong tình huống khẩn cấp khi máy tính lượng tử phát triển vượt bậc. Đây là kiến thức chuyên sâu quan trọng cho các kỹ sư backend và phát triển hệ thống phân tán muốn nắm bắt xu hướng bảo mật tương lai.",
-      "category": "tech_innovation",
+      "title": "Giải pháp thu hồi công nợ thông minh cho doanh nghiệp CNTT",
+      "summary": "Tình trạng nợ quá hạn ảnh hưởng nghiêm trọng đến dòng tiền và hoạt động vận hành của các công ty phần mềm. Bài viết phân tích cách thức giải quyết hiệu quả để duy trì nguồn vốn và bảo vệ quan hệ đối tác khách hàng.",
+      "category": "industry_trend",
       "tags": [
-        "Blockchain",
-        "Security",
-        "Backend",
-        "Tech Trend"
+        "Tech Business",
+        "Cash Flow",
+        "Software Agency"
       ],
       "relevance_score": 6,
-      "id": "ee0c339dad6d",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
-      "published_at": "2026-12-03T20:15:19Z"
+      "id": "cee87637828b",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/baadshahrecoveryagency/unpaid-invoice-collection-agency-smart-solutions-for-recovering-overdue-payments-22in",
+      "published_at": "2026-12-04T10:12:44Z"
     }
   ]
 }
