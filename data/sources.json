@@ -1,0 +1,15 @@
+{
+  "rss_feeds": [
+    "https://hnrss.org/frontpage?points=100",
+    "https://dev.to/feed/tag/backend",
+    "https://dev.to/feed/tag/ai"
+  ],
+  "keywords": [
+    "Backend",
+    "Data Engineering",
+    "AI Agent",
+    "Python",
+    "C++",
+    "Fresher/Intern IT Việt Nam"
+  ]
+}

@@ -1,16 +1,1236 @@
 ---
+import '../styles/global.css';
+import articlesData from '../../data/articles.json';
+
+interface Article {
+  id: string;
+  title: string;
+  summary: string;
+  category: 'job_market' | 'tech_innovation' | 'industry_trend';
+  tags: string[];
+  relevance_score: number;
+  source_name: string;
+  url: string;
+  published_at: string;
+}
+
+const articles = (articlesData.articles ?? []) as Article[];
+const updatedAtIso = articlesData.updated_at || new Date().toISOString();
+const marketPulseNote =
+  articlesData.market_pulse_note ||
+  'Theo dõi nhịp đập thị trường việc làm IT và công nghệ mới mỗi ngày.';
+
+const formattedUpdatedAt = new Intl.DateTimeFormat('vi-VN', {
+  timeZone: 'Asia/Ho_Chi_Minh',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+}).format(new Date(updatedAtIso));
+
+const categoryLabels: Record<Article['category'], string> = {
+  job_market: 'Thị trường việc làm',
+  tech_innovation: 'Đổi mới công nghệ',
+  industry_trend: 'Xu hướng ngành',
+};
+
+const categoryStyles: Record<Article['category'], string> = {
+  job_market: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  tech_innovation: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+  industry_trend: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+};
+
+function getScoreBadgeClass(score: number): string {
+  if (score >= 9) return 'bg-cyan-500/15 text-cyan-300 border-cyan-400/40';
+  if (score >= 8) return 'bg-blue-500/15 text-blue-300 border-blue-400/40';
+  return 'bg-slate-700/50 text-slate-300 border-slate-600/60';
+}
+
+function formatDateShort(iso: string): string {
+  try {
+    return new Intl.DateTimeFormat('vi-VN', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      day: '2-digit',
+      month: '2-digit',
+    }).format(new Date(iso));
+  } catch {
+    return '';
+  }
+}
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IT Pulse Radar — Nhịp đập Thị trường Việc làm & Công nghệ IT</title>
+    <meta
+      name="description"
+      content="Cổng tổng hợp tin tức thị trường việc làm IT Việt Nam, đổi mới công nghệ và xu hướng ngành được chọn lọc bởi AI."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="radar-grid-bg text-slate-100 antialiased selection:bg-blue-500/30 selection:text-white">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0b0b10]/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-3">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400"
+            aria-hidden="true"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" class="opacity-40" />
+              <circle cx="12" cy="12" r="5" class="opacity-70" />
+              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+              <path d="M12 12l6-6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg font-bold tracking-tight text-white sm:text-xl">IT Pulse Radar</h1>
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300"
+              >
+                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
+                LIVE
+              </span>
+            </div>
+            <p class="font-mono-tech text-xs text-slate-400">
+              Cập nhật: <span id="last-updated-time">{formattedUpdatedAt}</span> (GMT+7) •
+              <span id="visible-count" class="text-slate-200">{articles.length}</span>/{articles.length} tin
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="open-sources-btn"
+            type="button"
+            class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 sm:text-sm"
+          >
+            ⚙️ Nguồn tin
+          </button>
+          <button
+            id="open-refresh-btn"
+            type="button"
+            class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 sm:text-sm"
+          >
+            🔄 Cập nhật
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Workflow Status Bar (hidden by default) -->
+      <div
+        id="live-status-bar"
+        class="hidden border-t border-blue-500/30 bg-blue-950/50 px-4 py-2.5 sm:px-6"
+        role="status"
+        aria-live="polite"
+      >
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex items-center gap-2.5">
+            <span id="live-status-dot" class="h-2.5 w-2.5 animate-ping rounded-full bg-cyan-400"></span>
+            <span id="live-status-text" class="font-medium text-cyan-200">
+              Đang kích hoạt luồng thu thập dữ liệu trên GitHub Actions...
+            </span>
+          </div>
+          <div class="flex items-center gap-3">
+            <a
+              id="live-status-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden font-mono-tech text-xs text-blue-300 underline decoration-blue-400/50 underline-offset-2 hover:text-blue-200"
+            >
+              Xem log GitHub ↗
+            </a>
+            <button
+              id="live-status-close"
+              type="button"
+              class="hidden cursor-pointer rounded border border-slate-600 px-2 py-0.5 text-xs text-slate-300 hover:bg-slate-800"
+            >
+              Đóng
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
+      <!-- Market Pulse Banner -->
+      <section
+        aria-label="Nhịp đập thị trường"
+        class="rounded-2xl border border-blue-500/25 bg-gradient-to-r from-[#131826] via-[#15192a] to-[#111827] p-4 shadow-lg shadow-black/20 sm:p-5"
+      >
+        <div class="flex items-start gap-3">
+          <span
+            class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-300"
+            aria-hidden="true"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div>
+            <p class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-cyan-300">
+              Nhịp đập thị trường hôm nay
+            </p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-200 sm:text-base">{marketPulseNote}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter & Search Controls -->
+      <section aria-label="Bộ lọc và tìm kiếm" class="space-y-3">
+        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <!-- Category Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Chuyên mục tin tức">
+            <button
+              type="button"
+              data-category="all"
+              class="category-tab min-h-[40px] cursor-pointer rounded-lg border border-blue-500 bg-blue-600/20 px-3.5 py-1.5 text-xs font-semibold text-blue-200 transition-colors sm:text-sm"
+              aria-pressed="true"
+            >
+              Tất cả
+            </button>
+            <button
+              type="button"
+              data-category="job_market"
+              class="category-tab min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 sm:text-sm"
+              aria-pressed="false"
+            >
+              Thị trường việc làm
+            </button>
+            <button
+              type="button"
+              data-category="tech_innovation"
+              class="category-tab min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 sm:text-sm"
+              aria-pressed="false"
+            >
+              Đổi mới công nghệ
+            </button>
+            <button
+              type="button"
+              data-category="industry_trend"
+              class="category-tab min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 sm:text-sm"
+              aria-pressed="false"
+            >
+              Xu hướng ngành
+            </button>
+          </div>
+
+          <!-- Quick Toggles + Search -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              id="filter-bookmarks-btn"
+              type="button"
+              class="min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-amber-500/60 sm:text-sm"
+              aria-pressed="false"
+            >
+              🔖 Đã lưu (<span id="bookmark-count">0</span>)
+            </button>
+            <button
+              id="filter-high-score-btn"
+              type="button"
+              class="min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-500/60 sm:text-sm"
+              aria-pressed="false"
+            >
+              ★ Tin 8+ điểm
+            </button>
+            <div class="relative min-w-[220px] flex-1 sm:w-64 sm:flex-none">
+              <label for="search-input" class="sr-only">Tìm kiếm tin tức theo tiêu đề, tóm tắt, nguồn hoặc thẻ</label>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Tìm tiêu đề, nguồn, #tag..."
+                class="min-h-[40px] w-full rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
+              />
+              <svg
+                class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Articles Grid -->
+      <section aria-label="Danh sách bài viết">
+        <div id="articles-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article) => (
+            <article
+              class="article-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#141620] p-5 transition-all duration-200 hover:border-blue-500/45 hover:bg-[#181b28]"
+              data-id={article.id}
+              data-category={article.category}
+              data-score={article.relevance_score}
+              data-title={article.title}
+              data-summary={article.summary}
+              data-source={article.source_name}
+              data-url={article.url}
+              data-tags={JSON.stringify(article.tags)}
+              data-search={`${article.title} ${article.summary} ${article.source_name} ${article.tags.join(' ')}`.toLowerCase()}
+            >
+              <div>
+                <!-- Card Top Meta -->
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-medium ${categoryStyles[article.category]}`}
+                  >
+                    {categoryLabels[article.category]}
+                  </span>
+
+                  <div class="flex items-center gap-2">
+                    <span
+                      class={`font-mono-tech inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold ${getScoreBadgeClass(article.relevance_score)}`}
+                      title="Mức độ liên quan"
+                    >
+                      {article.relevance_score}/10
+                    </span>
+                    <button
+                      type="button"
+                      class="bookmark-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/80 text-base text-slate-400 transition-colors hover:border-amber-400/60 hover:text-amber-300"
+                      data-bookmark-id={article.id}
+                      aria-label={`Lưu bài viết ${article.title}`}
+                      aria-pressed="false"
+                      title="Đánh dấu bài viết"
+                    >
+                      ☆
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Title -->
+                <h2 class="mt-3 text-base leading-snug font-semibold text-slate-50">
+                  <a
+                    href={article.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-colors hover:text-blue-400"
+                  >
+                    {article.title}
+                  </a>
+                </h2>
+
+                <!-- Summary -->
+                <p class="mt-2.5 text-sm leading-relaxed text-slate-300">{article.summary}</p>
+
+                <!-- Clickable Tags -->
+                <div class="mt-3.5 flex flex-wrap gap-1.5">
+                  {article.tags.slice(0, 4).map((tag) => (
+                    <button
+                      type="button"
+                      class="tag-chip cursor-pointer rounded-md border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 font-mono-tech text-[11px] text-slate-300 transition-colors hover:border-blue-400/60 hover:text-blue-200"
+                      data-tag={tag}
+                    >
+                      #{tag}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Card Footer -->
+              <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-800/90 pt-3">
+                <div class="min-w-0 truncate text-xs text-slate-400">
+                  <span class="font-medium text-slate-300">{article.source_name}</span>
+                  {article.published_at && (
+                    <span class="font-mono-tech"> • {formatDateShort(article.published_at)}</span>
+                  )}
+                </div>
+
+                <div class="flex shrink-0 items-center gap-2">
+                  <button
+                    type="button"
+                    class="deep-dive-btn min-h-[34px] cursor-pointer rounded-lg border border-blue-500/35 bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-300 transition-colors hover:bg-blue-500/20"
+                    data-article-id={article.id}
+                  >
+                    ✨ Phân tích sâu
+                  </button>
+                  <a
+                    href={article.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[34px] items-center rounded-lg border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
+                  >
+                    Nguồn ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Empty State -->
+        <div
+          id="empty-state"
+          class="hidden flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-12 text-center"
+        >
+          <p class="text-base font-semibold text-slate-200">Không tìm thấy bài viết phù hợp</p>
+          <p class="mt-1 text-sm text-slate-400">
+            Hãy thử bỏ bớt điều kiện lọc hoặc thay đổi từ khóa tìm kiếm.
+          </p>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="mt-4 min-h-[40px] cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500"
+          >
+            Đặt lại bộ lọc
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dialog 1: Deep Dive AI Analysis -->
+    <dialog id="deep-dive-dialog" class="radar-dialog w-[95vw] max-w-2xl p-0" aria-labelledby="dd-title">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 p-5">
+        <div>
+          <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-blue-400">
+            AI Deep Dive • Career & Technical Mentor
+          </span>
+          <h3 id="dd-title" class="mt-1 text-lg font-bold text-white"></h3>
+        </div>
+        <button
+          type="button"
+          data-close-dialog="deep-dive-dialog"
+          class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white"
+          aria-label="Đóng hộp thoại phân tích sâu"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="dd-body" class="space-y-5 p-5 text-sm leading-relaxed text-slate-200"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900/60 px-5 py-3.5">
+        <span id="dd-cache-note" class="font-mono-tech text-xs text-slate-400"></span>
+        <div class="flex items-center gap-2">
+          <button
+            id="dd-export-md-btn"
+            type="button"
+            disabled
+            class="min-h-[38px] cursor-pointer rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            📥 Lưu .md
+          </button>
+          <button
+            type="button"
+            data-close-dialog="deep-dive-dialog"
+            class="min-h-[38px] cursor-pointer rounded-lg border border-slate-700 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Dialog 2: PIN Verification for Trigger Update -->
+    <dialog id="pin-dialog" class="radar-dialog w-[92vw] max-w-md p-0" aria-labelledby="pin-dialog-title">
+      <form id="pin-form" class="p-5">
+        <div class="flex items-center justify-between">
+          <h3 id="pin-dialog-title" class="text-base font-bold text-white">Xác thực PIN cập nhật tin</h3>
+          <button
+            type="button"
+            data-close-dialog="pin-dialog"
+            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white"
+            aria-label="Đóng hộp thoại PIN"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p class="mt-2 text-sm text-slate-300">
+          Nhập mã PIN quản trị để kích hoạt GitHub Actions thu thập và biên tập lại bảng tin mới nhất.
+        </p>
+
+        <div class="mt-4">
+          <label for="refresh-pin-input" class="block text-xs font-medium text-slate-300">Mã PIN</label>
+          <input
+            id="refresh-pin-input"
+            type="password"
+            inputmode="numeric"
+            autocomplete="current-password"
+            required
+            placeholder="Nhập mã PIN..."
+            class="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono-tech text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+          />
+        </div>
+
+        <p id="pin-error-msg" class="mt-2.5 hidden text-xs font-medium text-red-400" role="alert"></p>
+
+        <div class="mt-5 flex justify-end gap-2">
+          <button
+            type="button"
+            data-close-dialog="pin-dialog"
+            class="min-h-[40px] cursor-pointer rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800"
+          >
+            Hủy
+          </button>
+          <button
+            id="pin-submit-btn"
+            type="submit"
+            class="min-h-[40px] cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
+          >
+            Kích hoạt ngay
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Dialog 3: Sources & Keywords Manager -->
+    <dialog id="sources-dialog" class="radar-dialog w-[95vw] max-w-2xl p-0" aria-labelledby="sources-dialog-title">
+      <div class="flex items-center justify-between border-b border-slate-800 p-5">
+        <div>
+          <h3 id="sources-dialog-title" class="text-base font-bold text-white">Quản lý Nguồn RSS & Từ khóa</h3>
+          <p class="mt-0.5 text-xs text-slate-400">Đồng bộ trực tiếp với file data/sources.json trên GitHub</p>
+        </div>
+        <button
+          type="button"
+          data-close-dialog="sources-dialog"
+          class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white"
+          aria-label="Đóng hộp thoại nguồn tin"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-5 p-5">
+        <p id="sources-status-msg" class="hidden rounded-lg border px-3 py-2 text-xs font-medium"></p>
+
+        <!-- RSS Feeds Section -->
+        <div>
+          <label for="new-rss-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+            Danh sách RSS Feeds
+          </label>
+          <div class="mt-2 flex gap-2">
+            <input
+              id="new-rss-input"
+              type="url"
+              placeholder="https://example.com/feed.xml"
+              class="min-h-[40px] flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            />
+            <button
+              id="add-rss-btn"
+              type="button"
+              class="min-h-[40px] cursor-pointer rounded-lg border border-blue-500/40 bg-blue-500/15 px-3.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/25"
+            >
+              + Thêm RSS
+            </button>
+          </div>
+          <ul id="rss-list" class="mt-2.5 max-h-40 space-y-1.5 overflow-y-auto"></ul>
+        </div>
+
+        <!-- Keywords Section -->
+        <div>
+          <label for="new-keyword-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+            Từ khóa trọng tâm
+          </label>
+          <div class="mt-2 flex gap-2">
+            <input
+              id="new-keyword-input"
+              type="text"
+              placeholder="Ví dụ: Go, Rust, Kubernetes..."
+              class="min-h-[40px] flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            />
+            <button
+              id="add-keyword-btn"
+              type="button"
+              class="min-h-[40px] cursor-pointer rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/25"
+            >
+              + Thêm từ khóa
+            </button>
+          </div>
+          <div id="keyword-list" class="mt-2.5 flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- PIN to Save -->
+        <div class="border-t border-slate-800 pt-4">
+          <label for="sources-pin-input" class="block text-xs font-medium text-slate-300">
+            Mã PIN xác thực để lưu lên GitHub
+          </label>
+          <div class="mt-1.5 flex flex-col gap-2 sm:flex-row">
+            <input
+              id="sources-pin-input"
+              type="password"
+              inputmode="numeric"
+              placeholder="Nhập mã PIN..."
+              class="min-h-[40px] flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono-tech text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            />
+            <button
+              id="save-sources-btn"
+              type="button"
+              class="min-h-[40px] cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
+            >
+              Lưu cấu hình lên GitHub
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      interface DeepDiveResult {
+        career_impact: string;
+        learning_roadmap: Array<{ step: string; action: string }>;
+        mini_project: { name: string; description: string; tech_stack: string[] };
+      }
+
+      const BOOKMARKS_KEY = 'it_pulse_bookmarks';
+      const DEEP_DIVE_PREFIX = 'it_pulse_deep_dive_';
+
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.article-card'));
+      const visibleCountEl = document.getElementById('visible-count');
+      const emptyStateEl = document.getElementById('empty-state');
+      const gridEl = document.getElementById('articles-grid');
+      const searchInput = document.getElementById('search-input') as HTMLInputElement;
+      const bookmarkCountEl = document.getElementById('bookmark-count');
+      const filterBookmarksBtn = document.getElementById('filter-bookmarks-btn') as HTMLButtonElement;
+      const filterHighScoreBtn = document.getElementById('filter-high-score-btn') as HTMLButtonElement;
+      const categoryTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.category-tab'));
+
+      let activeCategory = 'all';
+      let onlyBookmarks = false;
+      let onlyHighScore = false;
+      let bookmarks = new Set<string>(loadBookmarks());
+
+      function loadBookmarks(): string[] {
+        try {
+          const raw = localStorage.getItem(BOOKMARKS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveBookmarks(): void {
+        localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(Array.from(bookmarks)));
+      }
+
+      function syncBookmarkButtons(): void {
+        if (bookmarkCountEl) bookmarkCountEl.textContent = String(bookmarks.size);
+        document.querySelectorAll<HTMLButtonElement>('.bookmark-btn').forEach((btn) => {
+          const id = btn.dataset.bookmarkId || '';
+          const active = bookmarks.has(id);
+          btn.textContent = active ? '★' : '☆';
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('text-amber-300', active);
+          btn.classList.toggle('border-amber-400/60', active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+      }
+
+      function applyFilters(): void {
+        const query = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+
+        for (const card of cards) {
+          const id = card.dataset.id || '';
+          const category = card.dataset.category || '';
+          const score = Number(card.dataset.score || '0');
+          const searchBlob = card.dataset.search || '';
+
+          const matchCategory = activeCategory === 'all' || category === activeCategory;
+          const matchBookmark = !onlyBookmarks || bookmarks.has(id);
+          const matchScore = !onlyHighScore || score >= 8;
+          const matchSearch = !query || searchBlob.includes(query);
+
+          const visible = matchCategory && matchBookmark && matchScore && matchSearch;
+          card.classList.toggle('hidden', !visible);
+          if (visible) shown += 1;
+        }
+
+        if (visibleCountEl) visibleCountEl.textContent = String(shown);
+        if (emptyStateEl && gridEl) {
+          emptyStateEl.classList.toggle('hidden', shown > 0);
+          emptyStateEl.classList.toggle('flex', shown === 0);
+          gridEl.classList.toggle('hidden', shown === 0);
+        }
+      }
+
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCategory = tab.dataset.category || 'all';
+          categoryTabs.forEach((t) => {
+            const selected = t === tab;
+            t.setAttribute('aria-pressed', String(selected));
+            t.classList.toggle('border-blue-500', selected);
+            t.classList.toggle('bg-blue-600/20', selected);
+            t.classList.toggle('text-blue-200', selected);
+            t.classList.toggle('font-semibold', selected);
+            t.classList.toggle('border-slate-700', !selected);
+            t.classList.toggle('bg-slate-900/70', !selected);
+            t.classList.toggle('text-slate-300', !selected);
+          });
+          applyFilters();
+        });
+      });
+
+      filterBookmarksBtn.addEventListener('click', () => {
+        onlyBookmarks = !onlyBookmarks;
+        filterBookmarksBtn.setAttribute('aria-pressed', String(onlyBookmarks));
+        filterBookmarksBtn.classList.toggle('border-amber-500', onlyBookmarks);
+        filterBookmarksBtn.classList.toggle('bg-amber-500/15', onlyBookmarks);
+        filterBookmarksBtn.classList.toggle('text-amber-200', onlyBookmarks);
+        applyFilters();
+      });
+
+      filterHighScoreBtn.addEventListener('click', () => {
+        onlyHighScore = !onlyHighScore;
+        filterHighScoreBtn.setAttribute('aria-pressed', String(onlyHighScore));
+        filterHighScoreBtn.classList.toggle('border-cyan-500', onlyHighScore);
+        filterHighScoreBtn.classList.toggle('bg-cyan-500/15', onlyHighScore);
+        filterHighScoreBtn.classList.toggle('text-cyan-200', onlyHighScore);
+        applyFilters();
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+        activeCategory = 'all';
+        onlyBookmarks = false;
+        onlyHighScore = false;
+        searchInput.value = '';
+        categoryTabs[0]?.click();
+        filterBookmarksBtn.setAttribute('aria-pressed', 'false');
+        filterBookmarksBtn.classList.remove('border-amber-500', 'bg-amber-500/15', 'text-amber-200');
+        filterHighScoreBtn.setAttribute('aria-pressed', 'false');
+        filterHighScoreBtn.classList.remove('border-cyan-500', 'bg-cyan-500/15', 'text-cyan-200');
+        applyFilters();
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('.bookmark-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.bookmarkId || '';
+          if (!id) return;
+          if (bookmarks.has(id)) bookmarks.delete(id);
+          else bookmarks.add(id);
+          saveBookmarks();
+          syncBookmarkButtons();
+          if (onlyBookmarks) applyFilters();
+        });
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('.tag-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          searchInput.value = chip.dataset.tag || '';
+          applyFilters();
+          searchInput.focus();
+        });
+      });
+
+      // Generic dialog close wiring
+      document.querySelectorAll<HTMLButtonElement>('[data-close-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dialogId = btn.dataset.closeDialog || '';
+          const dlg = document.getElementById(dialogId) as HTMLDialogElement | null;
+          dlg?.close();
+        });
+      });
+
+      // --- Modal 1: Deep Dive AI ---
+      const ddDialog = document.getElementById('deep-dive-dialog') as HTMLDialogElement;
+      const ddTitle = document.getElementById('dd-title') as HTMLElement;
+      const ddBody = document.getElementById('dd-body') as HTMLElement;
+      const ddCacheNote = document.getElementById('dd-cache-note') as HTMLElement;
+      const ddExportBtn = document.getElementById('dd-export-md-btn') as HTMLButtonElement;
+
+      let activeDeepDiveContext: {
+        id: string;
+        title: string;
+        source: string;
+        url: string;
+        tags: string[];
+        score: string;
+        result: DeepDiveResult | null;
+      } | null = null;
+
+      function toVietnameseSlug(text: string): string {
+        return text
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[đĐ]/g, 'd')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 64) || 'it-pulse-note';
+      }
+
+      function escapeHtml(raw: string): string {
+        return raw
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderDeepDiveResult(data: DeepDiveResult, fromCache: boolean): void {
+        const stepsHtml = (data.learning_roadmap || [])
+          .map(
+            (s, i) => `
+              <li class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                <p class="font-semibold text-blue-300">Bước ${i + 1}: ${escapeHtml(s.step)}</p>
+                <p class="mt-1 text-slate-300">${escapeHtml(s.action)}</p>
+              </li>
+            `,
+          )
+          .join('');
+
+        const stackHtml = (data.mini_project?.tech_stack || [])
+          .map(
+            (t) =>
+              `<span class="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono-tech text-xs text-cyan-200">${escapeHtml(t)}</span>`,
+          )
+          .join('');
+
+        ddBody.innerHTML = `
+          <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
+            <h4 class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-emerald-300">
+              Tác động nghề nghiệp
+            </h4>
+            <p class="mt-1.5 text-slate-200">${escapeHtml(data.career_impact || '')}</p>
+          </div>
+          <div>
+            <h4 class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-blue-300">
+              Lộ trình học 3 bước
+            </h4>
+            <ol class="mt-2 space-y-2">${stepsHtml}</ol>
+          </div>
+          <div class="rounded-xl border border-purple-500/25 bg-purple-500/5 p-4">
+            <h4 class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-purple-300">
+              Gợi ý Mini Project cho CV
+            </h4>
+            <p class="mt-1.5 font-semibold text-white">${escapeHtml(data.mini_project?.name || '')}</p>
+            <p class="mt-1 text-slate-300">${escapeHtml(data.mini_project?.description || '')}</p>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">${stackHtml}</div>
+          </div>
+        `;
+        ddCacheNote.textContent = fromCache ? 'Đã tải từ bộ nhớ đệm trình duyệt' : 'Phân tích trực tiếp từ Gemini';
+        ddExportBtn.disabled = false;
+      }
+
+      async function openDeepDive(card: HTMLElement): Promise<void> {
+        const id = card.dataset.id || '';
+        const title = card.dataset.title || '';
+        const summary = card.dataset.summary || '';
+        const source = card.dataset.source || '';
+        const url = card.dataset.url || '';
+        const score = card.dataset.score || '0';
+        const tags: string[] = JSON.parse(card.dataset.tags || '[]');
+
+        activeDeepDiveContext = { id, title, source, url, tags, score, result: null };
+        ddTitle.textContent = title;
+        ddExportBtn.disabled = true;
+        ddCacheNote.textContent = '';
+
+        const cachedRaw = localStorage.getItem(`${DEEP_DIVE_PREFIX}${id}`);
+        if (cachedRaw) {
+          try {
+            const cached = JSON.parse(cachedRaw) as DeepDiveResult;
+            activeDeepDiveContext.result = cached;
+            renderDeepDiveResult(cached, true);
+            ddDialog.showModal();
+            return;
+          } catch {
+            localStorage.removeItem(`${DEEP_DIVE_PREFIX}${id}`);
+          }
+        }
+
+        ddBody.innerHTML = `
+          <div class="flex items-center gap-3 py-8 text-slate-300">
+            <span class="h-5 w-5 animate-spin rounded-full border-2 border-blue-400 border-t-transparent"></span>
+            <span>Đang phân tích tác động nghề nghiệp & lộ trình học bằng AI...</span>
+          </div>
+        `;
+        ddDialog.showModal();
+
+        try {
+          const res = await fetch('/api/deep-dive', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, summary, tags }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || `Lỗi máy chủ (${res.status})`);
+          }
+          localStorage.setItem(`${DEEP_DIVE_PREFIX}${id}`, JSON.stringify(data));
+          if (activeDeepDiveContext?.id === id) {
+            activeDeepDiveContext.result = data;
+            renderDeepDiveResult(data, false);
+          }
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : 'Không thể phân tích bài viết.';
+          ddBody.innerHTML = `
+            <div class="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-200">
+              <p class="font-semibold">Phân tích không thành công</p>
+              <p class="mt-1 text-xs">${escapeHtml(msg)}</p>
+            </div>
+          `;
+        }
+      }
+
+      document.querySelectorAll<HTMLButtonElement>('.deep-dive-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.article-card') as HTMLElement | null;
+          if (card) void openDeepDive(card);
+        });
+      });
+
+      ddExportBtn.addEventListener('click', () => {
+        if (!activeDeepDiveContext?.result) return;
+        const { title, source, url, tags, score, result } = activeDeepDiveContext;
+        const today = new Date().toISOString().slice(0, 10);
+        const yamlTags = tags.map((t) => `  - "${t.replace(/"/g, '\\"')}"`).join('\n');
+        const roadmapMd = (result.learning_roadmap || [])
+          .map((s, idx) => `${idx + 1}. **${s.step}**: ${s.action}`)
+          .join('\n');
+        const mdContent = [
+          '---',
+          `title: "${title.replace(/"/g, '\\"')}"`,
+          `source: "${source.replace(/"/g, '\\"')}"`,
+          `url: "${url}"`,
+          `relevance_score: ${score}`,
+          `created_at: ${today}`,
+          'tags:',
+          yamlTags || '  - "IT"',
+          '---',
+          '',
+          `# ${title}`,
+          '',
+          `> Nguồn: [${source}](${url})`,
+          '',
+          '## Tác động nghề nghiệp',
+          result.career_impact,
+          '',
+          '## Lộ trình học 3 bước',
+          roadmapMd,
+          '',
+          `## Mini Project gợi ý: ${result.mini_project?.name || ''}`,
+          result.mini_project?.description || '',
+          '',
+          `- **Tech stack**: ${(result.mini_project?.tech_stack || []).join(', ')}`,
+          '',
+        ].join('\n');
+
+        const blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8' });
+        const downloadUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = downloadUrl;
+        a.download = `${toVietnameseSlug(title)}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(downloadUrl);
+      });
+
+      // --- Modal 2 & Live Status Bar: Trigger Workflow Update ---
+      const pinDialog = document.getElementById('pin-dialog') as HTMLDialogElement;
+      const pinForm = document.getElementById('pin-form') as HTMLFormElement;
+      const pinInput = document.getElementById('refresh-pin-input') as HTMLInputElement;
+      const pinErrorEl = document.getElementById('pin-error-msg') as HTMLElement;
+      const pinSubmitBtn = document.getElementById('pin-submit-btn') as HTMLButtonElement;
+
+      const liveBar = document.getElementById('live-status-bar') as HTMLElement;
+      const liveDot = document.getElementById('live-status-dot') as HTMLElement;
+      const liveText = document.getElementById('live-status-text') as HTMLElement;
+      const liveLink = document.getElementById('live-status-link') as HTMLAnchorElement;
+      const liveClose = document.getElementById('live-status-close') as HTMLButtonElement;
+
+      let pollTimer: number | null = null;
+      let reloadTimer: number | null = null;
+
+      function stopStatusTimers(): void {
+        if (pollTimer !== null) {
+          window.clearInterval(pollTimer);
+          pollTimer = null;
+        }
+        if (reloadTimer !== null) {
+          window.clearInterval(reloadTimer);
+          reloadTimer = null;
+        }
+      }
+
+      liveClose.addEventListener('click', () => {
+        stopStatusTimers();
+        liveBar.classList.add('hidden');
+      });
+
+      function startWorkflowPolling(triggeredAtIso: string): void {
+        stopStatusTimers();
+        const triggerMs = Date.parse(triggeredAtIso) - 10_000;
+        liveBar.classList.remove('hidden');
+        liveDot.className = 'h-2.5 w-2.5 animate-ping rounded-full bg-cyan-400';
+        liveText.textContent = 'Đã gửi yêu cầu. Đang chờ GitHub Actions khởi chạy...';
+        liveLink.classList.add('hidden');
+        liveClose.classList.add('hidden');
+
+        const checkStatus = async () => {
+          try {
+            const res = await fetch('/api/workflow-status', { cache: 'no-store' });
+            if (!res.ok) return;
+            const run = (await res.json()) as {
+              id: number | null;
+              status: string | null;
+              conclusion: string | null;
+              created_at: string | null;
+              html_url: string | null;
+            };
+
+            if (!run.id || !run.created_at || Date.parse(run.created_at) < triggerMs) {
+              return;
+            }
+
+            if (run.html_url) {
+              liveLink.href = run.html_url;
+              liveLink.classList.remove('hidden');
+            }
+
+            if (run.status === 'queued') {
+              liveText.textContent = `Workflow #${run.id} đang trong hàng đợi GitHub Actions...`;
+            } else if (run.status === 'in_progress') {
+              liveText.textContent = `Workflow #${run.id} đang thu thập và biên tập tin bằng AI...`;
+            } else if (run.status === 'completed') {
+              if (pollTimer !== null) {
+                window.clearInterval(pollTimer);
+                pollTimer = null;
+              }
+              if (run.conclusion === 'success') {
+                liveDot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-400';
+                let secondsLeft = 25;
+                liveText.textContent = `Cập nhật hoàn tất! Đang chờ Vercel build lại (${secondsLeft}s)...`;
+                reloadTimer = window.setInterval(() => {
+                  secondsLeft -= 1;
+                  if (secondsLeft <= 0) {
+                    if (reloadTimer !== null) window.clearInterval(reloadTimer);
+                    window.location.reload();
+                    return;
+                  }
+                  liveText.textContent = `Cập nhật hoàn tất! Đang chờ Vercel build lại (${secondsLeft}s)...`;
+                }, 1000);
+              } else {
+                liveDot.className = 'h-2.5 w-2.5 rounded-full bg-red-400';
+                liveText.textContent = `Workflow kết thúc với trạng thái: ${run.conclusion || 'failed'}.`;
+                liveClose.classList.remove('hidden');
+              }
+            }
+          } catch {
+            // Keep polling silently on transient network hiccup
+          }
+        };
+
+        void checkStatus();
+        pollTimer = window.setInterval(checkStatus, 4000);
+      }
+
+      document.getElementById('open-refresh-btn')?.addEventListener('click', () => {
+        pinInput.value = '';
+        pinErrorEl.classList.add('hidden');
+        pinDialog.showModal();
+        pinInput.focus();
+      });
+
+      pinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        pinErrorEl.classList.add('hidden');
+        pinSubmitBtn.disabled = true;
+        pinSubmitBtn.textContent = 'Đang xác thực...';
+
+        try {
+          const res = await fetch('/api/trigger-update', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin: pinInput.value.trim() }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || 'Không thể kích hoạt cập nhật.');
+          }
+          pinDialog.close();
+          startWorkflowPolling(data.triggered_at || new Date().toISOString());
+        } catch (err) {
+          pinErrorEl.textContent = err instanceof Error ? err.message : 'Lỗi kết nối máy chủ.';
+          pinErrorEl.classList.remove('hidden');
+        } finally {
+          pinSubmitBtn.disabled = false;
+          pinSubmitBtn.textContent = 'Kích hoạt ngay';
+        }
+      });
+
+      // --- Modal 3: Sources & Keywords Manager ---
+      const sourcesDialog = document.getElementById('sources-dialog') as HTMLDialogElement;
+      const sourcesStatusEl = document.getElementById('sources-status-msg') as HTMLElement;
+      const rssListEl = document.getElementById('rss-list') as HTMLElement;
+      const keywordListEl = document.getElementById('keyword-list') as HTMLElement;
+      const newRssInput = document.getElementById('new-rss-input') as HTMLInputElement;
+      const newKeywordInput = document.getElementById('new-keyword-input') as HTMLInputElement;
+      const sourcesPinInput = document.getElementById('sources-pin-input') as HTMLInputElement;
+      const saveSourcesBtn = document.getElementById('save-sources-btn') as HTMLButtonElement;
+
+      let stateFeeds: string[] = [];
+      let stateKeywords: string[] = [];
+
+      function showSourcesStatus(text: string, type: 'info' | 'success' | 'error'): void {
+        sourcesStatusEl.textContent = text;
+        sourcesStatusEl.className = 'rounded-lg border px-3 py-2 text-xs font-medium';
+        if (type === 'success') {
+          sourcesStatusEl.classList.add('border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-200');
+        } else if (type === 'error') {
+          sourcesStatusEl.classList.add('border-red-500/40', 'bg-red-500/10', 'text-red-200');
+        } else {
+          sourcesStatusEl.classList.add('border-blue-500/40', 'bg-blue-500/10', 'text-blue-200');
+        }
+      }
+
+      function renderSourcesState(): void {
+        rssListEl.innerHTML = stateFeeds.length
+          ? stateFeeds
+              .map(
+                (feed, idx) => `
+                  <li class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2 text-xs">
+                    <span class="truncate font-mono-tech text-slate-200">${escapeHtml(feed)}</span>
+                    <button
+                      type="button"
+                      data-remove-rss="${idx}"
+                      class="shrink-0 cursor-pointer rounded px-2 py-0.5 text-red-400 hover:bg-red-500/15"
+                      aria-label="Xóa nguồn ${escapeHtml(feed)}"
+                    >
+                      Xóa
+                    </button>
+                  </li>
+                `,
+              )
+              .join('')
+          : '<li class="text-xs text-slate-500">Chưa có nguồn RSS nào.</li>';
+
+        keywordListEl.innerHTML = stateKeywords.length
+          ? stateKeywords
+              .map(
+                (kw, idx) => `
+                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs text-slate-200">
+                    ${escapeHtml(kw)}
+                    <button
+                      type="button"
+                      data-remove-kw="${idx}"
+                      class="cursor-pointer text-slate-400 hover:text-red-400"
+                      aria-label="Xóa từ khóa ${escapeHtml(kw)}"
+                    >
+                      ✕
+                    </button>
+                  </span>
+                `,
+              )
+              .join('')
+          : '<span class="text-xs text-slate-500">Chưa có từ khóa nào.</span>';
+
+        rssListEl.querySelectorAll<HTMLButtonElement>('[data-remove-rss]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.removeRss);
+            stateFeeds.splice(idx, 1);
+            renderSourcesState();
+          });
+        });
+
+        keywordListEl.querySelectorAll<HTMLButtonElement>('[data-remove-kw]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.removeKw);
+            stateKeywords.splice(idx, 1);
+            renderSourcesState();
+          });
+        });
+      }
+
+      document.getElementById('open-sources-btn')?.addEventListener('click', async () => {
+        sourcesPinInput.value = '';
+        showSourcesStatus('Đang tải cấu hình từ GitHub...', 'info');
+        sourcesDialog.showModal();
+
+        try {
+          const res = await fetch('/api/sources', { cache: 'no-store' });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Không thể tải cấu hình.');
+          stateFeeds = Array.isArray(data.rss_feeds) ? data.rss_feeds : [];
+          stateKeywords = Array.isArray(data.keywords) ? data.keywords : [];
+          renderSourcesState();
+          sourcesStatusEl.className = 'hidden';
+        } catch (err) {
+          showSourcesStatus(err instanceof Error ? err.message : 'Lỗi tải dữ liệu.', 'error');
+        }
+      });
+
+      document.getElementById('add-rss-btn')?.addEventListener('click', () => {
+        const val = newRssInput.value.trim();
+        if (!val) return;
+        try {
+          const parsed = new URL(val);
+          if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new Error();
+        } catch {
+          showSourcesStatus('URL RSS phải bắt đầu bằng http:// hoặc https://', 'error');
+          return;
+        }
+        if (!stateFeeds.includes(val)) stateFeeds.push(val);
+        newRssInput.value = '';
+        sourcesStatusEl.className = 'hidden';
+        renderSourcesState();
+      });
+
+      document.getElementById('add-keyword-btn')?.addEventListener('click', () => {
+        const val = newKeywordInput.value.trim();
+        if (!val) return;
+        if (!stateKeywords.some((k) => k.toLowerCase() === val.toLowerCase())) {
+          stateKeywords.push(val);
+        }
+        newKeywordInput.value = '';
+        sourcesStatusEl.className = 'hidden';
+        renderSourcesState();
+      });
+
+      saveSourcesBtn.addEventListener('click', async () => {
+        const pin = sourcesPinInput.value.trim();
+        if (!pin) {
+          showSourcesStatus('Vui lòng nhập mã PIN để lưu thay đổi.', 'error');
+          sourcesPinInput.focus();
+          return;
+        }
+        saveSourcesBtn.disabled = true;
+        saveSourcesBtn.textContent = 'Đang lưu...';
+        try {
+          const res = await fetch('/api/sources', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pin, rss_feeds: stateFeeds, keywords: stateKeywords }),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || 'Lưu thất bại.');
+          stateFeeds = data.rss_feeds;
+          stateKeywords = data.keywords;
+          renderSourcesState();
+          showSourcesStatus('Đã lưu cấu hình lên GitHub thành công!', 'success');
+        } catch (err) {
+          showSourcesStatus(err instanceof Error ? err.message : 'Lỗi lưu cấu hình.', 'error');
+        } finally {
+          saveSourcesBtn.disabled = false;
+          saveSourcesBtn.textContent = 'Lưu cấu hình lên GitHub';
+        }
+      });
+
+      // Initialize UI state
+      syncBookmarkButtons();
+      applyFilters();
+    </script>
+  </body>
 </html>

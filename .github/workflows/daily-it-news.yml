@@ -1,0 +1,45 @@
+name: Daily IT Pulse News ETL
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'scripts/requirements.txt'
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Run ETL pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WEB_REPO_DIR: ${{ github.workspace }}
+        run: python scripts/etl_pipeline.py
+
+      - name: Commit and push updated articles
+        run: |
+          if git diff --quiet -- data/articles.json; then
+            echo "No changes to data/articles.json"
+            exit 0
+          fi
+          TIMESTAMP=$(TZ='Asia/Ho_Chi_Minh' date '+%Y-%m-%d %H:%M:%S %Z')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json
+          git commit -m "chore(data): update IT pulse news ($TIMESTAMP)"
+          git push origin HEAD:main
