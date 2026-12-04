@@ -138,7 +138,7 @@ function formatScore(score: number): string {
       <!-- Live Workflow Status Bar (hidden by default) -->
       <div
         id="live-status-bar"
-        class="hidden border-b border-[#27272A] bg-[#111113]/95 px-4 py-2.5 backdrop-blur-md sm:px-6"
+        class="hidden border-b border-[#27272A] bg-[#111113] px-4 py-2.5 sm:px-6"
         role="status"
         aria-live="polite"
       >
@@ -187,7 +187,7 @@ function formatScore(score: number): string {
     <section
       id="unified-filter-bar"
       aria-label="Tìm kiếm và bộ lọc đa ngành"
-      class="sticky top-14 z-30 border-y border-[#27272A] bg-[#09090B]/85 backdrop-blur-xl"
+      class="sticky top-14 z-30 border-y border-[#27272A] bg-[#09090B]"
     >
       <div class="mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:px-6">
         <!-- Row 1: Central Search + View Mode Toggle + Live Counter -->
@@ -372,7 +372,7 @@ function formatScore(score: number): string {
                 const isStandout = article.relevance_score >= 8.5;
                 return (
                   <article
-                    class="article-card group py-4"
+                    class="article-card article-item group py-4"
                     data-id={article.id}
                     data-domain={article.domain}
                     data-category={article.category}
@@ -672,7 +672,7 @@ function formatScore(score: number): string {
 
       const DOMAIN_LIST = ['IT & AI', 'Vi mạch', 'Điện', 'Cơ khí', 'Hàng không', 'Thiết kế đồ họa'];
       const BOOKMARKS_KEY = 'it_pulse_bookmarks';
-      const DEEP_DIVE_PREFIX = 'it_pulse_deep_dive_';
+      const DEEP_DIVE_PREFIX = 'deep_dive_cache_';
       const VIEW_MODE_KEY = 'it_pulse_view_mode';
 
       const siteHeader = document.getElementById('site-header');

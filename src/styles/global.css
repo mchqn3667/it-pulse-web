@@ -78,6 +78,11 @@
 }
 
 /* Progressive disclosure: Compact vs Detailed view mode */
+.article-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 140px;
+}
+
 #articles-feed[data-view-mode="compact"] .article-summary {
   display: -webkit-box;
   -webkit-line-clamp: 2;

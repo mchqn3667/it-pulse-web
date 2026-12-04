@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Tech & Design Pulse Radar - Multi-Domain Hybrid AI ETL Pipeline (Python 3.11+)."""
+"""Tech & Design Pulse Radar - Multi-Domain Parallel Hybrid AI ETL Pipeline (Python 3.11+)."""
 
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import email.utils
 import hashlib
 import html
@@ -107,7 +108,9 @@ OLLAMA_BASE_URL = "http://127.0.0.1:11434"
 OLLAMA_MODEL = "qwen3.5:4b"
 GEMINI_SEARCH_MODEL = "gemini-3.8-flash"
 GEMINI_CURATION_MODEL = "gemini-3.5-flash-lite"
-MAX_CANDIDATES_PER_DOMAIN = 10
+REQUEST_TIMEOUT = 8
+MAX_WORKERS = 8
+MAX_CANDIDATES_PER_DOMAIN = 8
 TOP_PER_DOMAIN = 5
 MIN_JOB_MARKET_ARTICLES = 6
 
@@ -118,6 +121,14 @@ class CuratedItemLLM(BaseModel):
     category: Literal["job_market", "tech_innovation", "industry_trend"]
     tags: list[str] = Field(..., min_length=1, max_length=4)
     relevance_score: int = Field(..., ge=1, le=10)
+
+
+class CuratedBatchItemLLM(CuratedItemLLM):
+    index: int = Field(..., ge=0)
+
+
+class CuratedBatchLLM(BaseModel):
+    items: list[CuratedBatchItemLLM]
 
 
 class Article(CuratedItemLLM):
@@ -265,54 +276,58 @@ def collect_gemini_search(client: genai.Client | None, domain: DomainName, keywo
         return []
 
 
-def collect_rss_round_robin(feeds: list[str], per_feed: int = 6) -> list[dict[str, str]]:
-    per_feed_buckets: list[list[dict[str, str]]] = []
+def _fetch_single_rss(feed_url: str, per_feed: int = 6) -> list[dict[str, str]]:
     headers = {"User-Agent": "Mozilla/5.0 (compatible; TechDesignPulseRadar/1.0)"}
-    for feed_url in feeds:
-        bucket: list[dict[str, str]] = []
-        try:
-            resp = requests.get(feed_url, headers=headers, timeout=15)
-            resp.raise_for_status()
-            parsed = feedparser.parse(resp.content)
-            feed_title = clean_html(getattr(parsed.feed, "title", "") or urlparse(feed_url).netloc)
-            for entry in parsed.entries[:per_feed]:
-                url = normalize_url(getattr(entry, "link", ""))
-                title = clean_html(getattr(entry, "title", ""))
-                if not url or not title:
-                    continue
-                summary = clean_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
-                pub = getattr(entry, "published", None) or getattr(entry, "updated", None)
-                bucket.append({
-                    "title": title,
-                    "url": url,
-                    "source_name": feed_title[:56],
-                    "published_at": to_iso_utc(pub),
-                    "raw_content": summary[:900],
-                })
-        except Exception:
-            pass
-        if bucket:
-            per_feed_buckets.append(bucket)
-
-    interleaved: list[dict[str, str]] = []
-    for idx in range(per_feed):
-        for bucket in per_feed_buckets:
-            if idx < len(bucket):
-                interleaved.append(bucket[idx])
-    return interleaved
+    bucket: list[dict[str, str]] = []
+    try:
+        resp = requests.get(feed_url, headers=headers, timeout=REQUEST_TIMEOUT)
+        resp.raise_for_status()
+        parsed = feedparser.parse(resp.content)
+        feed_title = clean_html(getattr(parsed.feed, "title", "") or urlparse(feed_url).netloc)
+        for entry in parsed.entries[:per_feed]:
+            url = normalize_url(getattr(entry, "link", ""))
+            title = clean_html(getattr(entry, "title", ""))
+            if not url or not title:
+                continue
+            summary = clean_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
+            pub = getattr(entry, "published", None) or getattr(entry, "updated", None)
+            bucket.append({
+                "title": title,
+                "url": url,
+                "source_name": feed_title[:56],
+                "published_at": to_iso_utc(pub),
+                "raw_content": summary[:700],
+            })
+    except Exception:
+        pass
+    return bucket
 
 
-def fetch_job_market_signals() -> dict[DomainName, list[dict[str, str]]]:
-    """Collect job postings & labor market signals from LinkedIn, TopDev, ITviec/GNews, RemoteOK & HN."""
-    by_domain: dict[DomainName, list[dict[str, str]]] = {d: [] for d in DOMAINS}
-    browser_headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-        )
+def collect_all_domain_rss_parallel(
+    domain_sources: dict[DomainName, tuple[list[str], list[str]]],
+    executor: concurrent.futures.ThreadPoolExecutor,
+    per_feed: int = 6,
+) -> dict[DomainName, list[dict[str, str]]]:
+    """Fetch all RSS feeds across all 6 domains concurrently and interleave round-robin per domain."""
+    future_map: dict[DomainName, list[concurrent.futures.Future[list[dict[str, str]]]]] = {
+        d: [executor.submit(_fetch_single_rss, url, per_feed) for url in domain_sources[d][0]]
+        for d in DOMAINS
     }
+    result: dict[DomainName, list[dict[str, str]]] = {}
+    for d in DOMAINS:
+        buckets = [fut.result() for fut in future_map[d]]
+        buckets = [b for b in buckets if b]
+        interleaved: list[dict[str, str]] = []
+        for idx in range(per_feed):
+            for bucket in buckets:
+                if idx < len(bucket):
+                    interleaved.append(bucket[idx])
+        result[d] = interleaved
+    return result
 
-    # 1. LinkedIn Public Guest Jobs Endpoint (6 domains, Vietnam)
+
+def _fetch_linkedin_jobs(browser_headers: dict[str, str]) -> dict[DomainName, list[dict[str, str]]]:
+    by_domain: dict[DomainName, list[dict[str, str]]] = {d: [] for d in DOMAINS}
     linkedin_url = "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search"
     for idx, (domain, query) in enumerate(LINKEDIN_DOMAIN_QUERIES.items()):
         if idx > 0:
@@ -322,7 +337,7 @@ def fetch_job_market_signals() -> dict[DomainName, list[dict[str, str]]]:
                 linkedin_url,
                 params={"keywords": query, "location": "Vietnam"},
                 headers=browser_headers,
-                timeout=15,
+                timeout=REQUEST_TIMEOUT,
             )
             resp.raise_for_status()
             soup = BeautifulSoup(resp.text, "html.parser")
@@ -348,10 +363,13 @@ def fetch_job_market_signals() -> dict[DomainName, list[dict[str, str]]]:
                 })
         except Exception:
             continue
+    return by_domain
 
-    # 2. TopDev Public JSON API (Vietnam Tech Jobs)
+
+def _fetch_topdev_jobs(browser_headers: dict[str, str]) -> list[tuple[DomainName, dict[str, str]]]:
+    items: list[tuple[DomainName, dict[str, str]]] = []
     try:
-        resp = requests.get(TOPDEV_JOBS_API, headers=browser_headers, timeout=15)
+        resp = requests.get(TOPDEV_JOBS_API, headers=browser_headers, timeout=REQUEST_TIMEOUT)
         resp.raise_for_status()
         payload = resp.json()
         jobs = payload.get("data") if isinstance(payload, dict) else []
@@ -366,25 +384,27 @@ def fetch_job_market_signals() -> dict[DomainName, list[dict[str, str]]]:
                 salary = clean_html(str(salary_obj.get("value") or job.get("salary_text") or "Thỏa thuận"))
                 skills = job.get("skills_arr") or job.get("skills") or []
                 skills_text = ", ".join(clean_html(str(s)) for s in skills[:5]) if isinstance(skills, list) else ""
-                raw_url = str(job.get("detail_url") or job.get("url") or "")
-                url = normalize_url(raw_url)
+                url = normalize_url(str(job.get("detail_url") or job.get("url") or ""))
                 if not title or not url:
                     continue
                 target_domain = infer_domain_from_text(f"{title} {skills_text}", default="IT & AI")
-                by_domain[target_domain].append({
+                items.append((target_domain, {
                     "title": f"{title} - {company}",
                     "url": url,
                     "source_name": "TopDev",
                     "published_at": to_iso_utc(str(job.get("published") or "")),
                     "raw_content": f"Vị trí: {title}. Công ty: {company}. Mức lương: {salary}. Kỹ năng: {skills_text}.",
                     "hint_category": "job_market",
-                })
+                }))
     except Exception:
         pass
+    return items
 
-    # 3. ITviec & Vietnam Labor Market via Google News RSS Index
+
+def _fetch_itviec_gnews(browser_headers: dict[str, str]) -> list[tuple[DomainName, dict[str, str]]]:
+    items: list[tuple[DomainName, dict[str, str]]] = []
     try:
-        resp = requests.get(ITVIEC_GNEWS_RSS, headers=browser_headers, timeout=15)
+        resp = requests.get(ITVIEC_GNEWS_RSS, headers=browser_headers, timeout=REQUEST_TIMEOUT)
         resp.raise_for_status()
         parsed = feedparser.parse(resp.content)
         for entry in parsed.entries[:8]:
@@ -395,20 +415,23 @@ def fetch_job_market_signals() -> dict[DomainName, list[dict[str, str]]]:
             summary = clean_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
             pub = getattr(entry, "published", None) or getattr(entry, "updated", None)
             target_domain = infer_domain_from_text(f"{title} {summary}", default="IT & AI")
-            by_domain[target_domain].append({
+            items.append((target_domain, {
                 "title": title,
                 "url": url,
                 "source_name": "ITviec / Google News",
                 "published_at": to_iso_utc(pub),
-                "raw_content": summary[:900] or title,
+                "raw_content": summary[:700] or title,
                 "hint_category": "job_market",
-            })
+            }))
     except Exception:
         pass
+    return items
 
-    # 4a. RemoteOK Public API (top 10 latest excluding metadata at index 0)
+
+def _fetch_remoteok_jobs(browser_headers: dict[str, str]) -> list[tuple[DomainName, dict[str, str]]]:
+    items: list[tuple[DomainName, dict[str, str]]] = []
     try:
-        resp = requests.get(REMOTEOK_API, headers=browser_headers, timeout=15)
+        resp = requests.get(REMOTEOK_API, headers=browser_headers, timeout=REQUEST_TIMEOUT)
         resp.raise_for_status()
         rows = resp.json()
         if isinstance(rows, list) and len(rows) > 1:
@@ -426,20 +449,23 @@ def fetch_job_market_signals() -> dict[DomainName, list[dict[str, str]]]:
                 if not position or not url:
                     continue
                 target_domain = infer_domain_from_text(f"{position} {tags_text}", default="IT & AI")
-                by_domain[target_domain].append({
+                items.append((target_domain, {
                     "title": f"[Remote] {position} at {company}",
                     "url": url,
                     "source_name": "RemoteOK",
                     "published_at": to_iso_utc(str(job.get("date") or "")),
                     "raw_content": f"Vị trí: {position}. Công ty: {company}. Khu vực: {location}. Đãi ngộ: {salary}. Kỹ năng: {tags_text}.",
                     "hint_category": "job_market",
-                })
+                }))
     except Exception:
         pass
+    return items
 
-    # 4b. Hacker News Who's Hiring RSS (top 10 latest)
+
+def _fetch_hn_hiring(browser_headers: dict[str, str]) -> list[tuple[DomainName, dict[str, str]]]:
+    items: list[tuple[DomainName, dict[str, str]]] = []
     try:
-        resp = requests.get(HN_WHOS_HIRING_RSS, headers=browser_headers, timeout=15)
+        resp = requests.get(HN_WHOS_HIRING_RSS, headers=browser_headers, timeout=REQUEST_TIMEOUT)
         resp.raise_for_status()
         parsed = feedparser.parse(resp.content)
         for entry in parsed.entries[:10]:
@@ -450,17 +476,40 @@ def fetch_job_market_signals() -> dict[DomainName, list[dict[str, str]]]:
             summary = clean_html(getattr(entry, "summary", "") or getattr(entry, "description", ""))
             pub = getattr(entry, "published", None) or getattr(entry, "updated", None)
             target_domain = infer_domain_from_text(f"{title} {summary}", default="IT & AI")
-            by_domain[target_domain].append({
+            items.append((target_domain, {
                 "title": title,
                 "url": url,
                 "source_name": "HN Who's Hiring",
                 "published_at": to_iso_utc(pub),
-                "raw_content": summary[:900] or title,
+                "raw_content": summary[:700] or title,
                 "hint_category": "job_market",
-            })
+            }))
     except Exception:
         pass
+    return items
 
+
+def fetch_job_market_signals(
+    executor: concurrent.futures.ThreadPoolExecutor,
+) -> dict[DomainName, list[dict[str, str]]]:
+    """Collect job postings & labor market signals concurrently across all job sources."""
+    browser_headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        )
+    }
+
+    f_linkedin = executor.submit(_fetch_linkedin_jobs, browser_headers)
+    f_topdev = executor.submit(_fetch_topdev_jobs, browser_headers)
+    f_itviec = executor.submit(_fetch_itviec_gnews, browser_headers)
+    f_remoteok = executor.submit(_fetch_remoteok_jobs, browser_headers)
+    f_hn = executor.submit(_fetch_hn_hiring, browser_headers)
+
+    by_domain: dict[DomainName, list[dict[str, str]]] = f_linkedin.result()
+    for fut in (f_topdev, f_itviec, f_remoteok, f_hn):
+        for dom, item in fut.result():
+            by_domain[dom].append(item)
     return by_domain
 
 
@@ -472,78 +521,73 @@ def is_ollama_available() -> bool:
         return False
 
 
-def build_curation_prompt(item: dict[str, str], domain: DomainName, keywords: list[str]) -> str:
-    is_job = item.get("hint_category") == "job_market"
-    job_instruction = (
-        "\nĐÂY LÀ TIN THỊ TRƯỜNG VIỆC LÀM (hint_category = Thị trường việc làm):\n"
-        "- Bắt buộc đặt category = \"job_market\".\n"
-        "- Trong summary (2-3 câu tiếng Việt), nêu rõ: Vị trí / Xu hướng tuyển dụng, Công ty hoặc Khu vực, "
-        "Yêu cầu kỹ năng chính và Mức đãi ngộ (nếu có).\n"
-        if is_job
-        else ""
-    )
+def build_batch_curation_prompt(
+    items: list[dict[str, str]], domain: DomainName, keywords: list[str]
+) -> str:
+    entries_text = []
+    for idx, item in enumerate(items):
+        hint = " | hint_category=job_market (BẮT BUỘC giữ category='job_market', tóm tắt rõ Vị trí/Xu hướng, Công ty/Khu vực, Kỹ năng chính, Mức đãi ngộ nếu có)" if item.get("hint_category") == "job_market" else ""
+        entries_text.append(
+            f"[{idx}] Tiêu đề: {item['title']} | Nguồn: {item['source_name']}{hint}\n"
+            f"    Nội dung: {item['raw_content'] or 'Không có mô tả thêm'}"
+        )
+
     return (
-        f"Bạn là biên tập viên chuyên ngành '{domain}' cho cổng tin tức kỹ thuật & sáng tạo Tech & Design Pulse Radar.\n"
+        f"Bạn là biên tập viên chuyên ngành '{domain}' cho cổng tin tức Tech & Design Pulse Radar.\n"
         f"Từ khóa trọng tâm của ngành {domain}: {', '.join(keywords)}.\n"
-        "Hãy biên tập bài viết sau sang tiếng Việt tự nhiên, chuẩn xác thuật ngữ chuyên ngành:\n"
-        f"- Tiêu đề gốc: {item['title']}\n"
-        f"- Nguồn: {item['source_name']}\n"
-        f"- Nội dung tóm tắt gốc: {item['raw_content'] or 'Không có mô tả thêm'}\n"
-        f"{job_instruction}\n"
-        "Yêu cầu:\n"
-        "1. title: Dịch/viết lại tiêu đề tiếng Việt súc tích, rõ trọng tâm kỹ thuật, tuyển dụng hoặc thị trường.\n"
-        "2. summary: Viết 2-3 câu tiếng Việt nêu rõ tác động kỹ thuật/chuyên môn hoặc cơ hội nghề nghiệp.\n"
-        "3. category: Chọn đúng 1 trong 3 giá trị: job_market, tech_innovation, industry_trend.\n"
-        "4. tags: Tối đa 4 thẻ ngắn gọn liên quan nhất.\n"
-        f"5. relevance_score: Số nguyên 1-10 đánh giá mức độ liên quan với ngành {domain} và từ khóa trọng tâm."
+        f"Hãy biên tập danh sách {len(items)} bài viết dưới đây sang tiếng Việt chuẩn xác thuật ngữ chuyên ngành:\n\n"
+        + "\n".join(entries_text)
+        + "\n\nYêu cầu trả về JSON object có trường `items` (mảng tương ứng từng bài):\n"
+        "- index: Chỉ số nguyên [0..N-1] khớp đúng bài viết đầu vào.\n"
+        "- title: Tiêu đề tiếng Việt súc tích, rõ trọng tâm.\n"
+        "- summary: 2-3 câu tiếng Việt nêu rõ tác động kỹ thuật/nghề nghiệp (với job_market nêu rõ Vị trí, Công ty/Khu vực, Kỹ năng, Đãi ngộ).\n"
+        "- category: Đúng 1 trong 3 giá trị: job_market, tech_innovation, industry_trend.\n"
+        "- tags: Tối đa 4 thẻ ngắn gọn.\n"
+        f"- relevance_score: Số nguyên 1-10 đánh giá mức độ liên quan với ngành {domain}."
     )
 
 
-def curate_with_ollama(item: dict[str, str], domain: DomainName, keywords: list[str]) -> CuratedItemLLM | None:
+def curate_batch_with_ollama(
+    items: list[dict[str, str]], domain: DomainName, keywords: list[str]
+) -> list[CuratedBatchItemLLM]:
     payload = {
         "model": OLLAMA_MODEL,
-        "messages": [{"role": "user", "content": build_curation_prompt(item, domain, keywords)}],
+        "messages": [{"role": "user", "content": build_batch_curation_prompt(items, domain, keywords)}],
         "stream": False,
         "think": False,
-        "format": CuratedItemLLM.model_json_schema(),
+        "format": CuratedBatchLLM.model_json_schema(),
         "keep_alive": "5m",
         "options": {"num_ctx": 8192, "temperature": 0.1},
     }
     try:
-        resp = requests.post(f"{OLLAMA_BASE_URL}/api/chat", json=payload, timeout=75)
+        resp = requests.post(f"{OLLAMA_BASE_URL}/api/chat", json=payload, timeout=90)
         resp.raise_for_status()
         content = resp.json().get("message", {}).get("content", "")
-        curated = CuratedItemLLM.model_validate_json(content)
-        if item.get("hint_category") == "job_market":
-            curated.category = "job_market"
-        curated.tags = [t.strip() for t in curated.tags if t.strip()][:4] or [domain]
-        return curated
+        batch = CuratedBatchLLM.model_validate_json(content)
+        return batch.items
     except (requests.RequestException, ValidationError, ValueError):
-        return None
+        return []
 
 
-def curate_with_gemini(
-    client: genai.Client, item: dict[str, str], domain: DomainName, keywords: list[str]
-) -> CuratedItemLLM | None:
+def curate_batch_with_gemini(
+    client: genai.Client, items: list[dict[str, str]], domain: DomainName, keywords: list[str]
+) -> list[CuratedBatchItemLLM]:
     try:
         resp = client.models.generate_content(
             model=GEMINI_CURATION_MODEL,
-            contents=build_curation_prompt(item, domain, keywords),
+            contents=build_batch_curation_prompt(items, domain, keywords),
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
-                response_schema=CuratedItemLLM,
+                response_schema=CuratedBatchLLM,
                 temperature=0.1,
             ),
         )
         if not resp.text:
-            return None
-        curated = CuratedItemLLM.model_validate_json(resp.text)
-        if item.get("hint_category") == "job_market":
-            curated.category = "job_market"
-        curated.tags = [t.strip() for t in curated.tags if t.strip()][:4] or [domain]
-        return curated
+            return []
+        batch = CuratedBatchLLM.model_validate_json(resp.text)
+        return batch.items
     except (ValidationError, Exception):
-        return None
+        return []
 
 
 def interleave_candidates(job_items: list[dict[str, str]], news_items: list[dict[str, str]]) -> list[dict[str, str]]:
@@ -575,7 +619,6 @@ def select_balanced_articles(by_domain_curated: dict[DomainName, list[Article]])
     def current_job_count() -> int:
         return sum(1 for lst in selected_by_domain.values() for a in lst if a.category == "job_market")
 
-    # Promote reserve job_market articles into lowest-scoring non-job slots if needed to reach MIN_JOB_MARKET_ARTICLES
     reserve_jobs.sort(key=lambda a: (a.relevance_score, a.published_at), reverse=True)
     for job_art in reserve_jobs:
         if current_job_count() >= MIN_JOB_MARKET_ARTICLES:
@@ -658,14 +701,22 @@ def main() -> int:
 
     engine_name = f"ollama/{OLLAMA_MODEL}" if use_ollama else f"gemini/{GEMINI_CURATION_MODEL}"
     domain_sources = load_domain_sources(repo_dir)
-    job_signals_by_domain = fetch_job_market_signals()
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        rss_by_domain = collect_all_domain_rss_parallel(domain_sources, executor, per_feed=6)
+        job_signals_by_domain = fetch_job_market_signals(executor)
+        search_futures = {
+            d: executor.submit(collect_gemini_search, gemini_client, d, domain_sources[d][1])
+            for d in DOMAINS
+        }
+        search_by_domain = {d: fut.result() for d, fut in search_futures.items()}
 
     seen_urls: set[str] = set()
     by_domain_curated: dict[DomainName, list[Article]] = {d: [] for d in DOMAINS}
 
     for domain in DOMAINS:
-        feeds, keywords = domain_sources[domain]
-        news_items = collect_gemini_search(gemini_client, domain, keywords) + collect_rss_round_robin(feeds, per_feed=6)
+        _, keywords = domain_sources[domain]
+        news_items = search_by_domain.get(domain, []) + rss_by_domain.get(domain, [])
         job_items = job_signals_by_domain.get(domain, [])
         raw_candidates = interleave_candidates(job_items, news_items)
 
@@ -680,26 +731,37 @@ def main() -> int:
             if len(deduped_domain) >= MAX_CANDIDATES_PER_DOMAIN:
                 break
 
-        for item in deduped_domain:
-            curated = (
-                curate_with_ollama(item, domain, keywords)
-                if use_ollama
-                else curate_with_gemini(gemini_client, item, domain, keywords)  # type: ignore[arg-type]
-            )
-            if curated is None or curated.relevance_score < 6:
+        if not deduped_domain:
+            continue
+
+        curated_batch = (
+            curate_batch_with_ollama(deduped_domain, domain, keywords)
+            if use_ollama
+            else curate_batch_with_gemini(gemini_client, deduped_domain, domain, keywords)  # type: ignore[arg-type]
+        )
+
+        seen_indices: set[int] = set()
+        for curated in curated_batch:
+            if curated.index in seen_indices or not (0 <= curated.index < len(deduped_domain)):
                 continue
+            seen_indices.add(curated.index)
+            if curated.relevance_score < 6:
+                continue
+            src_item = deduped_domain[curated.index]
+            category = "job_market" if src_item.get("hint_category") == "job_market" else curated.category
+            tags = [t.strip() for t in curated.tags if t.strip()][:4] or [domain]
             by_domain_curated[domain].append(
                 Article(
-                    id=article_id_from_url(item["url"]),
+                    id=article_id_from_url(src_item["url"]),
                     domain=domain,
                     title=curated.title,
                     summary=curated.summary,
-                    category=curated.category,
-                    tags=curated.tags[:4],
+                    category=category,
+                    tags=tags,
                     relevance_score=curated.relevance_score,
-                    source_name=item["source_name"],
-                    url=item["url"],
-                    published_at=item["published_at"],
+                    source_name=src_item["source_name"],
+                    url=src_item["url"],
+                    published_at=src_item["published_at"],
                 )
             )
 
