@@ -1,31 +1,61 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { getEnv, getGitHubConfig, githubHeaders, jsonResponse, verifyPin } from '../../lib/server-utils';
+import {
+  fetchLatestWorkflowRun,
+  getGitHubConfig,
+  githubHeaders,
+  jsonResponse,
+} from '../../lib/server-utils';
 
-export const POST: APIRoute = async ({ request }) => {
-  const expectedPin = getEnv('REFRESH_PIN');
-  if (!expectedPin) {
-    return jsonResponse({ error: 'Chưa cấu hình REFRESH_PIN trên máy chủ.' }, 500);
-  }
+const COOLDOWN_MS = 15 * 60 * 1000;
 
-  let body: { pin?: string };
-  try {
-    body = await request.json();
-  } catch {
-    return jsonResponse({ error: 'Dữ liệu JSON không hợp lệ.' }, 400);
-  }
-
-  const inputPin = typeof body.pin === 'string' ? body.pin.trim() : '';
-  if (!verifyPin(inputPin, expectedPin)) {
-    return jsonResponse({ error: 'Mã PIN không chính xác.' }, 401);
-  }
-
+export const POST: APIRoute = async () => {
   const gh = getGitHubConfig();
   if (!gh.ok) return gh.response;
 
-  const url = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/actions/workflows/daily-it-news.yml/dispatches`;
-  const res = await fetch(url, {
+  const latestCheck = await fetchLatestWorkflowRun(gh.owner, gh.repo, gh.pat);
+  if (!latestCheck.ok) {
+    return jsonResponse(
+      { error: `Lỗi kiểm tra trạng thái GitHub Actions (${latestCheck.status}): ${latestCheck.detail}` },
+      latestCheck.status,
+    );
+  }
+
+  const latest = latestCheck.run;
+  if (latest && (latest.status === 'queued' || latest.status === 'in_progress')) {
+    return jsonResponse(
+      {
+        ok: true,
+        already_running: true,
+        run_id: latest.id,
+        status: latest.status,
+        created_at: latest.created_at,
+        html_url: latest.html_url,
+      },
+      200,
+    );
+  }
+
+  if (latest && latest.status === 'completed' && latest.conclusion === 'success') {
+    const referenceIso = latest.updated_at || latest.created_at;
+    const referenceMs = Date.parse(referenceIso);
+    if (!Number.isNaN(referenceMs) && Date.now() - referenceMs < COOLDOWN_MS) {
+      return jsonResponse(
+        {
+          ok: true,
+          cooldown: true,
+          message: 'Dữ liệu vừa được cập nhật cách đây ít phút (đã là bản mới nhất).',
+          last_updated_at: referenceIso,
+          html_url: latest.html_url,
+        },
+        200,
+      );
+    }
+  }
+
+  const dispatchUrl = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/actions/workflows/daily-it-news.yml/dispatches`;
+  const res = await fetch(dispatchUrl, {
     method: 'POST',
     headers: {
       ...githubHeaders(gh.pat),
@@ -42,5 +72,5 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  return jsonResponse({ ok: true, triggered_at: new Date().toISOString() }, 200);
+  return jsonResponse({ ok: true, cooldown: false, triggered_at: new Date().toISOString() }, 200);
 };

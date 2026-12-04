@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import articlesData from '../../data/articles.json';
+import sourcesData from '../../data/sources.json';
 
 interface Article {
   id: string;
@@ -15,6 +16,20 @@ interface Article {
 }
 
 const articles = (articlesData.articles ?? []) as Article[];
+const sortedByScore = [...articles].sort((a, b) => b.relevance_score - a.relevance_score);
+const leadArticle = sortedByScore[0] ?? null;
+const feedArticles = leadArticle ? articles.filter((a) => a.id !== leadArticle.id) : [];
+
+const totalArticlesCount = articles.length;
+const highScoreCount = articles.filter((a) => a.relevance_score >= 8).length;
+const trackedSourcesCount = Array.isArray(sourcesData.rss_feeds)
+  ? sourcesData.rss_feeds.length
+  : new Set(articles.map((a) => a.source_name).filter(Boolean)).size;
+
+const uniqueTags = Array.from(
+  new Set(articles.flatMap((a) => (Array.isArray(a.tags) ? a.tags : []))),
+);
+
 const updatedAtIso = articlesData.updated_at || new Date().toISOString();
 const marketPulseNote =
   articlesData.market_pulse_note ||
@@ -31,21 +46,13 @@ const formattedUpdatedAt = new Intl.DateTimeFormat('vi-VN', {
 }).format(new Date(updatedAtIso));
 
 const categoryLabels: Record<Article['category'], string> = {
-  job_market: 'Thị trường việc làm',
-  tech_innovation: 'Đổi mới công nghệ',
-  industry_trend: 'Xu hướng ngành',
+  job_market: 'THỊ TRƯỜNG VIỆC LÀM',
+  tech_innovation: 'ĐỔI MỚI CÔNG NGHỆ',
+  industry_trend: 'XU HƯỚNG NGÀNH',
 };
 
-const categoryStyles: Record<Article['category'], string> = {
-  job_market: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  tech_innovation: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
-  industry_trend: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
-};
-
-function getScoreBadgeClass(score: number): string {
-  if (score >= 9) return 'bg-cyan-500/15 text-cyan-300 border-cyan-400/40';
-  if (score >= 8) return 'bg-blue-500/15 text-blue-300 border-blue-400/40';
-  return 'bg-slate-700/50 text-slate-300 border-slate-600/60';
+function formatScore(score: number): string {
+  return `${String(score).padStart(2, '0')}/10`;
 }
 
 function formatDateShort(iso: string): string {
@@ -54,6 +61,7 @@ function formatDateShort(iso: string): string {
       timeZone: 'Asia/Ho_Chi_Minh',
       day: '2-digit',
       month: '2-digit',
+      year: 'numeric',
     }).format(new Date(iso));
   } catch {
     return '';
@@ -66,7 +74,7 @@ function formatDateShort(iso: string): string {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IT Pulse Radar — Nhịp đập Thị trường Việc làm & Công nghệ IT</title>
+    <title>IT Pulse Radar — Nhịp đập Thị trường Việc làm &amp; Công nghệ IT</title>
     <meta
       name="description"
       content="Cổng tổng hợp tin tức thị trường việc làm IT Việt Nam, đổi mới công nghệ và xu hướng ngành được chọn lọc bởi AI."
@@ -74,73 +82,79 @@ function formatDateShort(iso: string): string {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="radar-grid-bg text-slate-100 antialiased selection:bg-blue-500/30 selection:text-white">
-    <!-- Sticky Header -->
-    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0b0b10]/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div class="flex items-center gap-3">
-          <div
-            class="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400"
-            aria-hidden="true"
-          >
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9" class="opacity-40" />
-              <circle cx="12" cy="12" r="5" class="opacity-70" />
-              <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-              <path d="M12 12l6-6" stroke-linecap="round" />
-            </svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h1 class="text-lg font-bold tracking-tight text-white sm:text-xl">IT Pulse Radar</h1>
-              <span
-                class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300"
-              >
-                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
-                LIVE
+  <body class="bg-[#09090B] text-zinc-100 antialiased selection:bg-zinc-200 selection:text-[#09090B]">
+    <!-- Top Scroll Progress Bar -->
+    <div
+      id="top-scroll-progress"
+      class="scroll-progress-bar pointer-events-none fixed top-0 left-0 z-50 h-[2px] w-full bg-zinc-100"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Dynamic Frosted Glass Sticky Header Wrapper -->
+    <div class="sticky top-0 z-40">
+      <header id="site-header" class="editorial-header">
+        <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div class="flex min-w-0 items-center gap-3">
+            <a href="/" class="flex items-center gap-2.5 text-xs font-semibold tracking-[0.08em] text-[#FAFAFA] sm:text-sm">
+              <span class="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-70"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]"></span>
               </span>
-            </div>
-            <p class="font-mono-tech text-xs text-slate-400">
-              Cập nhật: <span id="last-updated-time">{formattedUpdatedAt}</span> (GMT+7) •
-              <span id="visible-count" class="text-slate-200">{articles.length}</span>/{articles.length} tin
+              <span class="truncate">IT PULSE RADAR</span>
+            </a>
+            <span class="hidden h-4 w-px bg-[#27272A] sm:inline-block" aria-hidden="true"></span>
+            <p class="font-mono-tech hidden truncate text-xs text-zinc-400 md:block">
+              <span id="last-updated-time">{formattedUpdatedAt}</span> GMT+7 ·
+              <span id="visible-count" class="text-zinc-200">{feedArticles.length}</span>/{feedArticles.length} bài feed
             </p>
           </div>
-        </div>
 
-        <div class="flex items-center gap-2">
-          <button
-            id="open-sources-btn"
-            type="button"
-            class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:bg-slate-800 sm:text-sm"
-          >
-            ⚙️ Nguồn tin
-          </button>
-          <button
-            id="open-refresh-btn"
-            type="button"
-            class="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 sm:text-sm"
-          >
-            🔄 Cập nhật
-          </button>
+          <div class="flex shrink-0 items-center gap-2">
+            <button
+              id="open-sources-btn"
+              type="button"
+              class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 text-xs font-medium text-zinc-200 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <span>Nguồn tin</span>
+            </button>
+
+            <button
+              id="open-refresh-btn"
+              type="button"
+              class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#FAFAFA] px-3 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                <path d="M16 16h5v5" />
+              </svg>
+              <span id="refresh-btn-label">Cập nhật</span>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       <!-- Live Workflow Status Bar (hidden by default) -->
       <div
         id="live-status-bar"
-        class="hidden border-t border-blue-500/30 bg-blue-950/50 px-4 py-2.5 sm:px-6"
+        class="hidden border-b border-[#27272A] bg-[#111113]/95 px-4 py-2.5 backdrop-blur-md sm:px-6"
         role="status"
         aria-live="polite"
       >
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2.5">
-            <span id="live-status-dot" class="h-2.5 w-2.5 animate-ping rounded-full bg-cyan-400"></span>
-            <span id="live-status-text" class="font-medium text-cyan-200">
-              Đang kích hoạt luồng thu thập dữ liệu trên GitHub Actions...
+            <span id="live-status-dot" class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+            <span id="live-status-text" class="font-mono-tech text-zinc-200">
+              Đang kiểm tra trạng thái luồng cập nhật...
             </span>
           </div>
           <div class="flex items-center gap-3">
@@ -149,55 +163,253 @@ function formatDateShort(iso: string): string {
               href="#"
               target="_blank"
               rel="noopener noreferrer"
-              class="hidden font-mono-tech text-xs text-blue-300 underline decoration-blue-400/50 underline-offset-2 hover:text-blue-200"
+              class="hidden font-mono-tech text-xs text-zinc-200 underline decoration-zinc-600 underline-offset-4 hover:text-white"
             >
               Xem log GitHub ↗
             </a>
             <button
               id="live-status-close"
               type="button"
-              class="hidden cursor-pointer rounded border border-slate-600 px-2 py-0.5 text-xs text-slate-300 hover:bg-slate-800"
+              class="hidden cursor-pointer rounded border border-[#27272A] px-2 py-0.5 text-xs text-zinc-300 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
             >
               Đóng
             </button>
           </div>
         </div>
       </div>
-    </header>
+    </div>
 
-    <main class="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <!-- Market Pulse Banner -->
-      <section
-        aria-label="Nhịp đập thị trường"
-        class="rounded-2xl border border-blue-500/25 bg-gradient-to-r from-[#131826] via-[#15192a] to-[#111827] p-4 shadow-lg shadow-black/20 sm:p-5"
-      >
-        <div class="flex items-start gap-3">
-          <span
-            class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-300"
-            aria-hidden="true"
+    <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
+      <!-- Mobile Timestamp & Counter -->
+      <div class="font-mono-tech mb-4 flex items-center justify-between text-xs text-zinc-500 md:hidden">
+        <span>{formattedUpdatedAt} GMT+7</span>
+        <span id="mobile-visible-count">{feedArticles.length}/{feedArticles.length} bài</span>
+      </div>
+
+      <!-- BENTO HERO SECTION (3 Asymmetric Blocks) -->
+      <section aria-label="Tiêu điểm và nhịp đập thị trường" class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <!-- Block 1: Lead Story #1 (7/12 columns left) -->
+        {leadArticle && (
+          <article
+            id="lead-story-card"
+            class="spotlight-card lead-tilt-card flex flex-col justify-between rounded-xl p-5 sm:p-6 lg:col-span-7"
+            data-id={leadArticle.id}
+            data-category={leadArticle.category}
+            data-score={leadArticle.relevance_score}
+            data-title={leadArticle.title}
+            data-summary={leadArticle.summary}
+            data-source={leadArticle.source_name}
+            data-url={leadArticle.url}
+            data-tags={JSON.stringify(leadArticle.tags)}
           >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <div>
-            <p class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-cyan-300">
-              Nhịp đập thị trường hôm nay
+            <div>
+              <div class="font-mono-tech flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-zinc-400">
+                <span class="inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#09090B] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#FAFAFA]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+                  TOP SIGNAL
+                </span>
+                <span>[{categoryLabels[leadArticle.category]}]</span>
+                <span aria-hidden="true">•</span>
+                <span>{leadArticle.source_name}</span>
+                {leadArticle.published_at && (
+                  <>
+                    <span aria-hidden="true">•</span>
+                    <span>{formatDateShort(leadArticle.published_at)}</span>
+                  </>
+                )}
+                <span aria-hidden="true">•</span>
+                <span
+                  class={`font-semibold ${
+                    leadArticle.relevance_score >= 9 ? 'text-[#10B981]' : 'text-zinc-200'
+                  }`}
+                >
+                  {formatScore(leadArticle.relevance_score)}
+                </span>
+              </div>
+
+              <h1 class="font-editorial-serif mt-4 text-2xl font-medium leading-[1.22] tracking-[-0.02em] text-[#FAFAFA] md:text-[30px]">
+                <a
+                  href={leadArticle.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="decoration-zinc-500 underline-offset-4 hover:underline"
+                >
+                  {leadArticle.title}
+                </a>
+              </h1>
+
+              <p class="mt-3.5 text-[15px] leading-[1.65] text-zinc-400">{leadArticle.summary}</p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#27272A] pt-4">
+              <div class="flex flex-wrap items-center gap-1.5">
+                {leadArticle.tags.slice(0, 4).map((tag) => (
+                  <button
+                    type="button"
+                    class="tag-chip apple-ease font-mono-tech cursor-pointer rounded border border-[#27272A] bg-[#09090B] px-2 py-0.5 text-[11px] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.97]"
+                    data-tag={tag}
+                  >
+                    #{tag}
+                  </button>
+                ))}
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  class="bookmark-btn apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+                  data-bookmark-id={leadArticle.id}
+                  aria-label={`Lưu bài viết ${leadArticle.title}`}
+                  aria-pressed="false"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                  </svg>
+                  <span class="bookmark-label">Lưu</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="deep-dive-btn apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#FAFAFA] px-3 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97]"
+                  data-article-id={leadArticle.id}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                  <span>Phân tích sâu</span>
+                </button>
+
+                <a
+                  href={leadArticle.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="apple-ease inline-flex h-8 items-center gap-1 rounded-md border border-[#27272A] px-2.5 text-xs font-medium text-zinc-400 transition-all duration-300 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.97]"
+                >
+                  <span>Nguồn</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        )}
+
+        <!-- Right Stack (5/12 columns): Market Pulse + Radar Telemetry -->
+        <div class="flex flex-col gap-4 lg:col-span-5">
+          <!-- Block 2: Market Pulse Callout -->
+          <section
+            aria-label="Nhịp đập thị trường"
+            class="spotlight-card flex-1 rounded-xl border-l-2 border-l-[#FAFAFA] p-5"
+          >
+            <div class="flex items-center gap-2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-400" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+              <p class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                Nhịp đập thị trường hôm nay
+              </p>
+            </div>
+            <p class="font-editorial-serif mt-3 text-[17px] leading-[1.6] tracking-[-0.02em] text-zinc-200">
+              {marketPulseNote}
             </p>
-            <p class="mt-1 text-sm leading-relaxed text-slate-200 sm:text-base">{marketPulseNote}</p>
-          </div>
+          </section>
+
+          <!-- Block 3: Radar Telemetry (3 count-up metrics) -->
+          <section
+            aria-label="Radar Telemetry"
+            class="spotlight-card rounded-xl p-5"
+          >
+            <div class="flex items-center justify-between">
+              <p class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+                Radar Telemetry
+              </p>
+              <span class="font-mono-tech text-[11px] text-zinc-500">SYNC · UTC+7</span>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-3 divide-x divide-[#27272A]">
+              <div class="pr-2">
+                <p
+                  class="telemetry-count font-mono-tech text-2xl font-semibold tracking-tight text-[#FAFAFA]"
+                  data-target={totalArticlesCount}
+                >
+                  {totalArticlesCount}
+                </p>
+                <p class="mt-1 text-[11px] text-zinc-400">Tổng tin lọc</p>
+              </div>
+              <div class="pl-3 pr-2">
+                <p
+                  class="telemetry-count font-mono-tech text-2xl font-semibold tracking-tight text-[#10B981]"
+                  data-target={highScoreCount}
+                >
+                  {highScoreCount}
+                </p>
+                <p class="mt-1 text-[11px] text-zinc-400">Tin điểm 8+</p>
+              </div>
+              <div class="pl-3">
+                <p
+                  class="telemetry-count font-mono-tech text-2xl font-semibold tracking-tight text-[#FAFAFA]"
+                  data-target={trackedSourcesCount}
+                >
+                  {trackedSourcesCount}
+                </p>
+                <p class="mt-1 text-[11px] text-zinc-400">Nguồn theo dõi</p>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
 
-      <!-- Filter & Search Controls -->
-      <section aria-label="Bộ lọc và tìm kiếm" class="space-y-3">
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <!-- Category Tabs -->
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Chuyên mục tin tức">
+      <!-- KINETIC TAG TICKER -->
+      {uniqueTags.length > 0 && (
+        <section aria-label="Từ khóa xu hướng" class="mt-5">
+          <div class="ticker-viewport overflow-hidden rounded-lg border border-[#27272A] bg-[#111113] py-2">
+            <div class="ticker-track">
+              {[0, 1].map((dupIndex) => (
+                <div class="flex shrink-0 items-center gap-2 px-2" aria-hidden={dupIndex === 1 ? 'true' : undefined}>
+                  {uniqueTags.map((tag) => (
+                    <button
+                      type="button"
+                      tabindex={dupIndex === 1 ? -1 : undefined}
+                      class="tag-chip apple-ease font-mono-tech cursor-pointer whitespace-nowrap rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-[11px] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-[#FAFAFA] active:scale-[0.97]"
+                      data-tag={tag}
+                    >
+                      #{tag}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </main>
+
+    <!-- UNIFIED STICKY FILTER BAR -->
+    <section
+      id="unified-filter-bar"
+      aria-label="Bộ lọc và tìm kiếm"
+      class="sticky top-14 z-30 border-y border-zinc-800/80 bg-zinc-950/80 backdrop-blur-xl"
+    >
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Sliding Category Tabs -->
+        <div class="max-w-full overflow-x-auto pb-1 lg:pb-0">
+          <div
+            id="category-tabs-track"
+            class="relative inline-flex items-center rounded-md border border-[#27272A] bg-[#111113] p-1"
+            role="tablist"
+            aria-label="Chuyên mục tin tức"
+          >
+            <span
+              id="tab-indicator"
+              aria-hidden="true"
+              class="tab-indicator pointer-events-none absolute top-1 left-0 h-[calc(100%-8px)] rounded-[4px] bg-zinc-800"
+            ></span>
             <button
               type="button"
               data-category="all"
-              class="category-tab min-h-[40px] cursor-pointer rounded-lg border border-blue-500 bg-blue-600/20 px-3.5 py-1.5 text-xs font-semibold text-blue-200 transition-colors sm:text-sm"
+              class="category-tab apple-ease relative z-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium text-[#FAFAFA] transition-colors duration-300 active:scale-[0.97]"
               aria-pressed="true"
             >
               Tất cả
@@ -205,7 +417,7 @@ function formatDateShort(iso: string): string {
             <button
               type="button"
               data-category="job_market"
-              class="category-tab min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 sm:text-sm"
+              class="category-tab apple-ease relative z-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors duration-300 hover:text-zinc-200 active:scale-[0.97]"
               aria-pressed="false"
             >
               Thị trường việc làm
@@ -213,7 +425,7 @@ function formatDateShort(iso: string): string {
             <button
               type="button"
               data-category="tech_innovation"
-              class="category-tab min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 sm:text-sm"
+              class="category-tab apple-ease relative z-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors duration-300 hover:text-zinc-200 active:scale-[0.97]"
               aria-pressed="false"
             >
               Đổi mới công nghệ
@@ -221,61 +433,76 @@ function formatDateShort(iso: string): string {
             <button
               type="button"
               data-category="industry_trend"
-              class="category-tab min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 sm:text-sm"
+              class="category-tab apple-ease relative z-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors duration-300 hover:text-zinc-200 active:scale-[0.97]"
               aria-pressed="false"
             >
               Xu hướng ngành
             </button>
           </div>
+        </div>
 
-          <!-- Quick Toggles + Search -->
-          <div class="flex flex-wrap items-center gap-2">
-            <button
-              id="filter-bookmarks-btn"
-              type="button"
-              class="min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-amber-500/60 sm:text-sm"
-              aria-pressed="false"
+        <!-- Secondary Filters + Search -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="filter-bookmarks-btn"
+            type="button"
+            class="apple-ease inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+            aria-pressed="false"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+            </svg>
+            <span>Đã lưu (<span id="bookmark-count" class="font-mono-tech">0</span>)</span>
+          </button>
+
+          <button
+            id="filter-high-score-btn"
+            type="button"
+            class="apple-ease inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+            aria-pressed="false"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>Tin 8+</span>
+          </button>
+
+          <div class="relative min-w-[210px] flex-1 sm:w-60 sm:flex-none">
+            <label for="search-input" class="sr-only">Tìm kiếm tin tức theo tiêu đề, tóm tắt, nguồn hoặc thẻ</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Tìm tiêu đề, nguồn, #tag..."
+              class="h-9 w-full rounded-md border border-[#27272A] bg-[#111113] py-1.5 pr-3 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-[#3F3F46] focus:outline-none"
+            />
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-zinc-500"
+              aria-hidden="true"
             >
-              🔖 Đã lưu (<span id="bookmark-count">0</span>)
-            </button>
-            <button
-              id="filter-high-score-btn"
-              type="button"
-              class="min-h-[40px] cursor-pointer rounded-lg border border-slate-700 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-cyan-500/60 sm:text-sm"
-              aria-pressed="false"
-            >
-              ★ Tin 8+ điểm
-            </button>
-            <div class="relative min-w-[220px] flex-1 sm:w-64 sm:flex-none">
-              <label for="search-input" class="sr-only">Tìm kiếm tin tức theo tiêu đề, tóm tắt, nguồn hoặc thẻ</label>
-              <input
-                id="search-input"
-                type="search"
-                placeholder="Tìm tiêu đề, nguồn, #tag..."
-                class="min-h-[40px] w-full rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pr-3 pl-9 text-sm text-slate-100 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none"
-              />
-              <svg
-                class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" stroke-linecap="round" />
-              </svg>
-            </div>
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Articles Grid -->
-      <section aria-label="Danh sách bài viết">
-        <div id="articles-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article) => (
+    <!-- EDITORIAL FEED GRID (Remaining Articles) -->
+    <section aria-label="Danh sách bài viết" class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div id="articles-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        {feedArticles.map((article) => {
+          const isTopScore = article.relevance_score >= 9;
+          return (
             <article
-              class="article-card flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#141620] p-5 transition-all duration-200 hover:border-blue-500/45 hover:bg-[#181b28]"
+              class="article-card spotlight-card reveal-pending flex flex-col justify-between rounded-xl p-5"
               data-id={article.id}
               data-category={article.category}
               data-score={article.relevance_score}
@@ -287,150 +514,177 @@ function formatDateShort(iso: string): string {
               data-search={`${article.title} ${article.summary} ${article.source_name} ${article.tags.join(' ')}`.toLowerCase()}
             >
               <div>
-                <!-- Card Top Meta -->
-                <div class="flex items-center justify-between gap-2">
+                <!-- Monospace Metadata Row -->
+                <div class="font-mono-tech flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
+                  <span class="font-medium text-zinc-300">[{categoryLabels[article.category]}]</span>
+                  <span aria-hidden="true">•</span>
+                  <span class="text-zinc-400">{article.source_name}</span>
+                  {article.published_at && (
+                    <>
+                      <span aria-hidden="true">•</span>
+                      <span>{formatDateShort(article.published_at)}</span>
+                    </>
+                  )}
+                  <span aria-hidden="true">•</span>
                   <span
-                    class={`inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-medium ${categoryStyles[article.category]}`}
+                    class={`inline-flex items-center gap-1.5 font-medium ${
+                      isTopScore ? 'text-[#10B981]' : 'text-zinc-300'
+                    }`}
+                    title="Điểm đánh giá liên quan"
                   >
-                    {categoryLabels[article.category]}
+                    {isTopScore && <span class="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>}
+                    {formatScore(article.relevance_score)}
                   </span>
-
-                  <div class="flex items-center gap-2">
-                    <span
-                      class={`font-mono-tech inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold ${getScoreBadgeClass(article.relevance_score)}`}
-                      title="Mức độ liên quan"
-                    >
-                      {article.relevance_score}/10
-                    </span>
-                    <button
-                      type="button"
-                      class="bookmark-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/80 text-base text-slate-400 transition-colors hover:border-amber-400/60 hover:text-amber-300"
-                      data-bookmark-id={article.id}
-                      aria-label={`Lưu bài viết ${article.title}`}
-                      aria-pressed="false"
-                      title="Đánh dấu bài viết"
-                    >
-                      ☆
-                    </button>
-                  </div>
                 </div>
 
-                <!-- Title -->
-                <h2 class="mt-3 text-base leading-snug font-semibold text-slate-50">
+                <!-- Headline -->
+                <h2 class="mt-2.5 text-base font-semibold leading-snug tracking-[-0.02em] text-zinc-100">
                   <a
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="transition-colors hover:text-blue-400"
+                    class="decoration-zinc-500 underline-offset-4 hover:underline"
                   >
                     {article.title}
                   </a>
                 </h2>
 
                 <!-- Summary -->
-                <p class="mt-2.5 text-sm leading-relaxed text-slate-300">{article.summary}</p>
+                <p class="mt-2 text-[15px] leading-[1.65] text-zinc-400">{article.summary}</p>
+              </div>
 
-                <!-- Clickable Tags -->
-                <div class="mt-3.5 flex flex-wrap gap-1.5">
+              <!-- Bottom Tags & Actions Row -->
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 pt-3.5">
+                <div class="flex flex-wrap items-center gap-1.5">
                   {article.tags.slice(0, 4).map((tag) => (
                     <button
                       type="button"
-                      class="tag-chip cursor-pointer rounded-md border border-slate-700/80 bg-slate-800/70 px-2 py-0.5 font-mono-tech text-[11px] text-slate-300 transition-colors hover:border-blue-400/60 hover:text-blue-200"
+                      class="tag-chip apple-ease font-mono-tech cursor-pointer rounded border border-[#27272A] bg-[#09090B] px-2 py-0.5 text-[11px] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.97]"
                       data-tag={tag}
                     >
                       #{tag}
                     </button>
                   ))}
                 </div>
-              </div>
 
-              <!-- Card Footer -->
-              <div class="mt-4 flex items-center justify-between gap-2 border-t border-slate-800/90 pt-3">
-                <div class="min-w-0 truncate text-xs text-slate-400">
-                  <span class="font-medium text-slate-300">{article.source_name}</span>
-                  {article.published_at && (
-                    <span class="font-mono-tech"> • {formatDateShort(article.published_at)}</span>
-                  )}
-                </div>
-
-                <div class="flex shrink-0 items-center gap-2">
+                <div class="flex items-center gap-1.5">
                   <button
                     type="button"
-                    class="deep-dive-btn min-h-[34px] cursor-pointer rounded-lg border border-blue-500/35 bg-blue-500/10 px-2.5 py-1 text-xs font-medium text-blue-300 transition-colors hover:bg-blue-500/20"
+                    class="bookmark-btn apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+                    data-bookmark-id={article.id}
+                    aria-label={`Lưu bài viết ${article.title}`}
+                    aria-pressed="false"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                    </svg>
+                    <span class="bookmark-label">Lưu</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="deep-dive-btn apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 text-xs font-medium text-zinc-200 transition-all duration-300 hover:border-[#3F3F46] hover:bg-zinc-900 hover:text-white active:scale-[0.97]"
                     data-article-id={article.id}
                   >
-                    ✨ Phân tích sâu
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    <span>Phân tích sâu</span>
                   </button>
+
                   <a
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-[34px] items-center rounded-lg border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-white"
+                    class="apple-ease inline-flex h-8 items-center gap-1 rounded-md border border-[#27272A] px-2.5 text-xs font-medium text-zinc-400 transition-all duration-300 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.97]"
                   >
-                    Nguồn ↗
+                    <span>Nguồn</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
                   </a>
                 </div>
               </div>
             </article>
-          ))}
-        </div>
+          );
+        })}
+      </div>
 
-        <!-- Empty State -->
-        <div
-          id="empty-state"
-          class="hidden flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-12 text-center"
+      <!-- Empty State -->
+      <div
+        id="empty-state"
+        class="mt-6 hidden flex-col items-center justify-center rounded-xl border border-dashed border-[#27272A] bg-[#111113] px-6 py-12 text-center"
+      >
+        <p class="text-sm font-semibold text-zinc-200">Không tìm thấy bài viết phù hợp</p>
+        <p class="mt-1 text-xs text-zinc-400">
+          Hãy thử bỏ bớt điều kiện lọc hoặc thay đổi từ khóa tìm kiếm.
+        </p>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="apple-ease mt-4 inline-flex h-9 cursor-pointer items-center rounded-md bg-[#FAFAFA] px-4 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97]"
         >
-          <p class="text-base font-semibold text-slate-200">Không tìm thấy bài viết phù hợp</p>
-          <p class="mt-1 text-sm text-slate-400">
-            Hãy thử bỏ bớt điều kiện lọc hoặc thay đổi từ khóa tìm kiếm.
-          </p>
-          <button
-            id="reset-filters-btn"
-            type="button"
-            class="mt-4 min-h-[40px] cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-500"
-          >
-            Đặt lại bộ lọc
-          </button>
-        </div>
-      </section>
-    </main>
+          Đặt lại bộ lọc
+        </button>
+      </div>
+    </section>
 
     <!-- Dialog 1: Deep Dive AI Analysis -->
-    <dialog id="deep-dive-dialog" class="radar-dialog w-[95vw] max-w-2xl p-0" aria-labelledby="dd-title">
-      <div class="flex items-start justify-between gap-4 border-b border-slate-800 p-5">
+    <dialog id="deep-dive-dialog" class="editorial-dialog w-[95vw] max-w-2xl p-0" aria-labelledby="dd-title">
+      <div class="flex items-start justify-between gap-4 border-b border-[#27272A] p-5">
         <div>
-          <span class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-blue-400">
-            AI Deep Dive • Career & Technical Mentor
+          <span class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+            Phân tích chuyên sâu • Lộ trình &amp; Mini Project
           </span>
-          <h3 id="dd-title" class="mt-1 text-lg font-bold text-white"></h3>
+          <h3 id="dd-title" class="mt-1 text-base font-semibold tracking-[-0.02em] text-zinc-100"></h3>
         </div>
         <button
           type="button"
           data-close-dialog="deep-dive-dialog"
-          class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white"
+          class="apple-ease flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#27272A] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
           aria-label="Đóng hộp thoại phân tích sâu"
         >
-          ✕
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
         </button>
       </div>
 
-      <div id="dd-body" class="space-y-5 p-5 text-sm leading-relaxed text-slate-200"></div>
+      <div id="dd-body" class="space-y-4 p-5 text-[15px] leading-[1.65] text-zinc-300"></div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900/60 px-5 py-3.5">
-        <span id="dd-cache-note" class="font-mono-tech text-xs text-slate-400"></span>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#27272A] bg-[#09090B]/60 px-5 py-3.5">
+        <span id="dd-cache-note" class="font-mono-tech text-xs text-zinc-500"></span>
         <div class="flex items-center gap-2">
           <button
             id="dd-export-md-btn"
             type="button"
             disabled
-            class="min-h-[38px] cursor-pointer rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-300 transition-colors hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-40"
+            class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#FAFAFA] px-3 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            📥 Lưu .md
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" x2="12" y1="15" y2="3" />
+            </svg>
+            <span>Lưu .md</span>
           </button>
           <button
             type="button"
             data-close-dialog="deep-dive-dialog"
-            class="min-h-[38px] cursor-pointer rounded-lg border border-slate-700 px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800"
+            class="apple-ease inline-flex h-8 cursor-pointer items-center rounded-md border border-[#27272A] px-3 text-xs font-medium text-zinc-300 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
           >
             Đóng
           </button>
@@ -438,82 +692,36 @@ function formatDateShort(iso: string): string {
       </div>
     </dialog>
 
-    <!-- Dialog 2: PIN Verification for Trigger Update -->
-    <dialog id="pin-dialog" class="radar-dialog w-[92vw] max-w-md p-0" aria-labelledby="pin-dialog-title">
-      <form id="pin-form" class="p-5">
-        <div class="flex items-center justify-between">
-          <h3 id="pin-dialog-title" class="text-base font-bold text-white">Xác thực PIN cập nhật tin</h3>
-          <button
-            type="button"
-            data-close-dialog="pin-dialog"
-            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white"
-            aria-label="Đóng hộp thoại PIN"
-          >
-            ✕
-          </button>
-        </div>
-
-        <p class="mt-2 text-sm text-slate-300">
-          Nhập mã PIN quản trị để kích hoạt GitHub Actions thu thập và biên tập lại bảng tin mới nhất.
-        </p>
-
-        <div class="mt-4">
-          <label for="refresh-pin-input" class="block text-xs font-medium text-slate-300">Mã PIN</label>
-          <input
-            id="refresh-pin-input"
-            type="password"
-            inputmode="numeric"
-            autocomplete="current-password"
-            required
-            placeholder="Nhập mã PIN..."
-            class="mt-1.5 min-h-[42px] w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-mono-tech text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
-          />
-        </div>
-
-        <p id="pin-error-msg" class="mt-2.5 hidden text-xs font-medium text-red-400" role="alert"></p>
-
-        <div class="mt-5 flex justify-end gap-2">
-          <button
-            type="button"
-            data-close-dialog="pin-dialog"
-            class="min-h-[40px] cursor-pointer rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800"
-          >
-            Hủy
-          </button>
-          <button
-            id="pin-submit-btn"
-            type="submit"
-            class="min-h-[40px] cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
-          >
-            Kích hoạt ngay
-          </button>
-        </div>
-      </form>
-    </dialog>
-
-    <!-- Dialog 3: Sources & Keywords Manager -->
-    <dialog id="sources-dialog" class="radar-dialog w-[95vw] max-w-2xl p-0" aria-labelledby="sources-dialog-title">
-      <div class="flex items-center justify-between border-b border-slate-800 p-5">
+    <!-- Dialog 2: Sources & Keywords Manager (Public Read, PIN Protected Save) -->
+    <dialog id="sources-dialog" class="editorial-dialog w-[95vw] max-w-2xl p-0" aria-labelledby="sources-dialog-title">
+      <div class="flex items-center justify-between border-b border-[#27272A] p-5">
         <div>
-          <h3 id="sources-dialog-title" class="text-base font-bold text-white">Quản lý Nguồn RSS & Từ khóa</h3>
-          <p class="mt-0.5 text-xs text-slate-400">Đồng bộ trực tiếp với file data/sources.json trên GitHub</p>
+          <h3 id="sources-dialog-title" class="text-base font-semibold tracking-[-0.02em] text-zinc-100">
+            Quản lý Nguồn RSS &amp; Từ khóa
+          </h3>
+          <p class="font-mono-tech mt-0.5 text-xs text-zinc-500">
+            Công khai xem nguồn đang theo dõi · Cần PIN quản trị để lưu thay đổi
+          </p>
         </div>
         <button
           type="button"
           data-close-dialog="sources-dialog"
-          class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-slate-700 text-slate-400 hover:bg-slate-800 hover:text-white"
+          class="apple-ease flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#27272A] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
           aria-label="Đóng hộp thoại nguồn tin"
         >
-          ✕
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
         </button>
       </div>
 
       <div class="space-y-5 p-5">
-        <p id="sources-status-msg" class="hidden rounded-lg border px-3 py-2 text-xs font-medium"></p>
+        <p id="sources-status-msg" class="hidden rounded-md border px-3 py-2 text-xs font-medium"></p>
 
         <!-- RSS Feeds Section -->
         <div>
-          <label for="new-rss-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+          <label for="new-rss-input" class="font-mono-tech block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
             Danh sách RSS Feeds
           </label>
           <div class="mt-2 flex gap-2">
@@ -521,12 +729,12 @@ function formatDateShort(iso: string): string {
               id="new-rss-input"
               type="url"
               placeholder="https://example.com/feed.xml"
-              class="min-h-[40px] flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+              class="h-9 flex-1 rounded-md border border-[#27272A] bg-[#09090B] px-3 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-[#3F3F46] focus:outline-none"
             />
             <button
               id="add-rss-btn"
               type="button"
-              class="min-h-[40px] cursor-pointer rounded-lg border border-blue-500/40 bg-blue-500/15 px-3.5 text-xs font-semibold text-blue-300 hover:bg-blue-500/25"
+              class="apple-ease inline-flex h-9 cursor-pointer items-center rounded-md border border-[#27272A] bg-zinc-900 px-3 text-xs font-medium text-zinc-200 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
             >
               + Thêm RSS
             </button>
@@ -536,7 +744,7 @@ function formatDateShort(iso: string): string {
 
         <!-- Keywords Section -->
         <div>
-          <label for="new-keyword-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+          <label for="new-keyword-input" class="font-mono-tech block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
             Từ khóa trọng tâm
           </label>
           <div class="mt-2 flex gap-2">
@@ -544,12 +752,12 @@ function formatDateShort(iso: string): string {
               id="new-keyword-input"
               type="text"
               placeholder="Ví dụ: Go, Rust, Kubernetes..."
-              class="min-h-[40px] flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+              class="h-9 flex-1 rounded-md border border-[#27272A] bg-[#09090B] px-3 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-[#3F3F46] focus:outline-none"
             />
             <button
               id="add-keyword-btn"
               type="button"
-              class="min-h-[40px] cursor-pointer rounded-lg border border-cyan-500/40 bg-cyan-500/15 px-3.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/25"
+              class="apple-ease inline-flex h-9 cursor-pointer items-center rounded-md border border-[#27272A] bg-zinc-900 px-3 text-xs font-medium text-zinc-200 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
             >
               + Thêm từ khóa
             </button>
@@ -558,9 +766,9 @@ function formatDateShort(iso: string): string {
         </div>
 
         <!-- PIN to Save -->
-        <div class="border-t border-slate-800 pt-4">
-          <label for="sources-pin-input" class="block text-xs font-medium text-slate-300">
-            Mã PIN xác thực để lưu lên GitHub
+        <div class="border-t border-[#27272A] pt-4">
+          <label for="sources-pin-input" class="block text-xs font-medium text-zinc-300">
+            Mã PIN xác thực để lưu thay đổi lên GitHub
           </label>
           <div class="mt-1.5 flex flex-col gap-2 sm:flex-row">
             <input
@@ -568,12 +776,12 @@ function formatDateShort(iso: string): string {
               type="password"
               inputmode="numeric"
               placeholder="Nhập mã PIN..."
-              class="min-h-[40px] flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono-tech text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+              class="font-mono-tech h-9 flex-1 rounded-md border border-[#27272A] bg-[#09090B] px-3 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-[#3F3F46] focus:outline-none"
             />
             <button
               id="save-sources-btn"
               type="button"
-              class="min-h-[40px] cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
+              class="apple-ease inline-flex h-9 cursor-pointer items-center justify-center rounded-md bg-[#FAFAFA] px-4 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97] disabled:opacity-50"
             >
               Lưu cấu hình lên GitHub
             </button>
@@ -592,8 +800,14 @@ function formatDateShort(iso: string): string {
       const BOOKMARKS_KEY = 'it_pulse_bookmarks';
       const DEEP_DIVE_PREFIX = 'it_pulse_deep_dive_';
 
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const topScrollProgress = document.getElementById('top-scroll-progress');
+      const siteHeader = document.getElementById('site-header');
+      const leadCard = document.getElementById('lead-story-card');
+      const spotlightCards = Array.from(document.querySelectorAll<HTMLElement>('.spotlight-card'));
       const cards = Array.from(document.querySelectorAll<HTMLElement>('.article-card'));
       const visibleCountEl = document.getElementById('visible-count');
+      const mobileVisibleCountEl = document.getElementById('mobile-visible-count');
       const emptyStateEl = document.getElementById('empty-state');
       const gridEl = document.getElementById('articles-grid');
       const searchInput = document.getElementById('search-input') as HTMLInputElement;
@@ -601,12 +815,173 @@ function formatDateShort(iso: string): string {
       const filterBookmarksBtn = document.getElementById('filter-bookmarks-btn') as HTMLButtonElement;
       const filterHighScoreBtn = document.getElementById('filter-high-score-btn') as HTMLButtonElement;
       const categoryTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.category-tab'));
+      const tabIndicator = document.getElementById('tab-indicator');
 
       let activeCategory = 'all';
       let onlyBookmarks = false;
       let onlyHighScore = false;
       let bookmarks = new Set<string>(loadBookmarks());
 
+      // --- 1. Top Scroll Progress Bar & Frosted Glass Header (rAF throttled) ---
+      let scrollTicking = false;
+      function updateScrollUI(): void {
+        const y = window.scrollY;
+        if (siteHeader) {
+          siteHeader.classList.toggle('is-scrolled', y > 12);
+        }
+        if (topScrollProgress) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const ratio = Math.min(1, Math.max(0, y / maxScroll));
+          topScrollProgress.style.transform = `scaleX(${ratio})`;
+        }
+        scrollTicking = false;
+      }
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(updateScrollUI);
+          }
+        },
+        { passive: true },
+      );
+      updateScrollUI();
+
+      // --- 2. Cursor-Tracking Spotlight Border & Lead Story 3D Tilt ---
+      if (!prefersReducedMotion) {
+        let pointerX = -999;
+        let pointerY = -999;
+        let pointerRaf = false;
+
+        function updateSpotlightPositions(): void {
+          for (const el of spotlightCards) {
+            if (el.classList.contains('hidden')) continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.bottom < -120 || rect.top > window.innerHeight + 120) continue;
+            el.style.setProperty('--mouse-x', `${pointerX - rect.left}px`);
+            el.style.setProperty('--mouse-y', `${pointerY - rect.top}px`);
+          }
+          pointerRaf = false;
+        }
+
+        document.addEventListener(
+          'mousemove',
+          (e) => {
+            pointerX = e.clientX;
+            pointerY = e.clientY;
+            if (!pointerRaf) {
+              pointerRaf = true;
+              window.requestAnimationFrame(updateSpotlightPositions);
+            }
+          },
+          { passive: true },
+        );
+
+        if (leadCard) {
+          let tiltRaf = false;
+          let tiltEvent: MouseEvent | null = null;
+
+          leadCard.addEventListener('mousemove', (e) => {
+            tiltEvent = e;
+            if (!tiltRaf) {
+              tiltRaf = true;
+              window.requestAnimationFrame(() => {
+                if (tiltEvent && leadCard) {
+                  const rect = leadCard.getBoundingClientRect();
+                  const nx = (tiltEvent.clientX - rect.left) / rect.width - 0.5;
+                  const ny = (tiltEvent.clientY - rect.top) / rect.height - 0.5;
+                  const rotateY = (nx * 3).toFixed(2);
+                  const rotateX = (-ny * 3).toFixed(2);
+                  leadCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                }
+                tiltRaf = false;
+              });
+            }
+          });
+
+          leadCard.addEventListener('mouseleave', () => {
+            leadCard.style.transform = '';
+          });
+        }
+      }
+
+      // --- 3. Radar Telemetry Count-Up Animation ---
+      document.querySelectorAll<HTMLElement>('.telemetry-count').forEach((el) => {
+        const target = Number(el.dataset.target || '0');
+        if (prefersReducedMotion || target <= 0) {
+          el.textContent = String(target);
+          return;
+        }
+        const duration = 700;
+        const start = performance.now();
+        el.textContent = '0';
+
+        function step(now: number): void {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          } else {
+            el.textContent = String(target);
+          }
+        }
+        window.requestAnimationFrame(step);
+      });
+
+      // --- 4. Sliding Category Tab Indicator ---
+      function positionTabIndicator(activeTab: HTMLButtonElement | undefined): void {
+        if (!tabIndicator || !activeTab) return;
+        tabIndicator.style.width = `${activeTab.offsetWidth}px`;
+        tabIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+      }
+
+      const initialActiveTab = categoryTabs.find((t) => t.dataset.category === activeCategory) || categoryTabs[0];
+      positionTabIndicator(initialActiveTab);
+      window.addEventListener('resize', () => {
+        const current = categoryTabs.find((t) => t.dataset.category === activeCategory);
+        positionTabIndicator(current);
+      });
+      document.fonts?.ready.then(() => {
+        const current = categoryTabs.find((t) => t.dataset.category === activeCategory);
+        positionTabIndicator(current);
+      });
+
+      // --- 5. Apple Blur-Spring Scroll Reveal (35ms stagger) ---
+      let revealBatchIndex = 0;
+
+      function revealCard(card: HTMLElement, delayMs = 0): void {
+        card.style.transitionDelay = `${delayMs}ms`;
+        card.classList.remove('reveal-pending');
+        card.classList.add('reveal-visible');
+      }
+
+      const revealObserver =
+        !prefersReducedMotion && 'IntersectionObserver' in window
+          ? new IntersectionObserver(
+              (entries) => {
+                for (const entry of entries) {
+                  if (!entry.isIntersecting) continue;
+                  const target = entry.target as HTMLElement;
+                  const delay = (revealBatchIndex % 6) * 35;
+                  revealBatchIndex += 1;
+                  revealCard(target, delay);
+                  revealObserver?.unobserve(target);
+                }
+              },
+              { rootMargin: '0px 0px -24px 0px', threshold: 0.05 },
+            )
+          : null;
+
+      if (revealObserver) {
+        cards.forEach((card) => revealObserver.observe(card));
+      } else {
+        cards.forEach((card) => revealCard(card, 0));
+      }
+
+      // --- 6. Bookmarks & Filter Stagger Re-entry ---
       function loadBookmarks(): string[] {
         try {
           const raw = localStorage.getItem(BOOKMARKS_KEY);
@@ -626,17 +1001,20 @@ function formatDateShort(iso: string): string {
         document.querySelectorAll<HTMLButtonElement>('.bookmark-btn').forEach((btn) => {
           const id = btn.dataset.bookmarkId || '';
           const active = bookmarks.has(id);
-          btn.textContent = active ? '★' : '☆';
           btn.setAttribute('aria-pressed', String(active));
-          btn.classList.toggle('text-amber-300', active);
-          btn.classList.toggle('border-amber-400/60', active);
-          btn.classList.toggle('text-slate-400', !active);
+          btn.classList.toggle('border-[#3F3F46]', active);
+          btn.classList.toggle('text-[#FAFAFA]', active);
+          btn.classList.toggle('bg-zinc-900', active);
+          const svg = btn.querySelector('svg');
+          if (svg) svg.setAttribute('fill', active ? 'currentColor' : 'none');
+          const label = btn.querySelector('.bookmark-label');
+          if (label) label.textContent = active ? 'Đã lưu' : 'Lưu';
         });
       }
 
-      function applyFilters(): void {
+      function applyFilters(animateReentry = false): void {
         const query = searchInput.value.trim().toLowerCase();
-        let shown = 0;
+        const visibleCards: HTMLElement[] = [];
 
         for (const card of cards) {
           const id = card.dataset.id || '';
@@ -651,15 +1029,37 @@ function formatDateShort(iso: string): string {
 
           const visible = matchCategory && matchBookmark && matchScore && matchSearch;
           card.classList.toggle('hidden', !visible);
-          if (visible) shown += 1;
+          if (visible) {
+            visibleCards.push(card);
+          }
         }
 
+        if (animateReentry && !prefersReducedMotion) {
+          visibleCards.forEach((card) => {
+            revealObserver?.unobserve(card);
+            card.style.transitionDelay = '0ms';
+            card.classList.remove('reveal-visible');
+            card.classList.add('reveal-pending');
+          });
+          if (gridEl) void gridEl.offsetWidth;
+          window.requestAnimationFrame(() => {
+            visibleCards.forEach((card, idx) => {
+              revealCard(card, Math.min(idx, 8) * 35);
+            });
+          });
+        } else if (animateReentry) {
+          visibleCards.forEach((card) => revealCard(card, 0));
+        }
+
+        const shown = visibleCards.length;
         if (visibleCountEl) visibleCountEl.textContent = String(shown);
+        if (mobileVisibleCountEl) mobileVisibleCountEl.textContent = `${shown}/${cards.length} bài`;
         if (emptyStateEl && gridEl) {
           emptyStateEl.classList.toggle('hidden', shown > 0);
           emptyStateEl.classList.toggle('flex', shown === 0);
           gridEl.classList.toggle('hidden', shown === 0);
         }
+        window.requestAnimationFrame(updateScrollUI);
       }
 
       categoryTabs.forEach((tab) => {
@@ -668,49 +1068,53 @@ function formatDateShort(iso: string): string {
           categoryTabs.forEach((t) => {
             const selected = t === tab;
             t.setAttribute('aria-pressed', String(selected));
-            t.classList.toggle('border-blue-500', selected);
-            t.classList.toggle('bg-blue-600/20', selected);
-            t.classList.toggle('text-blue-200', selected);
-            t.classList.toggle('font-semibold', selected);
-            t.classList.toggle('border-slate-700', !selected);
-            t.classList.toggle('bg-slate-900/70', !selected);
-            t.classList.toggle('text-slate-300', !selected);
+            t.classList.toggle('text-[#FAFAFA]', selected);
+            t.classList.toggle('text-zinc-400', !selected);
           });
-          applyFilters();
+          positionTabIndicator(tab);
+          applyFilters(true);
         });
       });
 
+      function setToggleButtonStyle(btn: HTMLButtonElement, active: boolean): void {
+        btn.setAttribute('aria-pressed', String(active));
+        btn.classList.toggle('border-[#FAFAFA]', active);
+        btn.classList.toggle('bg-[#FAFAFA]', active);
+        btn.classList.toggle('text-[#09090B]', active);
+        btn.classList.toggle('border-[#27272A]', !active);
+        btn.classList.toggle('bg-[#111113]', !active);
+        btn.classList.toggle('text-zinc-300', !active);
+      }
+
       filterBookmarksBtn.addEventListener('click', () => {
         onlyBookmarks = !onlyBookmarks;
-        filterBookmarksBtn.setAttribute('aria-pressed', String(onlyBookmarks));
-        filterBookmarksBtn.classList.toggle('border-amber-500', onlyBookmarks);
-        filterBookmarksBtn.classList.toggle('bg-amber-500/15', onlyBookmarks);
-        filterBookmarksBtn.classList.toggle('text-amber-200', onlyBookmarks);
-        applyFilters();
+        setToggleButtonStyle(filterBookmarksBtn, onlyBookmarks);
+        applyFilters(true);
       });
 
       filterHighScoreBtn.addEventListener('click', () => {
         onlyHighScore = !onlyHighScore;
-        filterHighScoreBtn.setAttribute('aria-pressed', String(onlyHighScore));
-        filterHighScoreBtn.classList.toggle('border-cyan-500', onlyHighScore);
-        filterHighScoreBtn.classList.toggle('bg-cyan-500/15', onlyHighScore);
-        filterHighScoreBtn.classList.toggle('text-cyan-200', onlyHighScore);
-        applyFilters();
+        setToggleButtonStyle(filterHighScoreBtn, onlyHighScore);
+        applyFilters(true);
       });
 
-      searchInput.addEventListener('input', applyFilters);
+      searchInput.addEventListener('input', () => applyFilters(true));
 
       document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
         activeCategory = 'all';
         onlyBookmarks = false;
         onlyHighScore = false;
         searchInput.value = '';
-        categoryTabs[0]?.click();
-        filterBookmarksBtn.setAttribute('aria-pressed', 'false');
-        filterBookmarksBtn.classList.remove('border-amber-500', 'bg-amber-500/15', 'text-amber-200');
-        filterHighScoreBtn.setAttribute('aria-pressed', 'false');
-        filterHighScoreBtn.classList.remove('border-cyan-500', 'bg-cyan-500/15', 'text-cyan-200');
-        applyFilters();
+        categoryTabs.forEach((t, idx) => {
+          const selected = idx === 0;
+          t.setAttribute('aria-pressed', String(selected));
+          t.classList.toggle('text-[#FAFAFA]', selected);
+          t.classList.toggle('text-zinc-400', !selected);
+        });
+        positionTabIndicator(categoryTabs[0]);
+        setToggleButtonStyle(filterBookmarksBtn, false);
+        setToggleButtonStyle(filterHighScoreBtn, false);
+        applyFilters(true);
       });
 
       document.querySelectorAll<HTMLButtonElement>('.bookmark-btn').forEach((btn) => {
@@ -721,14 +1125,14 @@ function formatDateShort(iso: string): string {
           else bookmarks.add(id);
           saveBookmarks();
           syncBookmarkButtons();
-          if (onlyBookmarks) applyFilters();
+          if (onlyBookmarks) applyFilters(true);
         });
       });
 
       document.querySelectorAll<HTMLButtonElement>('.tag-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           searchInput.value = chip.dataset.tag || '';
-          applyFilters();
+          applyFilters(true);
           searchInput.focus();
         });
       });
@@ -742,7 +1146,7 @@ function formatDateShort(iso: string): string {
         });
       });
 
-      // --- Modal 1: Deep Dive AI ---
+      // --- 7. Modal 1: Deep Dive AI ---
       const ddDialog = document.getElementById('deep-dive-dialog') as HTMLDialogElement;
       const ddTitle = document.getElementById('dd-title') as HTMLElement;
       const ddBody = document.getElementById('dd-body') as HTMLElement;
@@ -782,9 +1186,9 @@ function formatDateShort(iso: string): string {
         const stepsHtml = (data.learning_roadmap || [])
           .map(
             (s, i) => `
-              <li class="rounded-xl border border-slate-800 bg-slate-900/70 p-3">
-                <p class="font-semibold text-blue-300">Bước ${i + 1}: ${escapeHtml(s.step)}</p>
-                <p class="mt-1 text-slate-300">${escapeHtml(s.action)}</p>
+              <li class="rounded-md border border-[#27272A] bg-[#09090B] p-3">
+                <p class="font-mono-tech text-xs font-medium text-zinc-200">0${i + 1}. ${escapeHtml(s.step)}</p>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-400">${escapeHtml(s.action)}</p>
               </li>
             `,
           )
@@ -793,29 +1197,29 @@ function formatDateShort(iso: string): string {
         const stackHtml = (data.mini_project?.tech_stack || [])
           .map(
             (t) =>
-              `<span class="rounded border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 font-mono-tech text-xs text-cyan-200">${escapeHtml(t)}</span>`,
+              `<span class="font-mono-tech rounded border border-[#27272A] bg-[#111113] px-2 py-0.5 text-[11px] text-zinc-300">${escapeHtml(t)}</span>`,
           )
           .join('');
 
         ddBody.innerHTML = `
-          <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
-            <h4 class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-emerald-300">
+          <div class="rounded-md border border-[#27272A] border-l-2 border-l-[#FAFAFA] bg-[#09090B] p-3.5">
+            <h4 class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
               Tác động nghề nghiệp
             </h4>
-            <p class="mt-1.5 text-slate-200">${escapeHtml(data.career_impact || '')}</p>
+            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">${escapeHtml(data.career_impact || '')}</p>
           </div>
           <div>
-            <h4 class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-blue-300">
+            <h4 class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
               Lộ trình học 3 bước
             </h4>
             <ol class="mt-2 space-y-2">${stepsHtml}</ol>
           </div>
-          <div class="rounded-xl border border-purple-500/25 bg-purple-500/5 p-4">
-            <h4 class="font-mono-tech text-xs font-semibold uppercase tracking-wider text-purple-300">
+          <div class="rounded-md border border-[#27272A] bg-[#09090B] p-3.5">
+            <h4 class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
               Gợi ý Mini Project cho CV
             </h4>
-            <p class="mt-1.5 font-semibold text-white">${escapeHtml(data.mini_project?.name || '')}</p>
-            <p class="mt-1 text-slate-300">${escapeHtml(data.mini_project?.description || '')}</p>
+            <p class="mt-1.5 text-sm font-semibold text-zinc-100">${escapeHtml(data.mini_project?.name || '')}</p>
+            <p class="mt-1 text-xs leading-relaxed text-zinc-400">${escapeHtml(data.mini_project?.description || '')}</p>
             <div class="mt-2.5 flex flex-wrap gap-1.5">${stackHtml}</div>
           </div>
         `;
@@ -851,9 +1255,9 @@ function formatDateShort(iso: string): string {
         }
 
         ddBody.innerHTML = `
-          <div class="flex items-center gap-3 py-8 text-slate-300">
-            <span class="h-5 w-5 animate-spin rounded-full border-2 border-blue-400 border-t-transparent"></span>
-            <span>Đang phân tích tác động nghề nghiệp & lộ trình học bằng AI...</span>
+          <div class="flex items-center gap-3 py-8 text-xs text-zinc-300">
+            <span class="h-4 w-4 animate-spin rounded-full border-2 border-zinc-400 border-t-transparent"></span>
+            <span>Đang phân tích tác động nghề nghiệp &amp; lộ trình học bằng AI...</span>
           </div>
         `;
         ddDialog.showModal();
@@ -876,9 +1280,9 @@ function formatDateShort(iso: string): string {
         } catch (err) {
           const msg = err instanceof Error ? err.message : 'Không thể phân tích bài viết.';
           ddBody.innerHTML = `
-            <div class="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-200">
-              <p class="font-semibold">Phân tích không thành công</p>
-              <p class="mt-1 text-xs">${escapeHtml(msg)}</p>
+            <div class="rounded-md border border-red-900/60 bg-red-950/30 p-4 text-red-200">
+              <p class="text-sm font-semibold">Phân tích không thành công</p>
+              <p class="mt-1 text-xs text-red-300">${escapeHtml(msg)}</p>
             </div>
           `;
         }
@@ -886,7 +1290,7 @@ function formatDateShort(iso: string): string {
 
       document.querySelectorAll<HTMLButtonElement>('.deep-dive-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const card = btn.closest('.article-card') as HTMLElement | null;
+          const card = btn.closest<HTMLElement>('[data-id]');
           if (card) void openDeepDive(card);
         });
       });
@@ -938,13 +1342,9 @@ function formatDateShort(iso: string): string {
         URL.revokeObjectURL(downloadUrl);
       });
 
-      // --- Modal 2 & Live Status Bar: Trigger Workflow Update ---
-      const pinDialog = document.getElementById('pin-dialog') as HTMLDialogElement;
-      const pinForm = document.getElementById('pin-form') as HTMLFormElement;
-      const pinInput = document.getElementById('refresh-pin-input') as HTMLInputElement;
-      const pinErrorEl = document.getElementById('pin-error-msg') as HTMLElement;
-      const pinSubmitBtn = document.getElementById('pin-submit-btn') as HTMLButtonElement;
-
+      // --- 8. Public Trigger Update (No PIN + 15-min Cooldown + Live Status Bar) ---
+      const refreshBtn = document.getElementById('open-refresh-btn') as HTMLButtonElement;
+      const refreshBtnLabel = document.getElementById('refresh-btn-label') as HTMLElement;
       const liveBar = document.getElementById('live-status-bar') as HTMLElement;
       const liveDot = document.getElementById('live-status-dot') as HTMLElement;
       const liveText = document.getElementById('live-status-text') as HTMLElement;
@@ -970,13 +1370,25 @@ function formatDateShort(iso: string): string {
         liveBar.classList.add('hidden');
       });
 
-      function startWorkflowPolling(triggeredAtIso: string): void {
+      function startWorkflowPolling(
+        referenceIso: string,
+        existingRunId?: number,
+        existingHtmlUrl?: string,
+      ): void {
         stopStatusTimers();
-        const triggerMs = Date.parse(triggeredAtIso) - 10_000;
+        const triggerMs = Date.parse(referenceIso) - 10_000;
         liveBar.classList.remove('hidden');
-        liveDot.className = 'h-2.5 w-2.5 animate-ping rounded-full bg-cyan-400';
-        liveText.textContent = 'Đã gửi yêu cầu. Đang chờ GitHub Actions khởi chạy...';
-        liveLink.classList.add('hidden');
+        liveDot.className = 'h-2 w-2 animate-pulse rounded-full bg-[#10B981]';
+        liveText.textContent = existingRunId
+          ? `Workflow #${existingRunId} đang chạy trên GitHub Actions...`
+          : 'Đã gửi yêu cầu. Đang chờ GitHub Actions khởi chạy...';
+
+        if (existingHtmlUrl) {
+          liveLink.href = existingHtmlUrl;
+          liveLink.classList.remove('hidden');
+        } else {
+          liveLink.classList.add('hidden');
+        }
         liveClose.classList.add('hidden');
 
         const checkStatus = async () => {
@@ -991,7 +1403,8 @@ function formatDateShort(iso: string): string {
               html_url: string | null;
             };
 
-            if (!run.id || !run.created_at || Date.parse(run.created_at) < triggerMs) {
+            if (!run.id || !run.created_at) return;
+            if (!existingRunId && Date.parse(run.created_at) < triggerMs) {
               return;
             }
 
@@ -1010,9 +1423,9 @@ function formatDateShort(iso: string): string {
                 pollTimer = null;
               }
               if (run.conclusion === 'success') {
-                liveDot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-400';
+                liveDot.className = 'h-2 w-2 rounded-full bg-[#10B981]';
                 let secondsLeft = 25;
-                liveText.textContent = `Cập nhật hoàn tất! Đang chờ Vercel build lại (${secondsLeft}s)...`;
+                liveText.textContent = `Cập nhật hoàn tất. Tự động tải lại trang sau ${secondsLeft}s...`;
                 reloadTimer = window.setInterval(() => {
                   secondsLeft -= 1;
                   if (secondsLeft <= 0) {
@@ -1020,10 +1433,10 @@ function formatDateShort(iso: string): string {
                     window.location.reload();
                     return;
                   }
-                  liveText.textContent = `Cập nhật hoàn tất! Đang chờ Vercel build lại (${secondsLeft}s)...`;
+                  liveText.textContent = `Cập nhật hoàn tất. Tự động tải lại trang sau ${secondsLeft}s...`;
                 }, 1000);
               } else {
-                liveDot.className = 'h-2.5 w-2.5 rounded-full bg-red-400';
+                liveDot.className = 'h-2 w-2 rounded-full bg-red-500';
                 liveText.textContent = `Workflow kết thúc với trạng thái: ${run.conclusion || 'failed'}.`;
                 liveClose.classList.remove('hidden');
               }
@@ -1037,41 +1450,67 @@ function formatDateShort(iso: string): string {
         pollTimer = window.setInterval(checkStatus, 4000);
       }
 
-      document.getElementById('open-refresh-btn')?.addEventListener('click', () => {
-        pinInput.value = '';
-        pinErrorEl.classList.add('hidden');
-        pinDialog.showModal();
-        pinInput.focus();
-      });
-
-      pinForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        pinErrorEl.classList.add('hidden');
-        pinSubmitBtn.disabled = true;
-        pinSubmitBtn.textContent = 'Đang xác thực...';
+      refreshBtn?.addEventListener('click', async () => {
+        stopStatusTimers();
+        refreshBtn.disabled = true;
+        refreshBtnLabel.textContent = 'Đang kiểm tra...';
+        liveBar.classList.remove('hidden');
+        liveDot.className = 'h-2 w-2 animate-pulse rounded-full bg-zinc-400';
+        liveText.textContent = 'Đang kết nối tới GitHub Actions...';
+        liveLink.classList.add('hidden');
+        liveClose.classList.add('hidden');
 
         try {
-          const res = await fetch('/api/trigger-update', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pin: pinInput.value.trim() }),
-          });
-          const data = await res.json();
+          const res = await fetch('/api/trigger-update', { method: 'POST' });
+          const data = (await res.json()) as {
+            ok?: boolean;
+            cooldown?: boolean;
+            already_running?: boolean;
+            run_id?: number;
+            created_at?: string;
+            triggered_at?: string;
+            html_url?: string;
+            message?: string;
+            error?: string;
+          };
+
           if (!res.ok) {
-            throw new Error(data.error || 'Không thể kích hoạt cập nhật.');
+            throw new Error(data.error || `Không thể kích hoạt cập nhật (${res.status}).`);
           }
-          pinDialog.close();
+
+          if (data.cooldown) {
+            liveDot.className = 'h-2 w-2 rounded-full bg-[#10B981]';
+            liveText.textContent =
+              data.message || 'Dữ liệu vừa được cập nhật cách đây ít phút (đã là bản mới nhất).';
+            if (data.html_url) {
+              liveLink.href = data.html_url;
+              liveLink.classList.remove('hidden');
+            }
+            liveClose.classList.remove('hidden');
+            return;
+          }
+
+          if (data.already_running && data.run_id) {
+            startWorkflowPolling(
+              data.created_at || new Date().toISOString(),
+              data.run_id,
+              data.html_url,
+            );
+            return;
+          }
+
           startWorkflowPolling(data.triggered_at || new Date().toISOString());
         } catch (err) {
-          pinErrorEl.textContent = err instanceof Error ? err.message : 'Lỗi kết nối máy chủ.';
-          pinErrorEl.classList.remove('hidden');
+          liveDot.className = 'h-2 w-2 rounded-full bg-red-500';
+          liveText.textContent = err instanceof Error ? err.message : 'Lỗi kết nối máy chủ.';
+          liveClose.classList.remove('hidden');
         } finally {
-          pinSubmitBtn.disabled = false;
-          pinSubmitBtn.textContent = 'Kích hoạt ngay';
+          refreshBtn.disabled = false;
+          refreshBtnLabel.textContent = 'Cập nhật';
         }
       });
 
-      // --- Modal 3: Sources & Keywords Manager ---
+      // --- 9. Modal 2: Sources & Keywords Manager (Public Read, PIN Protected Save) ---
       const sourcesDialog = document.getElementById('sources-dialog') as HTMLDialogElement;
       const sourcesStatusEl = document.getElementById('sources-status-msg') as HTMLElement;
       const rssListEl = document.getElementById('rss-list') as HTMLElement;
@@ -1086,13 +1525,13 @@ function formatDateShort(iso: string): string {
 
       function showSourcesStatus(text: string, type: 'info' | 'success' | 'error'): void {
         sourcesStatusEl.textContent = text;
-        sourcesStatusEl.className = 'rounded-lg border px-3 py-2 text-xs font-medium';
+        sourcesStatusEl.className = 'rounded-md border px-3 py-2 text-xs font-medium';
         if (type === 'success') {
-          sourcesStatusEl.classList.add('border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-200');
+          sourcesStatusEl.classList.add('border-emerald-800/70', 'bg-emerald-950/40', 'text-emerald-300');
         } else if (type === 'error') {
-          sourcesStatusEl.classList.add('border-red-500/40', 'bg-red-500/10', 'text-red-200');
+          sourcesStatusEl.classList.add('border-red-900/70', 'bg-red-950/40', 'text-red-300');
         } else {
-          sourcesStatusEl.classList.add('border-blue-500/40', 'bg-blue-500/10', 'text-blue-200');
+          sourcesStatusEl.classList.add('border-[#27272A]', 'bg-[#09090B]', 'text-zinc-300');
         }
       }
 
@@ -1101,12 +1540,12 @@ function formatDateShort(iso: string): string {
           ? stateFeeds
               .map(
                 (feed, idx) => `
-                  <li class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2 text-xs">
-                    <span class="truncate font-mono-tech text-slate-200">${escapeHtml(feed)}</span>
+                  <li class="flex items-center justify-between gap-2 rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs">
+                    <span class="font-mono-tech truncate text-zinc-200">${escapeHtml(feed)}</span>
                     <button
                       type="button"
                       data-remove-rss="${idx}"
-                      class="shrink-0 cursor-pointer rounded px-2 py-0.5 text-red-400 hover:bg-red-500/15"
+                      class="shrink-0 cursor-pointer rounded px-2 py-0.5 text-zinc-400 transition-colors hover:bg-zinc-900 hover:text-red-400"
                       aria-label="Xóa nguồn ${escapeHtml(feed)}"
                     >
                       Xóa
@@ -1115,27 +1554,30 @@ function formatDateShort(iso: string): string {
                 `,
               )
               .join('')
-          : '<li class="text-xs text-slate-500">Chưa có nguồn RSS nào.</li>';
+          : '<li class="text-xs text-zinc-500">Chưa có nguồn RSS nào.</li>';
 
         keywordListEl.innerHTML = stateKeywords.length
           ? stateKeywords
               .map(
                 (kw, idx) => `
-                  <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs text-slate-200">
+                  <span class="font-mono-tech inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-xs text-zinc-200">
                     ${escapeHtml(kw)}
                     <button
                       type="button"
                       data-remove-kw="${idx}"
-                      class="cursor-pointer text-slate-400 hover:text-red-400"
+                      class="cursor-pointer text-zinc-500 transition-colors hover:text-red-400"
                       aria-label="Xóa từ khóa ${escapeHtml(kw)}"
                     >
-                      ✕
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                      </svg>
                     </button>
                   </span>
                 `,
               )
               .join('')
-          : '<span class="text-xs text-slate-500">Chưa có từ khóa nào.</span>';
+          : '<span class="text-xs text-zinc-500">Chưa có từ khóa nào.</span>';
 
         rssListEl.querySelectorAll<HTMLButtonElement>('[data-remove-rss]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1219,7 +1661,7 @@ function formatDateShort(iso: string): string {
           stateFeeds = data.rss_feeds;
           stateKeywords = data.keywords;
           renderSourcesState();
-          showSourcesStatus('Đã lưu cấu hình lên GitHub thành công!', 'success');
+          showSourcesStatus('Đã lưu cấu hình lên GitHub thành công.', 'success');
         } catch (err) {
           showSourcesStatus(err instanceof Error ? err.message : 'Lỗi lưu cấu hình.', 'error');
         } finally {
@@ -1230,7 +1672,7 @@ function formatDateShort(iso: string): string {
 
       // Initialize UI state
       syncBookmarkButtons();
-      applyFilters();
+      applyFilters(false);
     </script>
   </body>
 </html>

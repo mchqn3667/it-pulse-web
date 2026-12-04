@@ -1,7 +1,11 @@
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
-import { getGitHubConfig, githubHeaders, jsonResponse } from '../../lib/server-utils';
+import {
+  fetchLatestWorkflowRun,
+  getGitHubConfig,
+  jsonResponse,
+} from '../../lib/server-utils';
 
 export const GET: APIRoute = async () => {
   const gh = getGitHubConfig();
@@ -13,31 +17,16 @@ export const GET: APIRoute = async () => {
     );
   }
 
-  const url = `https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}/actions/workflows/daily-it-news.yml/runs?per_page=1`;
-  const res = await fetch(url, {
-    headers: githubHeaders(gh.pat),
-  });
-
-  if (!res.ok) {
-    const detail = await res.text();
+  const latestCheck = await fetchLatestWorkflowRun(gh.owner, gh.repo, gh.pat);
+  if (!latestCheck.ok) {
     return jsonResponse(
-      { error: `Lỗi truy vấn GitHub Actions (${res.status}): ${detail}` },
-      res.status,
+      { error: `Lỗi truy vấn GitHub Actions (${latestCheck.status}): ${latestCheck.detail}` },
+      latestCheck.status,
       { 'Cache-Control': 'no-store' },
     );
   }
 
-  const data = (await res.json()) as {
-    workflow_runs?: Array<{
-      id: number;
-      status: string;
-      conclusion: string | null;
-      created_at: string;
-      html_url: string;
-    }>;
-  };
-
-  const latest = data.workflow_runs?.[0];
+  const latest = latestCheck.run;
   if (!latest) {
     return jsonResponse(
       { id: null, status: null, conclusion: null, created_at: null, html_url: null },
