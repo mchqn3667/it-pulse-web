@@ -1,11 +1,58 @@
 {
-  "updated_at": "2026-12-04T09:50:37Z",
-  "total_articles": 16,
-  "market_pulse_note": "Ghi nhận 16 tin nổi bật xoay quanh Backend, MongoDB, Database, Python; dẫn đầu là \"Cơ sở dữ liệu tài liệu và cách MongoDB lưu trữ dữ liệu thực tế\".",
+  "updated_at": "2026-12-04T10:17:41Z",
+  "total_articles": 15,
+  "market_pulse_note": "Ghi nhận 15 tin nổi bật xoay quanh AI Agent, Python, Backend, Tech Trend; dẫn đầu là \"Tính năng MCP Client: Elicitation, Roots và Sampling trong thực tế\".",
   "articles": [
     {
-      "title": "Cơ sở dữ liệu tài liệu và cách MongoDB lưu trữ dữ liệu thực tế",
-      "summary": "Bài viết giải thích cách cơ sở dữ liệu tài liệu như MongoDB loại bỏ khoảng cách mô hình dữ liệu so với cơ sở dữ liệu quan hệ truyền thống. Kỹ sư backend và sinh viên IT có thể nắm bắt cách tổ chức document và quyết định thiết kế nhúng hay tham chiếu để tối ưu hiệu năng.",
+      "title": "Tính năng MCP Client: Elicitation, Roots và Sampling trong thực tế",
+      "summary": "Bài viết phân tích chiều đảo ngược tương tác trong Model Context Protocol, nơi MCP server chủ động yêu cầu đầu vào hoặc xác nhận từ client. Kiến thức này rất thiết thực cho các kỹ sư phát triển AI Agent và Python tại Việt Nam để nâng cao tính an toàn và tự động hóa hệ thống.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "Backend",
+        "Tech Trend"
+      ],
+      "relevance_score": 9,
+      "id": "36efed27263e",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/abhinavsachdeva/mcp-client-features-elicitation-roots-and-sampling-in-practice-3a2a",
+      "published_at": "2026-12-04T10:15:57Z"
+    },
+    {
+      "title": "Xây Dựng Giao Kèo Stream Trước: Bài Tập Thực Hành Cùng Codex CLI",
+      "summary": "Bài viết hướng dẫn kỹ sư phần mềm thực hiện bài tập ghép đôi ngắn gọn để thiết lập giao kèo tiêu dùng và quyết định luồng dữ liệu rõ ràng khi tích hợp AI agent. Việc chuẩn hóa này giúp tự động hóa không bị gãy đổ và nâng cao độ ổn định cho các pipeline kỹ thuật dữ liệu.",
+      "category": "tech_innovation",
+      "tags": [
+        "Python",
+        "AI Agent",
+        "Data Engineering",
+        "Backend"
+      ],
+      "relevance_score": 9,
+      "id": "2dbc8fc1e647",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/codehub_1304/write-the-stream-contract-first-a-codex-cli-pairing-exercise-56n9",
+      "published_at": "2026-12-04T10:12:19Z"
+    },
+    {
+      "title": "Phân biệt TCP và UDP trong phát triển Backend và cách TCP kết nối với HTTP",
+      "summary": "Bài viết phân tích chi tiết sự khác biệt cốt lõi giữa TCP và UDP ở tầng giao vận, giúp kỹ sư backend hiểu rõ khi nào nên ưu tiên độ tin cậy của TCP hay tốc độ của UDP. Kiến thức này rất cần thiết cho các lập trình viên khi thiết kế hệ thống mạng hiệu năng cao và chuẩn bị phỏng vấn kỹ thuật.",
+      "category": "industry_trend",
+      "tags": [
+        "Backend",
+        "Python",
+        "C++"
+      ],
+      "relevance_score": 9,
+      "id": "b52bf0a03dca",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/anirban60608763/tcp-vs-udp-when-to-use-what-and-how-tcp-relates-to-http-26p2",
+      "published_at": "2026-12-04T10:10:15Z"
+    },
+    {
+      "title": "Cơ sở dữ liệu tài liệu và cách MongoDB lưu trữ dữ liệu hiệu quả",
+      "summary": "Bài viết giải thích cách cơ sở dữ liệu tài liệu như MongoDB thu hẹp khoảng cách giữa mô hình quan hệ và đối tượng trong ứng dụng. Kỹ sư backend và lập trình viên cần nắm vững mô hình này để tối ưu hóa thiết kế lưu trữ nhúng hoặc tham chiếu.",
       "category": "tech_innovation",
       "tags": [
         "Backend",
@@ -20,152 +67,72 @@
       "published_at": "2026-12-04T09:41:59Z"
     },
     {
-      "title": "Phân biệt OLTP, OLAP và HTAP trong thiết kế cơ sở dữ liệu cho kỹ sư phần mềm",
-      "summary": "Bài viết phân tích sự khác biệt cốt lõi giữa hệ thống xử lý giao dịch trực tuyến OLTP, phân tích OLAP và HTAP. Hiểu rõ các kiến trúc này giúp lập trình viên tối ưu hóa hiệu năng truy vấn dữ liệu và thiết kế hệ thống backend quy mô lớn hiệu quả.",
-      "category": "industry_trend",
-      "tags": [
-        "Backend",
-        "Database",
-        "OLTP",
-        "OLAP"
-      ],
-      "relevance_score": 9,
-      "id": "ea9052f77309",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/abdeldjalilchougui/oltp-vs-olap-vs-htap-three-ways-a-database-is-used-4dpd",
-      "published_at": "2026-12-04T09:39:59Z"
-    },
-    {
-      "title": "Vượt qua RBAC truyền thống: Thiết kế phân quyền bảo mật cho hệ thống doanh nghiệp",
-      "summary": "Mô hình RBAC truyền thống không đủ đáp ứng các ứng dụng doanh nghiệp đa vai trò phức tạp, đòi hỏi kỹ sư Backend phải thiết kế hệ thống kiểm soát truy cập dựa trên tài nguyên và ngữ cảnh. Việc nắm vững các kỹ thuật phân quyền nâng cao này là điểm cộng lớn cho lập trình viên Backend khi phỏng vấn tại các công ty công nghệ.",
+      "title": "Tại sao SQLite có mặt ở mọi nơi: Cơ sở dữ liệu chỉ là một tập tin",
+      "summary": "SQLite không chạy như một tiến trình máy chủ độc lập mà được tích hợp trực tiếp vào ứng dụng, giúp giảm thiểu độ trễ và chi phí vận hành. Đây là kiến thức nền tảng quan trọng giúp các kỹ sư phần mềm tối ưu hóa việc lưu trữ dữ liệu cục bộ trên cả mobile, desktop và các tập lệnh Python.",
       "category": "tech_innovation",
       "tags": [
         "Backend",
-        "RBAC",
-        "Security",
-        "Architecture"
+        "Python",
+        "Database",
+        "Fresher"
       ],
       "relevance_score": 9,
-      "id": "d951144e6a0e",
+      "id": "b69c9742de16",
       "source_name": "DEV Community: backend",
-      "url": "https://dev.to/furkangrbz/beyond-rbac-designing-secure-authorization-for-multi-role-business-applications-48nc",
-      "published_at": "2026-12-04T07:58:44Z"
+      "url": "https://dev.to/abdeldjalilchougui/why-sqlite-is-everywhere-the-database-that-is-just-a-file-730",
+      "published_at": "2026-12-04T09:37:58Z"
     },
     {
-      "title": "Đánh giá hiệu năng mô hình AI Qwen4-35B-A3B trên nền tảng Artificial Analysis",
-      "summary": "Mô hình ngôn ngữ lớn Qwen4-35B-A3B đang thu hút sự chú ý lớn từ cộng đồng kỹ thuật nhờ các cải tiến đáng kể về hiệu năng và tốc độ xử lý. Đây là cơ hội tuyệt vời cho các kỹ sư AI và Data Engineer tại Việt Nam tiếp cận công nghệ mã nguồn mở tiên tiến để ứng dụng vào các hệ thống Agent thông minh.",
+      "title": "Tôi rời Big Tech để tự xây dựng engine vật lý kỹ thuật bằng AI Agent",
+      "summary": "Một cựu kỹ sư phần cứng đã rời Big Tech để tự phát triển engine vật lý bằng AI Agent và LLM kết hợp trình giải toán tất quyết định. Trải nghiệm thực tế cho thấy các mô hình AI thế hệ mới giúp tối ưu hóa kiến trúc, tinh giản hàng nghìn dòng mã và mở ra hướng đi mới cho các nhà phát triển đơn lẻ.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "C++",
+        "Tech Trends"
+      ],
+      "relevance_score": 9,
+      "id": "7e2258c27f96",
+      "source_name": "Hacker News: Front Page",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "published_at": "2026-12-04T00:55:48Z"
+    },
+    {
+      "title": "Chạy mô hình DeepSeek-v4.1-Flash chưa sửa đổi trên một GPU RTX 4090",
+      "summary": "Bài viết nghiên cứu kỹ thuật khám phá khả năng tối ưu hóa để vận hành mượt mà mô hình DeepSeek-v4.1-Flash chỉ trên một card đồ họa RTX 4090 duy nhất mà không cần tinh chỉnh lại. Đây là bước tiến đáng chú ý giúp các kỹ sư AI và nhà phát triển Việt Nam tiết kiệm đáng kể chi phí phần cứng khi triển khai các tác vụ AI agent và phân tích dữ liệu tại chỗ.",
       "category": "tech_innovation",
       "tags": [
         "AI Agent",
         "Python",
         "Data Engineering",
-        "Tech Innovation"
+        "Backend"
       ],
       "relevance_score": 9,
-      "id": "479aad624a0c",
+      "id": "23975f90e815",
       "source_name": "Hacker News: Front Page",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "published_at": "2026-12-04T02:12:12Z"
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "published_at": "2026-12-03T20:30:54Z"
     },
     {
-      "title": "Thực tế về Taskmarket và Daydreams trong nền kinh tế AI Agent",
-      "summary": "Nền tảng Taskmarket của Daydreams hiện thực hóa nền kinh tế AI Agent bằng cách cho phép các tác nhân tự động thực hiện công việc và nhận thưởng qua smart contract escrow. Đây là bước tiến quan trọng trong công nghệ AI Agent, mở ra cơ hội tiếp cận xu hướng phát triển hệ thống tự động cho các kỹ sư phần mềm và lập trình viên Việt Nam.",
+      "title": "5 Công cụ AI miễn phí cho lập trình viên và người mới bắt đầu trong 5 giờ",
+      "summary": "Khám phá năm công cụ AI miễn phí giúp kỹ sư phần mềm và người mới làm quen với AI tối ưu hóa quy trình làm việc từ phân tích tài liệu, xử lý hình ảnh đến tự động hóa tác vụ thực tế. Đây là cơ hội tuyệt vời để nâng cao kỹ năng công nghệ mà không tốn chi phí đầu tư.",
       "category": "tech_innovation",
       "tags": [
         "AI Agent",
-        "Smart Contract",
         "Python",
-        "TypeScript"
+        "Fresher/Intern IT Việt Nam",
+        "Tech"
       ],
       "relevance_score": 8,
-      "id": "ea8c2e5ab4f5",
+      "id": "5a1051ffff2e",
       "source_name": "DEV Community: ai",
-      "url": "https://dev.to/xcruta_4825ffc80161d27ee9/daydreams-and-taskmarket-i-did-the-work-before-writing-about-it-587a",
-      "published_at": "2026-12-04T09:44:15Z"
+      "url": "https://dev.to/curioandcase/5-free-ai-tools-worth-one-hour-each-a-beginners-plan-no-card-needed-14j3",
+      "published_at": "2026-12-04T10:14:57Z"
     },
     {
-      "title": "Bill Gates kêu gọi Quốc hội Mỹ ưu tiên quản trị trí tuệ nhân tạo",
-      "summary": "Bill Gates đã gửi thư ngỏ tới Quốc hội Mỹ đề xuất bảy biện pháp quản trị AI, nhấn mạnh tốc độ tiếp nhận vượt trội và khả năng suy luận như con người. Đối với kỹ sư phần mềm Việt Nam, xu hướng này mở ra cơ hội lớn trong phát triển AI Agent và định hình lại thị trường việc làm công nghệ.",
-      "category": "industry_trend",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "Tech Innovation",
-        "Job Market"
-      ],
-      "relevance_score": 8,
-      "id": "851463dc58f3",
-      "source_name": "DEV Community: ai",
-      "url": "https://dev.to/hacksgr/bill-gates-asks-us-congress-to-prioritize-artificial-intelligence-4b1k",
-      "published_at": "2026-12-04T09:40:25Z"
-    },
-    {
-      "title": "Hướng dẫn chèn watermark hoặc logo vào live stream trên Ant Media Server",
-      "summary": "Việc thêm watermark phía server giúp bảo vệ bản quyền video trực tiếp và duy trì nhận diện thương hiệu hiệu quả. Kỹ sư backend và data engineering có thể tận dụng Ant Media Server hỗ trợ GPU để tối ưu hóa hiệu suất xử lý khung hình độ phân giải cao.",
-      "category": "tech_innovation",
-      "tags": [
-        "Backend",
-        "Python",
-        "Video Streaming",
-        "Ant Media Server"
-      ],
-      "relevance_score": 8,
-      "id": "a3081f2f64d2",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/balazs_jantek_8677186e05e/how-to-add-a-watermark-or-logo-to-an-ant-media-server-live-stream-5bja",
-      "published_at": "2026-12-04T08:17:46Z"
-    },
-    {
-      "title": "Tăng tốc phát triển phần mềm với kỹ thuật API Mocking cho lập trình viên",
-      "summary": "Kỹ thuật API Mocking giải quyết triệt để tình trạng đội ngũ Frontend phải chờ đợi Backend hoàn thiện API, giúp các kỹ sư phần mềm phát triển song song hiệu quả. Giải pháp này giúp tối ưu hóa thời gian dự án, giảm thiểu độ trễ phát hành và nâng cao năng suất làm việc cho lập trình viên.",
-      "category": "tech_innovation",
-      "tags": [
-        "Backend",
-        "API Mocking",
-        "Frontend",
-        "Software Engineering"
-      ],
-      "relevance_score": 8,
-      "id": "370989d0dde0",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/bhoomika/stop-waiting-for-backend-apis-how-api-mocking-helps-frontend-and-backend-teams-develop-in-parallel-4j1c",
-      "published_at": "2026-12-04T07:59:39Z"
-    },
-    {
-      "title": "Thiết kế kiến trúc thương mại điện tử mở rộng: Những điều kỹ sư phần mềm cần lưu ý",
-      "summary": "Xây dựng nền tảng thương mại điện tử quy mô lớn đòi hỏi sự chuẩn bị kỹ lưỡng về kiến trúc hệ thống từ giai đoạn đầu. Việc lựa chọn mô hình phù hợp giúp lập trình viên giảm thiểu nợ kỹ thuật và tối ưu hóa hiệu suất giao dịch cho doanh nghiệp.",
-      "category": "industry_trend",
-      "tags": [
-        "Backend",
-        "Architecture",
-        "Scalability",
-        "Python"
-      ],
-      "relevance_score": 8,
-      "id": "152b16a12527",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/olivia_bennett_16e21cd348/designing-scalable-ecommerce-architecture-what-developers-should-consider-5e7g",
-      "published_at": "2026-12-04T07:56:22Z"
-    },
-    {
-      "title": "Từ mô hình AI đến ứng dụng thực tế với AWS Amplify Gen 3",
-      "summary": "AWS Amplify Gen 3 ra mắt tại re:Invent 2026 giúp các kỹ sư backend thu hẹp khoảng cách giữa nguyên mẫu do AI tạo ra và ứng dụng hoàn chỉnh bằng cách tích hợp sẵn PostgreSQL 17 và hệ thống xác thực. Giải pháp này giúp tối ưu hóa quy trình phát triển web, mang lại lợi thế lớn cho lập trình viên khi xây dựng sản phẩm thực tế.",
-      "category": "tech_innovation",
-      "tags": [
-        "AWS Amplify",
-        "Backend",
-        "PostgreSQL",
-        "Python"
-      ],
-      "relevance_score": 8,
-      "id": "1e28c7edd221",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/sascha-ms/from-ai-built-prototype-to-live-app-a-first-look-at-amplify-gen-3-55g0",
-      "published_at": "2026-12-04T07:50:42Z"
-    },
-    {
-      "title": "Nợ tri thức trong kỷ nguyên sau trí tuệ nhân tạo tạo sinh",
-      "summary": "Bài viết phân tích cách sự bùng nổ của AI tạo sinh đang âm thầm tạo ra các khoản nợ tri thức kỹ thuật lớn trong hệ thống phần mềm. Đối với kỹ sư phần mềm và lập trình viên Việt Nam, việc thấu hiểu vấn đề này giúp nâng cao năng lực cốt lõi thay vì quá phụ thuộc vào mã nguồn tự động.",
+      "title": "Nợ trí tuệ trong kỷ nguyên trí tuệ nhân tạo tạo sinh",
+      "summary": "Bài viết phân tích hệ lụy kỹ thuật khi các hệ thống phần mềm lạm dụng mã nguồn do AI tạo ra mà thiếu sự kiểm soát chặt chẽ. Điều này tạo ra thách thức lớn cho các kỹ sư backend và nhà phát triển trong việc duy trì, kiểm thử và tối ưu hóa hệ thống dài hạn.",
       "category": "tech_innovation",
       "tags": [
         "AI Agent",
@@ -180,30 +147,14 @@
       "published_at": "2026-12-04T07:24:44Z"
     },
     {
-      "title": "Hiệu suất Laravel chậm: Đừng vội đổ lỗi cho framework",
-      "summary": "Bài viết phân tích các nguyên nhân phổ biến khiến ứng dụng Laravel chậm như lỗi N+1, thiếu index cơ sở dữ liệu hay lạm dụng xử lý đồng bộ thay vì dùng hàng đợi (queue). Kỹ sư phần mềm cần đo lường kỹ lưỡng trước khi tối ưu để tránh mất thời gian sai hướng.",
-      "category": "industry_trend",
-      "tags": [
-        "Backend",
-        "PHP",
-        "Laravel",
-        "SoftwareEngineering"
-      ],
-      "relevance_score": 8,
-      "id": "298322927bac",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/kato_emmy/a-slow-laravel-page-isnt-always-a-laravel-problem-3a9i",
-      "published_at": "2026-12-04T06:57:11Z"
-    },
-    {
       "title": "OpenAI gặp khó khăn huy động vốn: Bong bóng AI đang xì hơi?",
-      "summary": "Việc OpenAI đối mặt với áp lực tài chính cho thấy thị trường công nghệ đang chuyển dịch trọng tâm từ tăng trưởng bằng mọi giá sang hiệu quả thực tế. Điều này tác động trực tiếp đến xu hướng tuyển dụng AI Engineer và Data Engineering tại Việt Nam khi các doanh nghiệp quản trị chi phí chặt chẽ hơn.",
+      "summary": "Việc OpenAI đối mặt với áp lực tài chính cho thấy thị trường AI đang bước vào giai đoạn sàng lọc thực chất hơn. Đối với kỹ sư phần mềm và lập trình viên tại Việt Nam, điều này nhấn mạnh tầm quan trọng của việc làm chủ kỹ thuật lõi thay vì chỉ phụ thuộc vào các API mô hình ngôn ngữ lớn.",
       "category": "industry_trend",
       "tags": [
         "AI Agent",
-        "Data Engineering",
         "Python",
-        "Job Market"
+        "Thị trường IT",
+        "Xu hướng công nghệ"
       ],
       "relevance_score": 8,
       "id": "838c23a05f14",
@@ -212,13 +163,61 @@
       "published_at": "2026-12-04T04:14:12Z"
     },
     {
-      "title": "Google Chrome tăng cường bảo mật kết nối HTTPS",
-      "summary": "Google công bố các bản cập nhật mới nhằm nâng cao tính năng bảo mật cho kết nối HTTPS trên trình duyệt Chrome. Đây là thông tin quan trọng giúp các kỹ sư phần mềm nắm bắt xu hướng bảo mật web mới nhất.",
+      "title": "Đánh giá hiệu năng mô hình AI Qwen4-35B-A3B trên nền tảng Artificial Analysis",
+      "summary": "Mô hình ngôn ngữ lớn Qwen4-35B-A3B đang thu hút sự chú ý lớn từ cộng đồng lập trình viên quốc tế nhờ khả năng tối ưu hóa hiệu năng và chi phí inference. Đây là thông tin công nghệ quan trọng giúp các kỹ sư AI và nhà phát triển Backend tại Việt Nam nắm bắt xu hướng ứng dụng mô hình mã nguồn mở mới nhất.",
       "category": "tech_innovation",
       "tags": [
-        "Chrome",
+        "AI Agent",
+        "Python",
+        "Tech Innovation",
+        "Open Source"
+      ],
+      "relevance_score": 8,
+      "id": "479aad624a0c",
+      "source_name": "Hacker News: Front Page",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "published_at": "2026-12-04T02:12:12Z"
+    },
+    {
+      "title": "Phản ứng cứng rắn của Jensen Huang trước Ủy ban Thượng viện Mỹ và tác động đến ngành công nghệ",
+      "summary": "Việc Jensen Huang trực tiếp đối mặt và giải trình trước Thượng viện Mỹ không chỉ ảnh hưởng đến chuỗi cung ứng phần cứng AI toàn cầu mà còn tác động lớn đến chiến lược phát triển của các kỹ sư Data Engineering và AI Agent. Sự kiện này định hình lại bức tranh công nghệ, mở ra nhiều cơ hội lẫn thách thức mới cho thị trường việc làm IT tại Việt Nam trong lĩnh vực AI và phần cứng.",
+      "category": "industry_trend",
+      "tags": [
+        "AI Agent",
+        "Data Engineering",
+        "Tech Trends",
+        "Vietnam IT"
+      ],
+      "relevance_score": 8,
+      "id": "3c4256a50864",
+      "source_name": "Hacker News: Front Page",
+      "url": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
+      "published_at": "2026-12-03T23:09:47Z"
+    },
+    {
+      "title": "Flux 3.1: Đột phá công nghệ tạo ảnh AI thế hệ mới",
+      "summary": "Flux 3.1 ra mắt mang đến những cải tiến vượt trội về khả năng tạo ảnh bằng trí tuệ nhân tạo, mở ra cơ hội mới cho các kỹ sư AI và nhà phát triển tối ưu hóa mô hình học sâu. Công nghệ này hứa hẹn thúc đẩy xu hướng ứng dụng AI agent trong xử lý đa phương tiện tại Việt Nam.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "Tech Innovation",
+        "Deep Learning"
+      ],
+      "relevance_score": 8,
+      "id": "797f46c05499",
+      "source_name": "Hacker News: Front Page",
+      "url": "https://bfl.ai/blog/flux-3-1",
+      "published_at": "2026-12-03T18:30:20Z"
+    },
+    {
+      "title": "Đảm bảo an toàn cho kết nối HTTPS trên trình duyệt Chrome",
+      "summary": "Google công bố các cập nhật bảo mật mới giúp tăng cường độ an toàn cho các kết nối HTTPS trên trình duyệt Chrome. Đây là kiến thức nền tảng quan trọng giúp các kỹ sư phần mềm và lập trình viên backend hiểu rõ hơn về bảo mật mạng và cách bảo vệ dữ liệu người dùng.",
+      "category": "tech_innovation",
+      "tags": [
+        "Bảo mật",
         "HTTPS",
-        "Security",
+        "Chrome",
         "Backend"
       ],
       "relevance_score": 7,
@@ -228,36 +227,20 @@
       "published_at": "2026-12-04T05:16:56Z"
     },
     {
-      "title": "Phản ứng quyết đoán của CEO Jensen Huang trước Ủy ban Thượng viện Mỹ",
-      "summary": "Bài viết phân tích các phiên điều trần quan trọng của CEO Nvidia Jensen Huang trước Thượng viện Mỹ liên quan đến thị trường chip và công nghệ AI toàn cầu. Đối với kỹ sư phần mềm và lập trình viên Việt Nam, những biến động về chuỗi cung ứng phần cứng và chính sách công nghệ này tạo ra cả thách thức lẫn cơ hội lớn trong lĩnh vực AI và Data Engineering.",
-      "category": "industry_trend",
-      "tags": [
-        "AI",
-        "Nvidia",
-        "TechPolicy",
-        "DataEngineering"
-      ],
-      "relevance_score": 7,
-      "id": "3c4256a50864",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
-      "published_at": "2026-12-03T23:09:47Z"
-    },
-    {
-      "title": "macOS 27.3 gây tranh cãi với cảnh báo quyền Accessibility mới",
-      "summary": "Bản cập nhật macOS 27.3 giới thiệu cơ chế cảnh báo quyền Accessibility bị cộng đồng đánh giá là quá phiền toái và gây khó khăn cho việc phát triển ứng dụng. Điều này tác động trực tiếp đến quy trình kiểm thử và vận hành các công cụ tự động hóa của lập trình viên.",
+      "title": "Giải pháp Hard-fork khẩn cấp để bảo vệ tài sản người dùng trước mối đe dọa lượng tử",
+      "summary": "Bài viết phân tích các phương án kỹ thuật thực hiện hard-fork blockchain nhằm cứu tài sản người dùng trong tình huống khẩn cấp khi máy tính lượng tử phát triển vượt bậc. Đây là kiến thức chuyên sâu quan trọng cho các kỹ sư backend và phát triển hệ thống phân tán muốn nắm bắt xu hướng bảo mật tương lai.",
       "category": "tech_innovation",
       "tags": [
-        "macOS",
-        "Accessibility",
-        "Lập trình",
-        "Bảo mật"
+        "Blockchain",
+        "Security",
+        "Backend",
+        "Tech Trend"
       ],
       "relevance_score": 6,
-      "id": "4ac9b6e9a133",
+      "id": "ee0c339dad6d",
       "source_name": "Hacker News: Front Page",
-      "url": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous",
-      "published_at": "2026-12-03T21:41:18Z"
+      "url": "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
+      "published_at": "2026-12-03T20:15:19Z"
     }
   ]
 }
