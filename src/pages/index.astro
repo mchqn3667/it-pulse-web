@@ -1,10 +1,21 @@
 ---
 import '../styles/global.css';
 import articlesData from '../../data/articles.json';
-import sourcesData from '../../data/sources.json';
+
+const DOMAINS = [
+  'IT & AI',
+  'Vi mạch',
+  'Điện',
+  'Cơ khí',
+  'Hàng không',
+  'Thiết kế đồ họa',
+] as const;
+
+type DomainName = (typeof DOMAINS)[number];
 
 interface Article {
   id: string;
+  domain?: DomainName;
   title: string;
   summary: string;
   category: 'job_market' | 'tech_innovation' | 'industry_trend';
@@ -15,25 +26,30 @@ interface Article {
   published_at: string;
 }
 
-const articles = (articlesData.articles ?? []) as Article[];
-const sortedByScore = [...articles].sort((a, b) => b.relevance_score - a.relevance_score);
-const leadArticle = sortedByScore[0] ?? null;
-const feedArticles = leadArticle ? articles.filter((a) => a.id !== leadArticle.id) : [];
+const rawArticles = (articlesData.articles ?? []) as Article[];
+const articles: Array<Article & { domain: DomainName }> = rawArticles.map((a) => ({
+  ...a,
+  domain: DOMAINS.includes(a.domain as DomainName) ? (a.domain as DomainName) : 'IT & AI',
+}));
 
 const totalArticlesCount = articles.length;
-const highScoreCount = articles.filter((a) => a.relevance_score >= 8).length;
-const trackedSourcesCount = Array.isArray(sourcesData.rss_feeds)
-  ? sourcesData.rss_feeds.length
-  : new Set(articles.map((a) => a.source_name).filter(Boolean)).size;
 
-const uniqueTags = Array.from(
-  new Set(articles.flatMap((a) => (Array.isArray(a.tags) ? a.tags : []))),
-);
+const domainGroups = DOMAINS.map((domain) => ({
+  domain,
+  items: articles
+    .filter((a) => a.domain === domain)
+    .sort((a, b) => b.relevance_score - a.relevance_score),
+})).filter((g) => g.items.length > 0);
+
+const domainCounts: Record<string, number> = { all: totalArticlesCount };
+for (const d of DOMAINS) {
+  domainCounts[d] = articles.filter((a) => a.domain === d).length;
+}
 
 const updatedAtIso = articlesData.updated_at || new Date().toISOString();
 const marketPulseNote =
   articlesData.market_pulse_note ||
-  'Theo dõi nhịp đập thị trường việc làm IT và công nghệ mới mỗi ngày.';
+  'Theo dõi nhịp đập thị trường việc làm và đổi mới công nghệ đa ngành mỗi ngày.';
 
 const formattedUpdatedAt = new Intl.DateTimeFormat('vi-VN', {
   timeZone: 'Asia/Ho_Chi_Minh',
@@ -54,19 +70,6 @@ const categoryLabels: Record<Article['category'], string> = {
 function formatScore(score: number): string {
   return `${String(score).padStart(2, '0')}/10`;
 }
-
-function formatDateShort(iso: string): string {
-  try {
-    return new Intl.DateTimeFormat('vi-VN', {
-      timeZone: 'Asia/Ho_Chi_Minh',
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-    }).format(new Date(iso));
-  } catch {
-    return '';
-  }
-}
 ---
 
 <!doctype html>
@@ -74,10 +77,10 @@ function formatDateShort(iso: string): string {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IT Pulse Radar — Nhịp đập Thị trường Việc làm &amp; Công nghệ IT</title>
+    <title>Tech &amp; Design Pulse Radar — Tin tức Đa ngành Kỹ thuật &amp; Sáng tạo</title>
     <meta
       name="description"
-      content="Cổng tổng hợp tin tức thị trường việc làm IT Việt Nam, đổi mới công nghệ và xu hướng ngành được chọn lọc bởi AI."
+      content="Cổng tổng hợp tin tức thị trường việc làm và đổi mới công nghệ 6 lĩnh vực: IT & AI, Vi mạch, Điện, Cơ khí, Hàng không và Thiết kế đồ họa."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -87,29 +90,18 @@ function formatDateShort(iso: string): string {
     />
   </head>
   <body class="bg-[#09090B] text-zinc-100 antialiased selection:bg-zinc-200 selection:text-[#09090B]">
-    <!-- Top Scroll Progress Bar -->
-    <div
-      id="top-scroll-progress"
-      class="scroll-progress-bar pointer-events-none fixed top-0 left-0 z-50 h-[2px] w-full bg-zinc-100"
-      aria-hidden="true"
-    ></div>
-
-    <!-- Dynamic Frosted Glass Sticky Header Wrapper -->
+    <!-- Sticky Frosted Glass Header -->
     <div class="sticky top-0 z-40">
       <header id="site-header" class="editorial-header">
         <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <div class="flex min-w-0 items-center gap-3">
             <a href="/" class="flex items-center gap-2.5 text-xs font-semibold tracking-[0.08em] text-[#FAFAFA] sm:text-sm">
-              <span class="relative flex h-2 w-2 shrink-0 items-center justify-center" aria-hidden="true">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10B981] opacity-70"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]"></span>
-              </span>
-              <span class="truncate">IT PULSE RADAR</span>
+              <span class="h-2 w-2 shrink-0 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+              <span class="truncate">TECH &amp; DESIGN PULSE RADAR</span>
             </a>
             <span class="hidden h-4 w-px bg-[#27272A] sm:inline-block" aria-hidden="true"></span>
             <p class="font-mono-tech hidden truncate text-xs text-zinc-400 md:block">
-              <span id="last-updated-time">{formattedUpdatedAt}</span> GMT+7 ·
-              <span id="visible-count" class="text-zinc-200">{feedArticles.length}</span>/{feedArticles.length} bài feed
+              <span id="last-updated-time">{formattedUpdatedAt}</span> GMT+7
             </p>
           </div>
 
@@ -117,7 +109,7 @@ function formatDateShort(iso: string): string {
             <button
               id="open-sources-btn"
               type="button"
-              class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 text-xs font-medium text-zinc-200 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+              class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 text-xs font-medium text-zinc-200 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
@@ -129,7 +121,7 @@ function formatDateShort(iso: string): string {
             <button
               id="open-refresh-btn"
               type="button"
-              class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#FAFAFA] px-3 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+              class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#FAFAFA] px-3 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
@@ -170,7 +162,7 @@ function formatDateShort(iso: string): string {
             <button
               id="live-status-close"
               type="button"
-              class="hidden cursor-pointer rounded border border-[#27272A] px-2 py-0.5 text-xs text-zinc-300 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+              class="hidden cursor-pointer rounded border border-[#27272A] px-2 py-0.5 text-xs text-zinc-300 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
             >
               Đóng
             </button>
@@ -179,473 +171,338 @@ function formatDateShort(iso: string): string {
       </div>
     </div>
 
-    <main class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-      <!-- Mobile Timestamp & Counter -->
-      <div class="font-mono-tech mb-4 flex items-center justify-between text-xs text-zinc-500 md:hidden">
-        <span>{formattedUpdatedAt} GMT+7</span>
-        <span id="mobile-visible-count">{feedArticles.length}/{feedArticles.length} bài</span>
+    <!-- Compact Market Pulse Strip -->
+    <section aria-label="Nhịp đập thị trường" class="mx-auto max-w-6xl px-4 pt-4 pb-3 sm:px-6">
+      <div class="rounded-md border border-[#27272A] border-l-2 border-l-[#FAFAFA] bg-[#111113] px-4 py-2.5">
+        <p class="font-editorial-serif line-clamp-2 text-[15px] leading-snug tracking-[-0.02em] text-zinc-200 sm:text-base">
+          <span class="font-mono-tech mr-2 text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+            Nhịp đập:
+          </span>
+          {marketPulseNote}
+        </p>
       </div>
+    </section>
 
-      <!-- BENTO HERO SECTION (3 Asymmetric Blocks) -->
-      <section aria-label="Tiêu điểm và nhịp đập thị trường" class="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <!-- Block 1: Lead Story #1 (7/12 columns left) -->
-        {leadArticle && (
-          <article
-            id="lead-story-card"
-            class="spotlight-card lead-tilt-card flex flex-col justify-between rounded-xl p-5 sm:p-6 lg:col-span-7"
-            data-id={leadArticle.id}
-            data-category={leadArticle.category}
-            data-score={leadArticle.relevance_score}
-            data-title={leadArticle.title}
-            data-summary={leadArticle.summary}
-            data-source={leadArticle.source_name}
-            data-url={leadArticle.url}
-            data-tags={JSON.stringify(leadArticle.tags)}
-          >
-            <div>
-              <div class="font-mono-tech flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs text-zinc-400">
-                <span class="inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#09090B] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#FAFAFA]">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
-                  TOP SIGNAL
-                </span>
-                <span>[{categoryLabels[leadArticle.category]}]</span>
-                <span aria-hidden="true">•</span>
-                <span>{leadArticle.source_name}</span>
-                {leadArticle.published_at && (
-                  <>
-                    <span aria-hidden="true">•</span>
-                    <span>{formatDateShort(leadArticle.published_at)}</span>
-                  </>
-                )}
-                <span aria-hidden="true">•</span>
-                <span
-                  class={`font-semibold ${
-                    leadArticle.relevance_score >= 9 ? 'text-[#10B981]' : 'text-zinc-200'
-                  }`}
-                >
-                  {formatScore(leadArticle.relevance_score)}
-                </span>
-              </div>
-
-              <h1 class="font-editorial-serif mt-4 text-2xl font-medium leading-[1.22] tracking-[-0.02em] text-[#FAFAFA] md:text-[30px]">
-                <a
-                  href={leadArticle.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="decoration-zinc-500 underline-offset-4 hover:underline"
-                >
-                  {leadArticle.title}
-                </a>
-              </h1>
-
-              <p class="mt-3.5 text-[15px] leading-[1.65] text-zinc-400">{leadArticle.summary}</p>
-            </div>
-
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#27272A] pt-4">
-              <div class="flex flex-wrap items-center gap-1.5">
-                {leadArticle.tags.slice(0, 4).map((tag) => (
-                  <button
-                    type="button"
-                    class="tag-chip apple-ease font-mono-tech cursor-pointer rounded border border-[#27272A] bg-[#09090B] px-2 py-0.5 text-[11px] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.97]"
-                    data-tag={tag}
-                  >
-                    #{tag}
-                  </button>
-                ))}
-              </div>
-
-              <div class="flex items-center gap-2">
-                <button
-                  type="button"
-                  class="bookmark-btn apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
-                  data-bookmark-id={leadArticle.id}
-                  aria-label={`Lưu bài viết ${leadArticle.title}`}
-                  aria-pressed="false"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-                  </svg>
-                  <span class="bookmark-label">Lưu</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="deep-dive-btn apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#FAFAFA] px-3 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97]"
-                  data-article-id={leadArticle.id}
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                  </svg>
-                  <span>Phân tích sâu</span>
-                </button>
-
-                <a
-                  href={leadArticle.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="apple-ease inline-flex h-8 items-center gap-1 rounded-md border border-[#27272A] px-2.5 text-xs font-medium text-zinc-400 transition-all duration-300 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.97]"
-                >
-                  <span>Nguồn</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-          </article>
-        )}
-
-        <!-- Right Stack (5/12 columns): Market Pulse + Radar Telemetry -->
-        <div class="flex flex-col gap-4 lg:col-span-5">
-          <!-- Block 2: Market Pulse Callout -->
-          <section
-            aria-label="Nhịp đập thị trường"
-            class="spotlight-card flex-1 rounded-xl border-l-2 border-l-[#FAFAFA] p-5"
-          >
-            <div class="flex items-center gap-2">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-zinc-400" aria-hidden="true">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-              </svg>
-              <p class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                Nhịp đập thị trường hôm nay
-              </p>
-            </div>
-            <p class="font-editorial-serif mt-3 text-[17px] leading-[1.6] tracking-[-0.02em] text-zinc-200">
-              {marketPulseNote}
-            </p>
-          </section>
-
-          <!-- Block 3: Radar Telemetry (3 count-up metrics) -->
-          <section
-            aria-label="Radar Telemetry"
-            class="spotlight-card rounded-xl p-5"
-          >
-            <div class="flex items-center justify-between">
-              <p class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-                Radar Telemetry
-              </p>
-              <span class="font-mono-tech text-[11px] text-zinc-500">SYNC · UTC+7</span>
-            </div>
-            <div class="mt-4 grid grid-cols-3 gap-3 divide-x divide-[#27272A]">
-              <div class="pr-2">
-                <p
-                  class="telemetry-count font-mono-tech text-2xl font-semibold tracking-tight text-[#FAFAFA]"
-                  data-target={totalArticlesCount}
-                >
-                  {totalArticlesCount}
-                </p>
-                <p class="mt-1 text-[11px] text-zinc-400">Tổng tin lọc</p>
-              </div>
-              <div class="pl-3 pr-2">
-                <p
-                  class="telemetry-count font-mono-tech text-2xl font-semibold tracking-tight text-[#10B981]"
-                  data-target={highScoreCount}
-                >
-                  {highScoreCount}
-                </p>
-                <p class="mt-1 text-[11px] text-zinc-400">Tin điểm 8+</p>
-              </div>
-              <div class="pl-3">
-                <p
-                  class="telemetry-count font-mono-tech text-2xl font-semibold tracking-tight text-[#FAFAFA]"
-                  data-target={trackedSourcesCount}
-                >
-                  {trackedSourcesCount}
-                </p>
-                <p class="mt-1 text-[11px] text-zinc-400">Nguồn theo dõi</p>
-              </div>
-            </div>
-          </section>
-        </div>
-      </section>
-
-      <!-- KINETIC TAG TICKER -->
-      {uniqueTags.length > 0 && (
-        <section aria-label="Từ khóa xu hướng" class="mt-5">
-          <div class="ticker-viewport overflow-hidden rounded-lg border border-[#27272A] bg-[#111113] py-2">
-            <div class="ticker-track">
-              {[0, 1].map((dupIndex) => (
-                <div class="flex shrink-0 items-center gap-2 px-2" aria-hidden={dupIndex === 1 ? 'true' : undefined}>
-                  {uniqueTags.map((tag) => (
-                    <button
-                      type="button"
-                      tabindex={dupIndex === 1 ? -1 : undefined}
-                      class="tag-chip apple-ease font-mono-tech cursor-pointer whitespace-nowrap rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-[11px] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-[#FAFAFA] active:scale-[0.97]"
-                      data-tag={tag}
-                    >
-                      #{tag}
-                    </button>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-    </main>
-
-    <!-- UNIFIED STICKY FILTER BAR -->
+    <!-- Sticky Search-First & 2-Tier Filter Bar -->
     <section
       id="unified-filter-bar"
-      aria-label="Bộ lọc và tìm kiếm"
-      class="sticky top-14 z-30 border-y border-zinc-800/80 bg-zinc-950/80 backdrop-blur-xl"
+      aria-label="Tìm kiếm và bộ lọc đa ngành"
+      class="sticky top-14 z-30 border-y border-[#27272A] bg-[#09090B]/85 backdrop-blur-xl"
     >
-      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-        <!-- Sliding Category Tabs -->
-        <div class="max-w-full overflow-x-auto pb-1 lg:pb-0">
-          <div
-            id="category-tabs-track"
-            class="relative inline-flex items-center rounded-md border border-[#27272A] bg-[#111113] p-1"
-            role="tablist"
-            aria-label="Chuyên mục tin tức"
-          >
-            <span
-              id="tab-indicator"
-              aria-hidden="true"
-              class="tab-indicator pointer-events-none absolute top-1 left-0 h-[calc(100%-8px)] rounded-[4px] bg-zinc-800"
-            ></span>
-            <button
-              type="button"
-              data-category="all"
-              class="category-tab apple-ease relative z-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium text-[#FAFAFA] transition-colors duration-300 active:scale-[0.97]"
-              aria-pressed="true"
-            >
-              Tất cả
-            </button>
-            <button
-              type="button"
-              data-category="job_market"
-              class="category-tab apple-ease relative z-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors duration-300 hover:text-zinc-200 active:scale-[0.97]"
-              aria-pressed="false"
-            >
-              Thị trường việc làm
-            </button>
-            <button
-              type="button"
-              data-category="tech_innovation"
-              class="category-tab apple-ease relative z-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors duration-300 hover:text-zinc-200 active:scale-[0.97]"
-              aria-pressed="false"
-            >
-              Đổi mới công nghệ
-            </button>
-            <button
-              type="button"
-              data-category="industry_trend"
-              class="category-tab apple-ease relative z-10 cursor-pointer whitespace-nowrap rounded-[4px] px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors duration-300 hover:text-zinc-200 active:scale-[0.97]"
-              aria-pressed="false"
-            >
-              Xu hướng ngành
-            </button>
-          </div>
-        </div>
-
-        <!-- Secondary Filters + Search -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button
-            id="filter-bookmarks-btn"
-            type="button"
-            class="apple-ease inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
-            aria-pressed="false"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-            </svg>
-            <span>Đã lưu (<span id="bookmark-count" class="font-mono-tech">0</span>)</span>
-          </button>
-
-          <button
-            id="filter-high-score-btn"
-            type="button"
-            class="apple-ease inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-3 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
-            aria-pressed="false"
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-            <span>Tin 8+</span>
-          </button>
-
-          <div class="relative min-w-[210px] flex-1 sm:w-60 sm:flex-none">
-            <label for="search-input" class="sr-only">Tìm kiếm tin tức theo tiêu đề, tóm tắt, nguồn hoặc thẻ</label>
-            <input
-              id="search-input"
-              type="search"
-              placeholder="Tìm tiêu đề, nguồn, #tag..."
-              class="h-9 w-full rounded-md border border-[#27272A] bg-[#111113] py-1.5 pr-3 pl-8 text-xs text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-[#3F3F46] focus:outline-none"
-            />
+      <div class="mx-auto flex max-w-6xl flex-col gap-2.5 px-4 py-3 sm:px-6">
+        <!-- Row 1: Central Search + View Mode Toggle + Live Counter -->
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div class="relative flex-1">
+            <label for="search-input" class="sr-only">Tìm kiếm bài viết theo tiêu đề, tóm tắt, nguồn hoặc thẻ</label>
             <svg
-              width="14"
-              height="14"
+              width="15"
+              height="15"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               stroke-width="1.75"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-zinc-500"
+              class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-zinc-500"
               aria-hidden="true"
             >
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="Tìm nhanh theo tiêu đề, công nghệ, nguồn hoặc #tag..."
+              class="h-10 w-full rounded-md border border-[#27272A] bg-[#111113] py-2 pr-16 pl-9 text-sm text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-[#3F3F46] focus:outline-none"
+            />
+            <div class="absolute top-1/2 right-2.5 flex -translate-y-1/2 items-center gap-1.5">
+              <button
+                id="clear-search-btn"
+                type="button"
+                aria-label="Xóa từ khóa tìm kiếm"
+                class="hidden h-6 w-6 cursor-pointer items-center justify-center rounded border border-[#27272A] bg-[#09090B] text-xs text-zinc-400 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
+              >
+                ×
+              </button>
+              <kbd
+                id="search-kbd-hint"
+                class="font-mono-tech hidden rounded border border-[#27272A] bg-[#09090B] px-1.5 py-0.5 text-[11px] text-zinc-500 sm:inline-block"
+              >
+                /
+              </kbd>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 sm:justify-end">
+            <!-- View Mode Toggle (Gọn | Chi tiết) -->
+            <div
+              class="inline-flex items-center rounded-md border border-[#27272A] bg-[#111113] p-0.5"
+              role="group"
+              aria-label="Chế độ hiển thị"
+            >
+              <button
+                id="view-mode-compact"
+                type="button"
+                data-view="compact"
+                class="view-mode-btn apple-ease cursor-pointer rounded-[4px] bg-[#FAFAFA] px-2.5 py-1 text-xs font-semibold text-[#09090B] transition-all duration-200 active:scale-[0.98]"
+                aria-pressed="true"
+              >
+                Gọn
+              </button>
+              <button
+                id="view-mode-detailed"
+                type="button"
+                data-view="detailed"
+                class="view-mode-btn apple-ease cursor-pointer rounded-[4px] px-2.5 py-1 text-xs font-medium text-zinc-400 transition-all duration-200 hover:text-zinc-200 active:scale-[0.98]"
+                aria-pressed="false"
+              >
+                Chi tiết
+              </button>
+            </div>
+
+            <!-- Live Monospace Counter -->
+            <p class="font-mono-tech whitespace-nowrap text-xs text-zinc-400">
+              Hiển thị <span id="visible-count" class="font-semibold text-zinc-100">{totalArticlesCount}</span> / {totalArticlesCount} tin
+            </p>
+          </div>
+        </div>
+
+        <!-- Row 2: 6 Domains + Secondary Filters -->
+        <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-full overflow-x-auto pb-0.5 lg:pb-0">
+            <div
+              id="domain-tabs-track"
+              class="relative inline-flex items-center rounded-md border border-[#27272A] bg-[#111113] p-1"
+              role="tablist"
+              aria-label="Lọc theo lĩnh vực"
+            >
+              <span
+                id="domain-indicator"
+                aria-hidden="true"
+                class="tab-indicator pointer-events-none absolute top-1 left-0 h-[calc(100%-8px)] rounded-[4px] bg-[#FAFAFA]"
+              ></span>
+              <button
+                type="button"
+                data-domain="all"
+                class="domain-tab apple-ease relative z-10 inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[4px] px-2.5 py-1 text-xs font-semibold text-[#09090B] transition-colors duration-300 active:scale-[0.98]"
+                aria-pressed="true"
+              >
+                <span>Tất cả</span>
+                <span class="font-mono-tech text-[11px] opacity-75">({domainCounts.all})</span>
+              </button>
+              {DOMAINS.map((domain) => (
+                <button
+                  type="button"
+                  data-domain={domain}
+                  class="domain-tab apple-ease relative z-10 inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-[4px] px-2.5 py-1 text-xs font-medium text-zinc-400 transition-colors duration-300 hover:text-zinc-200 active:scale-[0.98]"
+                  aria-pressed="false"
+                >
+                  <span>{domain}</span>
+                  <span class="font-mono-tech text-[11px] opacity-70">({domainCounts[domain] ?? 0})</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="category-select" class="sr-only">Lọc theo chuyên mục</label>
+            <select
+              id="category-select"
+              class="h-8 cursor-pointer rounded-md border border-[#27272A] bg-[#111113] px-2.5 text-xs text-zinc-200 transition-colors hover:border-[#3F3F46] focus:border-[#3F3F46] focus:outline-none"
+            >
+              <option value="all">Tất cả chuyên mục</option>
+              <option value="job_market">Thị trường việc làm</option>
+              <option value="tech_innovation">Đổi mới công nghệ</option>
+              <option value="industry_trend">Xu hướng ngành</option>
+            </select>
+
+            <button
+              id="filter-high-score-btn"
+              type="button"
+              class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-2.5 text-xs font-medium text-zinc-300 transition-all duration-200 hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
+              aria-pressed="false"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              <span>Tin 8+</span>
+            </button>
+
+            <button
+              id="filter-bookmarks-btn"
+              type="button"
+              class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#111113] px-2.5 text-xs font-medium text-zinc-300 transition-all duration-200 hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
+              aria-pressed="false"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+              </svg>
+              <span>Đã lưu (<span id="bookmark-count" class="font-mono-tech">0</span>)</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- EDITORIAL FEED GRID (Remaining Articles) -->
-    <section aria-label="Danh sách bài viết" class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <div id="articles-grid" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        {feedArticles.map((article) => {
-          const isTopScore = article.relevance_score >= 9;
-          return (
-            <article
-              class="article-card spotlight-card reveal-pending flex flex-col justify-between rounded-xl p-5"
-              data-id={article.id}
-              data-category={article.category}
-              data-score={article.relevance_score}
-              data-title={article.title}
-              data-summary={article.summary}
-              data-source={article.source_name}
-              data-url={article.url}
-              data-tags={JSON.stringify(article.tags)}
-              data-search={`${article.title} ${article.summary} ${article.source_name} ${article.tags.join(' ')}`.toLowerCase()}
-            >
-              <div>
-                <!-- Monospace Metadata Row -->
-                <div class="font-mono-tech flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
-                  <span class="font-medium text-zinc-300">[{categoryLabels[article.category]}]</span>
-                  <span aria-hidden="true">•</span>
-                  <span class="text-zinc-400">{article.source_name}</span>
-                  {article.published_at && (
-                    <>
+    <!-- MAIN FEED: Progressive Disclosure (Grouped Sector View -> Flat List on Filter) -->
+    <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
+      <div id="articles-feed" data-view-mode="compact" class="space-y-8">
+        {domainGroups.map((group) => (
+          <section class="sector-group" data-sector={group.domain} aria-label={`Lĩnh vực ${group.domain}`}>
+            <!-- Sector Header (visible in Grouped View when Tất cả & no active filters) -->
+            <div class="sector-header mb-1 flex items-center justify-between border-b border-[#27272A] pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <h2 class="text-sm font-semibold tracking-tight text-[#FAFAFA] sm:text-base">{group.domain}</h2>
+                <span class="font-mono-tech rounded border border-[#27272A] bg-[#111113] px-2 py-0.5 text-[11px] text-zinc-400">
+                  {group.items.length} bài
+                </span>
+              </div>
+              <button
+                type="button"
+                class="sector-focus-btn apple-ease font-mono-tech cursor-pointer text-xs text-zinc-400 transition-colors hover:text-[#FAFAFA] active:scale-[0.98]"
+                data-focus-domain={group.domain}
+              >
+                Xem riêng ngành này →
+              </button>
+            </div>
+
+            <!-- Decluttered Article Rows -->
+            <div class="sector-list divide-y divide-zinc-800/80">
+              {group.items.map((article) => {
+                const isStandout = article.relevance_score >= 8.5;
+                return (
+                  <article
+                    class="article-card group py-4"
+                    data-id={article.id}
+                    data-domain={article.domain}
+                    data-category={article.category}
+                    data-score={article.relevance_score}
+                    data-title={article.title}
+                    data-summary={article.summary}
+                    data-source={article.source_name}
+                    data-url={article.url}
+                    data-tags={JSON.stringify(article.tags)}
+                    data-search={`${article.domain} ${article.title} ${article.summary} ${article.source_name} ${article.tags.join(' ')}`.toLowerCase()}
+                  >
+                    <!-- Top Monospace Meta Line (11px) -->
+                    <div class="font-mono-tech flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-zinc-400">
+                      <span class="flat-domain-badge hidden font-semibold text-zinc-200">
+                        [{article.domain.toUpperCase()}] •
+                      </span>
+                      <span>[{categoryLabels[article.category]}]</span>
                       <span aria-hidden="true">•</span>
-                      <span>{formatDateShort(article.published_at)}</span>
-                    </>
-                  )}
-                  <span aria-hidden="true">•</span>
-                  <span
-                    class={`inline-flex items-center gap-1.5 font-medium ${
-                      isTopScore ? 'text-[#10B981]' : 'text-zinc-300'
-                    }`}
-                    title="Điểm đánh giá liên quan"
-                  >
-                    {isTopScore && <span class="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>}
-                    {formatScore(article.relevance_score)}
-                  </span>
-                </div>
+                      <span>{article.source_name}</span>
+                      <span aria-hidden="true">•</span>
+                      <span class={isStandout ? 'font-semibold text-[#10B981]' : 'text-zinc-400'}>
+                        Điểm {formatScore(article.relevance_score)}
+                      </span>
+                    </div>
 
-                <!-- Headline -->
-                <h2 class="mt-2.5 text-base font-semibold leading-snug tracking-[-0.02em] text-zinc-100">
-                  <a
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="decoration-zinc-500 underline-offset-4 hover:underline"
-                  >
-                    {article.title}
-                  </a>
-                </h2>
+                    <!-- Headline -->
+                    <h3 class="mt-1.5 text-base font-semibold leading-snug tracking-[-0.02em] text-zinc-100">
+                      <a
+                        href={article.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="decoration-zinc-500 underline-offset-4 hover:underline"
+                      >
+                        {article.title}
+                      </a>
+                    </h3>
 
-                <!-- Summary -->
-                <p class="mt-2 text-[15px] leading-[1.65] text-zinc-400">{article.summary}</p>
-              </div>
+                    <!-- Summary (clamped to 2 lines in Compact mode) -->
+                    <p class="article-summary mt-1.5 text-sm leading-[1.65] text-zinc-400">
+                      {article.summary}
+                    </p>
 
-              <!-- Bottom Tags & Actions Row -->
-              <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 pt-3.5">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  {article.tags.slice(0, 4).map((tag) => (
-                    <button
-                      type="button"
-                      class="tag-chip apple-ease font-mono-tech cursor-pointer rounded border border-[#27272A] bg-[#09090B] px-2 py-0.5 text-[11px] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.97]"
-                      data-tag={tag}
-                    >
-                      #{tag}
-                    </button>
-                  ))}
-                </div>
+                    <!-- Bottom Row: Tags Left + Subtle Actions Right -->
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        {article.tags.slice(0, 4).map((tag, idx) => (
+                          <button
+                            type="button"
+                            class={`tag-chip apple-ease font-mono-tech cursor-pointer rounded border border-[#27272A] bg-[#111113] px-2 py-0.5 text-[11px] text-zinc-400 transition-colors duration-200 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.98] ${
+                              idx >= 2 ? 'tag-extra' : ''
+                            }`}
+                            data-tag={tag}
+                          >
+                            #{tag}
+                          </button>
+                        ))}
+                      </div>
 
-                <div class="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    class="bookmark-btn apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 text-xs font-medium text-zinc-300 transition-all duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
-                    data-bookmark-id={article.id}
-                    aria-label={`Lưu bài viết ${article.title}`}
-                    aria-pressed="false"
-                  >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.75"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-                    </svg>
-                    <span class="bookmark-label">Lưu</span>
-                  </button>
+                      <div class="flex items-center gap-1.5 opacity-65 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                        <button
+                          type="button"
+                          class="bookmark-btn apple-ease inline-flex h-7 cursor-pointer items-center gap-1 rounded border border-[#27272A] bg-[#111113] px-2 text-[11px] font-medium text-zinc-300 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
+                          data-bookmark-id={article.id}
+                          aria-label={`Lưu bài viết ${article.title}`}
+                          aria-pressed="false"
+                        >
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+                          </svg>
+                          <span class="bookmark-label">Lưu</span>
+                        </button>
 
-                  <button
-                    type="button"
-                    class="deep-dive-btn apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-[#27272A] bg-[#09090B] px-2.5 text-xs font-medium text-zinc-200 transition-all duration-300 hover:border-[#3F3F46] hover:bg-zinc-900 hover:text-white active:scale-[0.97]"
-                    data-article-id={article.id}
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                    </svg>
-                    <span>Phân tích sâu</span>
-                  </button>
+                        <button
+                          type="button"
+                          class="deep-dive-btn apple-ease inline-flex h-7 cursor-pointer items-center gap-1 rounded border border-[#27272A] bg-[#111113] px-2 text-[11px] font-medium text-zinc-200 transition-colors hover:border-[#3F3F46] hover:bg-zinc-900 hover:text-white active:scale-[0.98]"
+                          data-article-id={article.id}
+                        >
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                          </svg>
+                          <span>Phân tích sâu</span>
+                        </button>
 
-                  <a
-                    href={article.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="apple-ease inline-flex h-8 items-center gap-1 rounded-md border border-[#27272A] px-2.5 text-xs font-medium text-zinc-400 transition-all duration-300 hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.97]"
-                  >
-                    <span>Nguồn</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7" />
-                      <path d="M7 7h10v10" />
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+                        <a
+                          href={article.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="apple-ease inline-flex h-7 items-center gap-1 rounded border border-[#27272A] px-2 text-[11px] font-medium text-zinc-400 transition-colors hover:border-[#3F3F46] hover:text-zinc-100 active:scale-[0.98]"
+                        >
+                          <span>Nguồn</span>
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7" />
+                            <path d="M7 7h10v10" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </div>
 
       <!-- Empty State -->
       <div
         id="empty-state"
-        class="mt-6 hidden flex-col items-center justify-center rounded-xl border border-dashed border-[#27272A] bg-[#111113] px-6 py-12 text-center"
+        class="mt-6 hidden flex-col items-center justify-center rounded-md border border-dashed border-[#27272A] bg-[#111113] px-6 py-12 text-center"
       >
-        <p class="text-sm font-semibold text-zinc-200">Không tìm thấy bài viết phù hợp</p>
+        <p class="text-sm font-semibold text-zinc-200">Không tìm thấy bài viết nào khớp với bộ lọc hiện tại</p>
         <p class="mt-1 text-xs text-zinc-400">
-          Hãy thử bỏ bớt điều kiện lọc hoặc thay đổi từ khóa tìm kiếm.
+          Thử xóa từ khóa tìm kiếm hoặc đặt lại bộ lọc để xem toàn bộ {totalArticlesCount} bài viết.
         </p>
         <button
           id="reset-filters-btn"
           type="button"
-          class="apple-ease mt-4 inline-flex h-9 cursor-pointer items-center rounded-md bg-[#FAFAFA] px-4 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97]"
+          class="apple-ease mt-4 inline-flex h-9 cursor-pointer items-center rounded-md bg-[#FAFAFA] px-4 text-xs font-semibold text-[#09090B] transition-all duration-200 hover:bg-zinc-200 active:scale-[0.98]"
         >
-          Đặt lại bộ lọc
+          Xóa toàn bộ bộ lọc
         </button>
       </div>
-    </section>
+    </main>
 
     <!-- Dialog 1: Deep Dive AI Analysis -->
     <dialog id="deep-dive-dialog" class="editorial-dialog w-[95vw] max-w-2xl p-0" aria-labelledby="dd-title">
       <div class="flex items-start justify-between gap-4 border-b border-[#27272A] p-5">
         <div>
-          <span class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+          <span id="dd-domain-label" class="font-mono-tech text-[11px] font-medium uppercase tracking-wider text-zinc-400">
             Phân tích chuyên sâu • Lộ trình &amp; Mini Project
           </span>
           <h3 id="dd-title" class="mt-1 text-base font-semibold tracking-[-0.02em] text-zinc-100"></h3>
@@ -653,7 +510,7 @@ function formatDateShort(iso: string): string {
         <button
           type="button"
           data-close-dialog="deep-dive-dialog"
-          class="apple-ease flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#27272A] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+          class="apple-ease flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-[#27272A] text-zinc-400 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
           aria-label="Đóng hộp thoại phân tích sâu"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -672,7 +529,7 @@ function formatDateShort(iso: string): string {
             id="dd-export-md-btn"
             type="button"
             disabled
-            class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#FAFAFA] px-3 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40"
+            class="apple-ease inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-[#FAFAFA] px-3 text-xs font-semibold text-[#09090B] transition-all hover:bg-zinc-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -684,7 +541,7 @@ function formatDateShort(iso: string): string {
           <button
             type="button"
             data-close-dialog="deep-dive-dialog"
-            class="apple-ease inline-flex h-8 cursor-pointer items-center rounded-md border border-[#27272A] px-3 text-xs font-medium text-zinc-300 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+            class="apple-ease inline-flex h-8 cursor-pointer items-center rounded-md border border-[#27272A] px-3 text-xs font-medium text-zinc-300 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
           >
             Đóng
           </button>
@@ -692,21 +549,21 @@ function formatDateShort(iso: string): string {
       </div>
     </dialog>
 
-    <!-- Dialog 2: Sources & Keywords Manager (Public Read, PIN Protected Save) -->
+    <!-- Dialog 2: Multi-Domain Sources & Keywords Manager -->
     <dialog id="sources-dialog" class="editorial-dialog w-[95vw] max-w-2xl p-0" aria-labelledby="sources-dialog-title">
       <div class="flex items-center justify-between border-b border-[#27272A] p-5">
         <div>
           <h3 id="sources-dialog-title" class="text-base font-semibold tracking-[-0.02em] text-zinc-100">
-            Quản lý Nguồn RSS &amp; Từ khóa
+            Quản lý Nguồn RSS &amp; Từ khóa theo Lĩnh vực
           </h3>
           <p class="font-mono-tech mt-0.5 text-xs text-zinc-500">
-            Công khai xem nguồn đang theo dõi · Cần PIN quản trị để lưu thay đổi
+            Công khai xem 6 ngành · Cần PIN quản trị để lưu thay đổi lên GitHub
           </p>
         </div>
         <button
           type="button"
           data-close-dialog="sources-dialog"
-          class="apple-ease flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#27272A] text-zinc-400 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+          class="apple-ease flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-[#27272A] text-zinc-400 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
           aria-label="Đóng hộp thoại nguồn tin"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -719,10 +576,23 @@ function formatDateShort(iso: string): string {
       <div class="space-y-5 p-5">
         <p id="sources-status-msg" class="hidden rounded-md border px-3 py-2 text-xs font-medium"></p>
 
-        <!-- RSS Feeds Section -->
+        <div>
+          <label for="sources-domain-select" class="font-mono-tech block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+            Chọn lĩnh vực đang xem / chỉnh sửa
+          </label>
+          <select
+            id="sources-domain-select"
+            class="mt-2 h-9 w-full rounded-md border border-[#27272A] bg-[#09090B] px-3 text-xs font-medium text-zinc-100 focus:border-[#3F3F46] focus:outline-none"
+          >
+            {DOMAINS.map((domain) => (
+              <option value={domain}>{domain}</option>
+            ))}
+          </select>
+        </div>
+
         <div>
           <label for="new-rss-input" class="font-mono-tech block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-            Danh sách RSS Feeds
+            Danh sách RSS Feeds của ngành
           </label>
           <div class="mt-2 flex gap-2">
             <input
@@ -734,7 +604,7 @@ function formatDateShort(iso: string): string {
             <button
               id="add-rss-btn"
               type="button"
-              class="apple-ease inline-flex h-9 cursor-pointer items-center rounded-md border border-[#27272A] bg-zinc-900 px-3 text-xs font-medium text-zinc-200 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+              class="apple-ease inline-flex h-9 cursor-pointer items-center rounded-md border border-[#27272A] bg-zinc-900 px-3 text-xs font-medium text-zinc-200 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
             >
               + Thêm RSS
             </button>
@@ -742,22 +612,21 @@ function formatDateShort(iso: string): string {
           <ul id="rss-list" class="mt-2.5 max-h-40 space-y-1.5 overflow-y-auto"></ul>
         </div>
 
-        <!-- Keywords Section -->
         <div>
           <label for="new-keyword-input" class="font-mono-tech block text-[11px] font-medium uppercase tracking-wider text-zinc-400">
-            Từ khóa trọng tâm
+            Từ khóa trọng tâm của ngành
           </label>
           <div class="mt-2 flex gap-2">
             <input
               id="new-keyword-input"
               type="text"
-              placeholder="Ví dụ: Go, Rust, Kubernetes..."
+              placeholder="Thêm từ khóa mới..."
               class="h-9 flex-1 rounded-md border border-[#27272A] bg-[#09090B] px-3 text-xs text-zinc-100 placeholder:text-zinc-600 focus:border-[#3F3F46] focus:outline-none"
             />
             <button
               id="add-keyword-btn"
               type="button"
-              class="apple-ease inline-flex h-9 cursor-pointer items-center rounded-md border border-[#27272A] bg-zinc-900 px-3 text-xs font-medium text-zinc-200 transition-colors duration-300 hover:border-[#3F3F46] hover:text-white active:scale-[0.97]"
+              class="apple-ease inline-flex h-9 cursor-pointer items-center rounded-md border border-[#27272A] bg-zinc-900 px-3 text-xs font-medium text-zinc-200 transition-colors hover:border-[#3F3F46] hover:text-white active:scale-[0.98]"
             >
               + Thêm từ khóa
             </button>
@@ -765,10 +634,9 @@ function formatDateShort(iso: string): string {
           <div id="keyword-list" class="mt-2.5 flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- PIN to Save -->
         <div class="border-t border-[#27272A] pt-4">
           <label for="sources-pin-input" class="block text-xs font-medium text-zinc-300">
-            Mã PIN xác thực để lưu thay đổi lên GitHub
+            Mã PIN xác thực để lưu toàn bộ cấu hình lên GitHub
           </label>
           <div class="mt-1.5 flex flex-col gap-2 sm:flex-row">
             <input
@@ -781,7 +649,7 @@ function formatDateShort(iso: string): string {
             <button
               id="save-sources-btn"
               type="button"
-              class="apple-ease inline-flex h-9 cursor-pointer items-center justify-center rounded-md bg-[#FAFAFA] px-4 text-xs font-semibold text-[#09090B] transition-all duration-300 hover:bg-zinc-200 active:scale-[0.97] disabled:opacity-50"
+              class="apple-ease inline-flex h-9 cursor-pointer items-center justify-center rounded-md bg-[#FAFAFA] px-4 text-xs font-semibold text-[#09090B] transition-all hover:bg-zinc-200 active:scale-[0.98] disabled:opacity-50"
             >
               Lưu cấu hình lên GitHub
             </button>
@@ -797,191 +665,142 @@ function formatDateShort(iso: string): string {
         mini_project: { name: string; description: string; tech_stack: string[] };
       }
 
+      interface DomainConfig {
+        rss_feeds: string[];
+        keywords: string[];
+      }
+
+      const DOMAIN_LIST = ['IT & AI', 'Vi mạch', 'Điện', 'Cơ khí', 'Hàng không', 'Thiết kế đồ họa'];
       const BOOKMARKS_KEY = 'it_pulse_bookmarks';
       const DEEP_DIVE_PREFIX = 'it_pulse_deep_dive_';
+      const VIEW_MODE_KEY = 'it_pulse_view_mode';
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const topScrollProgress = document.getElementById('top-scroll-progress');
       const siteHeader = document.getElementById('site-header');
-      const leadCard = document.getElementById('lead-story-card');
-      const spotlightCards = Array.from(document.querySelectorAll<HTMLElement>('.spotlight-card'));
+      const articlesFeed = document.getElementById('articles-feed') as HTMLElement;
+      const sectorGroups = Array.from(document.querySelectorAll<HTMLElement>('.sector-group'));
       const cards = Array.from(document.querySelectorAll<HTMLElement>('.article-card'));
       const visibleCountEl = document.getElementById('visible-count');
-      const mobileVisibleCountEl = document.getElementById('mobile-visible-count');
       const emptyStateEl = document.getElementById('empty-state');
-      const gridEl = document.getElementById('articles-grid');
       const searchInput = document.getElementById('search-input') as HTMLInputElement;
+      const clearSearchBtn = document.getElementById('clear-search-btn') as HTMLButtonElement;
+      const searchKbdHint = document.getElementById('search-kbd-hint') as HTMLElement;
+      const categorySelect = document.getElementById('category-select') as HTMLSelectElement;
       const bookmarkCountEl = document.getElementById('bookmark-count');
       const filterBookmarksBtn = document.getElementById('filter-bookmarks-btn') as HTMLButtonElement;
       const filterHighScoreBtn = document.getElementById('filter-high-score-btn') as HTMLButtonElement;
-      const categoryTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.category-tab'));
-      const tabIndicator = document.getElementById('tab-indicator');
+      const domainTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.domain-tab'));
+      const domainIndicator = document.getElementById('domain-indicator');
+      const viewModeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.view-mode-btn'));
 
+      let activeDomain = 'all';
       let activeCategory = 'all';
       let onlyBookmarks = false;
       let onlyHighScore = false;
       let bookmarks = new Set<string>(loadBookmarks());
 
-      // --- 1. Top Scroll Progress Bar & Frosted Glass Header (rAF throttled) ---
+      // --- 1. Frosted Glass Header Scroll Border (rAF throttled) ---
       let scrollTicking = false;
-      function updateScrollUI(): void {
-        const y = window.scrollY;
-        if (siteHeader) {
-          siteHeader.classList.toggle('is-scrolled', y > 12);
-        }
-        if (topScrollProgress) {
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          const ratio = Math.min(1, Math.max(0, y / maxScroll));
-          topScrollProgress.style.transform = `scaleX(${ratio})`;
-        }
+      function updateHeaderScroll(): void {
+        if (siteHeader) siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
         scrollTicking = false;
       }
-
       window.addEventListener(
         'scroll',
         () => {
           if (!scrollTicking) {
             scrollTicking = true;
-            window.requestAnimationFrame(updateScrollUI);
+            window.requestAnimationFrame(updateHeaderScroll);
           }
         },
         { passive: true },
       );
-      updateScrollUI();
+      updateHeaderScroll();
 
-      // --- 2. Cursor-Tracking Spotlight Border & Lead Story 3D Tilt ---
-      if (!prefersReducedMotion) {
-        let pointerX = -999;
-        let pointerY = -999;
-        let pointerRaf = false;
-
-        function updateSpotlightPositions(): void {
-          for (const el of spotlightCards) {
-            if (el.classList.contains('hidden')) continue;
-            const rect = el.getBoundingClientRect();
-            if (rect.bottom < -120 || rect.top > window.innerHeight + 120) continue;
-            el.style.setProperty('--mouse-x', `${pointerX - rect.left}px`);
-            el.style.setProperty('--mouse-y', `${pointerY - rect.top}px`);
-          }
-          pointerRaf = false;
-        }
-
-        document.addEventListener(
-          'mousemove',
-          (e) => {
-            pointerX = e.clientX;
-            pointerY = e.clientY;
-            if (!pointerRaf) {
-              pointerRaf = true;
-              window.requestAnimationFrame(updateSpotlightPositions);
-            }
-          },
-          { passive: true },
-        );
-
-        if (leadCard) {
-          let tiltRaf = false;
-          let tiltEvent: MouseEvent | null = null;
-
-          leadCard.addEventListener('mousemove', (e) => {
-            tiltEvent = e;
-            if (!tiltRaf) {
-              tiltRaf = true;
-              window.requestAnimationFrame(() => {
-                if (tiltEvent && leadCard) {
-                  const rect = leadCard.getBoundingClientRect();
-                  const nx = (tiltEvent.clientX - rect.left) / rect.width - 0.5;
-                  const ny = (tiltEvent.clientY - rect.top) / rect.height - 0.5;
-                  const rotateY = (nx * 3).toFixed(2);
-                  const rotateX = (-ny * 3).toFixed(2);
-                  leadCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-                }
-                tiltRaf = false;
-              });
-            }
-          });
-
-          leadCard.addEventListener('mouseleave', () => {
-            leadCard.style.transform = '';
-          });
-        }
+      // --- 2. View Mode Toggle (Gọn | Chi tiết) ---
+      function setViewMode(mode: 'compact' | 'detailed'): void {
+        articlesFeed.dataset.viewMode = mode;
+        localStorage.setItem(VIEW_MODE_KEY, mode);
+        viewModeBtns.forEach((btn) => {
+          const active = btn.dataset.view === mode;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('bg-[#FAFAFA]', active);
+          btn.classList.toggle('text-[#09090B]', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('text-zinc-400', !active);
+          btn.classList.toggle('font-medium', !active);
+        });
       }
 
-      // --- 3. Radar Telemetry Count-Up Animation ---
-      document.querySelectorAll<HTMLElement>('.telemetry-count').forEach((el) => {
-        const target = Number(el.dataset.target || '0');
-        if (prefersReducedMotion || target <= 0) {
-          el.textContent = String(target);
-          return;
-        }
-        const duration = 700;
-        const start = performance.now();
-        el.textContent = '0';
-
-        function step(now: number): void {
-          const progress = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = String(Math.round(target * eased));
-          if (progress < 1) {
-            window.requestAnimationFrame(step);
-          } else {
-            el.textContent = String(target);
-          }
-        }
-        window.requestAnimationFrame(step);
+      const savedViewMode = localStorage.getItem(VIEW_MODE_KEY) === 'detailed' ? 'detailed' : 'compact';
+      setViewMode(savedViewMode);
+      viewModeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setViewMode(btn.dataset.view === 'detailed' ? 'detailed' : 'compact');
+        });
       });
 
-      // --- 4. Sliding Category Tab Indicator ---
-      function positionTabIndicator(activeTab: HTMLButtonElement | undefined): void {
-        if (!tabIndicator || !activeTab) return;
-        tabIndicator.style.width = `${activeTab.offsetWidth}px`;
-        tabIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+      // --- 3. Search Shortcut `/` & Clear Button `×` ---
+      function syncSearchControls(): void {
+        const hasText = searchInput.value.length > 0;
+        clearSearchBtn.classList.toggle('hidden', !hasText);
+        clearSearchBtn.classList.toggle('inline-flex', hasText);
+        searchKbdHint.classList.toggle('sm:inline-block', !hasText);
       }
 
-      const initialActiveTab = categoryTabs.find((t) => t.dataset.category === activeCategory) || categoryTabs[0];
-      positionTabIndicator(initialActiveTab);
-      window.addEventListener('resize', () => {
-        const current = categoryTabs.find((t) => t.dataset.category === activeCategory);
-        positionTabIndicator(current);
-      });
-      document.fonts?.ready.then(() => {
-        const current = categoryTabs.find((t) => t.dataset.category === activeCategory);
-        positionTabIndicator(current);
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (document.activeElement?.tagName || '').toUpperCase();
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        searchInput.focus();
       });
 
-      // --- 5. Apple Blur-Spring Scroll Reveal (35ms stagger) ---
-      let revealBatchIndex = 0;
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        syncSearchControls();
+        applyFilters();
+        searchInput.focus();
+      });
 
-      function revealCard(card: HTMLElement, delayMs = 0): void {
-        card.style.transitionDelay = `${delayMs}ms`;
-        card.classList.remove('reveal-pending');
-        card.classList.add('reveal-visible');
+      // --- 4. Sliding Domain Indicator ---
+      function positionDomainIndicator(): void {
+        const activeTab = domainTabs.find((t) => t.dataset.domain === activeDomain) || domainTabs[0];
+        if (!domainIndicator || !activeTab) return;
+        domainIndicator.style.width = `${activeTab.offsetWidth}px`;
+        domainIndicator.style.transform = `translateX(${activeTab.offsetLeft}px)`;
       }
 
-      const revealObserver =
-        !prefersReducedMotion && 'IntersectionObserver' in window
-          ? new IntersectionObserver(
-              (entries) => {
-                for (const entry of entries) {
-                  if (!entry.isIntersecting) continue;
-                  const target = entry.target as HTMLElement;
-                  const delay = (revealBatchIndex % 6) * 35;
-                  revealBatchIndex += 1;
-                  revealCard(target, delay);
-                  revealObserver?.unobserve(target);
-                }
-              },
-              { rootMargin: '0px 0px -24px 0px', threshold: 0.05 },
-            )
-          : null;
+      positionDomainIndicator();
+      window.addEventListener('resize', positionDomainIndicator);
+      document.fonts?.ready.then(positionDomainIndicator);
 
-      if (revealObserver) {
-        cards.forEach((card) => revealObserver.observe(card));
-      } else {
-        cards.forEach((card) => revealCard(card, 0));
+      function selectDomain(domain: string): void {
+        activeDomain = domain;
+        domainTabs.forEach((t) => {
+          const selected = t.dataset.domain === activeDomain;
+          t.setAttribute('aria-pressed', String(selected));
+          t.classList.toggle('text-[#09090B]', selected);
+          t.classList.toggle('font-semibold', selected);
+          t.classList.toggle('text-zinc-400', !selected);
+          t.classList.toggle('font-medium', !selected);
+        });
+        positionDomainIndicator();
+        applyFilters();
       }
 
-      // --- 6. Bookmarks & Filter Stagger Re-entry ---
+      domainTabs.forEach((tab) => {
+        tab.addEventListener('click', () => selectDomain(tab.dataset.domain || 'all'));
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('.sector-focus-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.focusDomain || 'all';
+          selectDomain(target);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // --- 5. Bookmarks & Progressive Disclosure Filtering ---
       function loadBookmarks(): string[] {
         try {
           const raw = localStorage.getItem(BOOKMARKS_KEY);
@@ -1012,69 +831,66 @@ function formatDateShort(iso: string): string {
         });
       }
 
-      function applyFilters(animateReentry = false): void {
+      function applyFilters(): void {
         const query = searchInput.value.trim().toLowerCase();
-        const visibleCards: HTMLElement[] = [];
+        const isGroupedView =
+          activeDomain === 'all' &&
+          activeCategory === 'all' &&
+          !onlyBookmarks &&
+          !onlyHighScore &&
+          !query;
 
-        for (const card of cards) {
-          const id = card.dataset.id || '';
-          const category = card.dataset.category || '';
-          const score = Number(card.dataset.score || '0');
-          const searchBlob = card.dataset.search || '';
+        let totalShown = 0;
 
-          const matchCategory = activeCategory === 'all' || category === activeCategory;
-          const matchBookmark = !onlyBookmarks || bookmarks.has(id);
-          const matchScore = !onlyHighScore || score >= 8;
-          const matchSearch = !query || searchBlob.includes(query);
+        for (const group of sectorGroups) {
+          const groupCards = Array.from(group.querySelectorAll<HTMLElement>('.article-card'));
+          const header = group.querySelector<HTMLElement>('.sector-header');
+          let groupShown = 0;
 
-          const visible = matchCategory && matchBookmark && matchScore && matchSearch;
-          card.classList.toggle('hidden', !visible);
-          if (visible) {
-            visibleCards.push(card);
+          for (const card of groupCards) {
+            const id = card.dataset.id || '';
+            const domain = card.dataset.domain || '';
+            const category = card.dataset.category || '';
+            const score = Number(card.dataset.score || '0');
+            const searchBlob = card.dataset.search || '';
+
+            const matchDomain = activeDomain === 'all' || domain === activeDomain;
+            const matchCategory = activeCategory === 'all' || category === activeCategory;
+            const matchBookmark = !onlyBookmarks || bookmarks.has(id);
+            const matchScore = !onlyHighScore || score >= 8;
+            const matchSearch = !query || searchBlob.includes(query);
+
+            const visible = matchDomain && matchCategory && matchBookmark && matchScore && matchSearch;
+            card.classList.toggle('hidden', !visible);
+
+            const flatBadge = card.querySelector('.flat-domain-badge');
+            if (flatBadge) {
+              flatBadge.classList.toggle('hidden', isGroupedView);
+            }
+
+            if (visible) {
+              groupShown += 1;
+              totalShown += 1;
+            }
+          }
+
+          group.classList.toggle('hidden', groupShown === 0);
+          if (header) {
+            header.classList.toggle('hidden', !isGroupedView);
           }
         }
 
-        if (animateReentry && !prefersReducedMotion) {
-          visibleCards.forEach((card) => {
-            revealObserver?.unobserve(card);
-            card.style.transitionDelay = '0ms';
-            card.classList.remove('reveal-visible');
-            card.classList.add('reveal-pending');
-          });
-          if (gridEl) void gridEl.offsetWidth;
-          window.requestAnimationFrame(() => {
-            visibleCards.forEach((card, idx) => {
-              revealCard(card, Math.min(idx, 8) * 35);
-            });
-          });
-        } else if (animateReentry) {
-          visibleCards.forEach((card) => revealCard(card, 0));
-        }
+        // Adjust spacing between sector groups vs flat list
+        articlesFeed.classList.toggle('space-y-8', isGroupedView);
+        articlesFeed.classList.toggle('space-y-0', !isGroupedView);
 
-        const shown = visibleCards.length;
-        if (visibleCountEl) visibleCountEl.textContent = String(shown);
-        if (mobileVisibleCountEl) mobileVisibleCountEl.textContent = `${shown}/${cards.length} bài`;
-        if (emptyStateEl && gridEl) {
-          emptyStateEl.classList.toggle('hidden', shown > 0);
-          emptyStateEl.classList.toggle('flex', shown === 0);
-          gridEl.classList.toggle('hidden', shown === 0);
+        if (visibleCountEl) visibleCountEl.textContent = String(totalShown);
+        if (emptyStateEl) {
+          emptyStateEl.classList.toggle('hidden', totalShown > 0);
+          emptyStateEl.classList.toggle('flex', totalShown === 0);
+          articlesFeed.classList.toggle('hidden', totalShown === 0);
         }
-        window.requestAnimationFrame(updateScrollUI);
       }
-
-      categoryTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          activeCategory = tab.dataset.category || 'all';
-          categoryTabs.forEach((t) => {
-            const selected = t === tab;
-            t.setAttribute('aria-pressed', String(selected));
-            t.classList.toggle('text-[#FAFAFA]', selected);
-            t.classList.toggle('text-zinc-400', !selected);
-          });
-          positionTabIndicator(tab);
-          applyFilters(true);
-        });
-      });
 
       function setToggleButtonStyle(btn: HTMLButtonElement, active: boolean): void {
         btn.setAttribute('aria-pressed', String(active));
@@ -1086,35 +902,38 @@ function formatDateShort(iso: string): string {
         btn.classList.toggle('text-zinc-300', !active);
       }
 
+      categorySelect.addEventListener('change', () => {
+        activeCategory = categorySelect.value;
+        applyFilters();
+      });
+
       filterBookmarksBtn.addEventListener('click', () => {
         onlyBookmarks = !onlyBookmarks;
         setToggleButtonStyle(filterBookmarksBtn, onlyBookmarks);
-        applyFilters(true);
+        applyFilters();
       });
 
       filterHighScoreBtn.addEventListener('click', () => {
         onlyHighScore = !onlyHighScore;
         setToggleButtonStyle(filterHighScoreBtn, onlyHighScore);
-        applyFilters(true);
+        applyFilters();
       });
 
-      searchInput.addEventListener('input', () => applyFilters(true));
+      searchInput.addEventListener('input', () => {
+        syncSearchControls();
+        applyFilters();
+      });
 
       document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
         activeCategory = 'all';
+        categorySelect.value = 'all';
         onlyBookmarks = false;
         onlyHighScore = false;
         searchInput.value = '';
-        categoryTabs.forEach((t, idx) => {
-          const selected = idx === 0;
-          t.setAttribute('aria-pressed', String(selected));
-          t.classList.toggle('text-[#FAFAFA]', selected);
-          t.classList.toggle('text-zinc-400', !selected);
-        });
-        positionTabIndicator(categoryTabs[0]);
+        syncSearchControls();
         setToggleButtonStyle(filterBookmarksBtn, false);
         setToggleButtonStyle(filterHighScoreBtn, false);
-        applyFilters(true);
+        selectDomain('all');
       });
 
       document.querySelectorAll<HTMLButtonElement>('.bookmark-btn').forEach((btn) => {
@@ -1125,14 +944,15 @@ function formatDateShort(iso: string): string {
           else bookmarks.add(id);
           saveBookmarks();
           syncBookmarkButtons();
-          if (onlyBookmarks) applyFilters(true);
+          if (onlyBookmarks) applyFilters();
         });
       });
 
       document.querySelectorAll<HTMLButtonElement>('.tag-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           searchInput.value = chip.dataset.tag || '';
-          applyFilters(true);
+          syncSearchControls();
+          applyFilters();
           searchInput.focus();
         });
       });
@@ -1146,8 +966,9 @@ function formatDateShort(iso: string): string {
         });
       });
 
-      // --- 7. Modal 1: Deep Dive AI ---
+      // --- 6. Modal 1: Deep Dive AI (Domain-Aware) ---
       const ddDialog = document.getElementById('deep-dive-dialog') as HTMLDialogElement;
+      const ddDomainLabel = document.getElementById('dd-domain-label') as HTMLElement;
       const ddTitle = document.getElementById('dd-title') as HTMLElement;
       const ddBody = document.getElementById('dd-body') as HTMLElement;
       const ddCacheNote = document.getElementById('dd-cache-note') as HTMLElement;
@@ -1155,6 +976,7 @@ function formatDateShort(iso: string): string {
 
       let activeDeepDiveContext: {
         id: string;
+        domain: string;
         title: string;
         source: string;
         url: string;
@@ -1171,7 +993,7 @@ function formatDateShort(iso: string): string {
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '-')
           .replace(/^-+|-+$/g, '')
-          .slice(0, 64) || 'it-pulse-note';
+          .slice(0, 64) || 'pulse-radar-note';
       }
 
       function escapeHtml(raw: string): string {
@@ -1229,6 +1051,7 @@ function formatDateShort(iso: string): string {
 
       async function openDeepDive(card: HTMLElement): Promise<void> {
         const id = card.dataset.id || '';
+        const domain = card.dataset.domain || 'IT & AI';
         const title = card.dataset.title || '';
         const summary = card.dataset.summary || '';
         const source = card.dataset.source || '';
@@ -1236,7 +1059,8 @@ function formatDateShort(iso: string): string {
         const score = card.dataset.score || '0';
         const tags: string[] = JSON.parse(card.dataset.tags || '[]');
 
-        activeDeepDiveContext = { id, title, source, url, tags, score, result: null };
+        activeDeepDiveContext = { id, domain, title, source, url, tags, score, result: null };
+        ddDomainLabel.textContent = `${domain.toUpperCase()} • Phân tích chuyên sâu`;
         ddTitle.textContent = title;
         ddExportBtn.disabled = true;
         ddCacheNote.textContent = '';
@@ -1257,7 +1081,7 @@ function formatDateShort(iso: string): string {
         ddBody.innerHTML = `
           <div class="flex items-center gap-3 py-8 text-xs text-zinc-300">
             <span class="h-4 w-4 animate-spin rounded-full border-2 border-zinc-400 border-t-transparent"></span>
-            <span>Đang phân tích tác động nghề nghiệp &amp; lộ trình học bằng AI...</span>
+            <span>Đang phân tích chuyên sâu ngành ${escapeHtml(domain)} bằng AI...</span>
           </div>
         `;
         ddDialog.showModal();
@@ -1266,7 +1090,7 @@ function formatDateShort(iso: string): string {
           const res = await fetch('/api/deep-dive', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ title, summary, tags }),
+            body: JSON.stringify({ title, summary, tags, domain }),
           });
           const data = await res.json();
           if (!res.ok) {
@@ -1297,7 +1121,7 @@ function formatDateShort(iso: string): string {
 
       ddExportBtn.addEventListener('click', () => {
         if (!activeDeepDiveContext?.result) return;
-        const { title, source, url, tags, score, result } = activeDeepDiveContext;
+        const { domain, title, source, url, tags, score, result } = activeDeepDiveContext;
         const today = new Date().toISOString().slice(0, 10);
         const yamlTags = tags.map((t) => `  - "${t.replace(/"/g, '\\"')}"`).join('\n');
         const roadmapMd = (result.learning_roadmap || [])
@@ -1306,17 +1130,18 @@ function formatDateShort(iso: string): string {
         const mdContent = [
           '---',
           `title: "${title.replace(/"/g, '\\"')}"`,
+          `domain: "${domain.replace(/"/g, '\\"')}"`,
           `source: "${source.replace(/"/g, '\\"')}"`,
           `url: "${url}"`,
           `relevance_score: ${score}`,
           `created_at: ${today}`,
           'tags:',
-          yamlTags || '  - "IT"',
+          yamlTags || '  - "Tech"',
           '---',
           '',
           `# ${title}`,
           '',
-          `> Nguồn: [${source}](${url})`,
+          `> Lĩnh vực: **${domain}** · Nguồn: [${source}](${url})`,
           '',
           '## Tác động nghề nghiệp',
           result.career_impact,
@@ -1342,7 +1167,7 @@ function formatDateShort(iso: string): string {
         URL.revokeObjectURL(downloadUrl);
       });
 
-      // --- 8. Public Trigger Update (No PIN + 15-min Cooldown + Live Status Bar) ---
+      // --- 7. Public Trigger Update (No PIN + 15-min Cooldown + Live Status Bar) ---
       const refreshBtn = document.getElementById('open-refresh-btn') as HTMLButtonElement;
       const refreshBtnLabel = document.getElementById('refresh-btn-label') as HTMLElement;
       const liveBar = document.getElementById('live-status-bar') as HTMLElement;
@@ -1416,7 +1241,7 @@ function formatDateShort(iso: string): string {
             if (run.status === 'queued') {
               liveText.textContent = `Workflow #${run.id} đang trong hàng đợi GitHub Actions...`;
             } else if (run.status === 'in_progress') {
-              liveText.textContent = `Workflow #${run.id} đang thu thập và biên tập tin bằng AI...`;
+              liveText.textContent = `Workflow #${run.id} đang thu thập và biên tập tin 6 lĩnh vực bằng AI...`;
             } else if (run.status === 'completed') {
               if (pollTimer !== null) {
                 window.clearInterval(pollTimer);
@@ -1510,9 +1335,10 @@ function formatDateShort(iso: string): string {
         }
       });
 
-      // --- 9. Modal 2: Sources & Keywords Manager (Public Read, PIN Protected Save) ---
+      // --- 8. Modal 2: Multi-Domain Sources & Keywords Manager ---
       const sourcesDialog = document.getElementById('sources-dialog') as HTMLDialogElement;
       const sourcesStatusEl = document.getElementById('sources-status-msg') as HTMLElement;
+      const sourcesDomainSelect = document.getElementById('sources-domain-select') as HTMLSelectElement;
       const rssListEl = document.getElementById('rss-list') as HTMLElement;
       const keywordListEl = document.getElementById('keyword-list') as HTMLElement;
       const newRssInput = document.getElementById('new-rss-input') as HTMLInputElement;
@@ -1520,8 +1346,16 @@ function formatDateShort(iso: string): string {
       const sourcesPinInput = document.getElementById('sources-pin-input') as HTMLInputElement;
       const saveSourcesBtn = document.getElementById('save-sources-btn') as HTMLButtonElement;
 
-      let stateFeeds: string[] = [];
-      let stateKeywords: string[] = [];
+      const stateDomains: Record<string, DomainConfig> = {};
+      for (const d of DOMAIN_LIST) {
+        stateDomains[d] = { rss_feeds: [], keywords: [] };
+      }
+
+      function getSelectedDomainConfig(): DomainConfig {
+        const d = sourcesDomainSelect.value || 'IT & AI';
+        if (!stateDomains[d]) stateDomains[d] = { rss_feeds: [], keywords: [] };
+        return stateDomains[d];
+      }
 
       function showSourcesStatus(text: string, type: 'info' | 'success' | 'error'): void {
         sourcesStatusEl.textContent = text;
@@ -1536,8 +1370,10 @@ function formatDateShort(iso: string): string {
       }
 
       function renderSourcesState(): void {
-        rssListEl.innerHTML = stateFeeds.length
-          ? stateFeeds
+        const cfg = getSelectedDomainConfig();
+
+        rssListEl.innerHTML = cfg.rss_feeds.length
+          ? cfg.rss_feeds
               .map(
                 (feed, idx) => `
                   <li class="flex items-center justify-between gap-2 rounded-md border border-[#27272A] bg-[#09090B] px-3 py-2 text-xs">
@@ -1554,10 +1390,10 @@ function formatDateShort(iso: string): string {
                 `,
               )
               .join('')
-          : '<li class="text-xs text-zinc-500">Chưa có nguồn RSS nào.</li>';
+          : '<li class="text-xs text-zinc-500">Chưa có nguồn RSS nào trong lĩnh vực này.</li>';
 
-        keywordListEl.innerHTML = stateKeywords.length
-          ? stateKeywords
+        keywordListEl.innerHTML = cfg.keywords.length
+          ? cfg.keywords
               .map(
                 (kw, idx) => `
                   <span class="font-mono-tech inline-flex items-center gap-1.5 rounded border border-[#27272A] bg-[#09090B] px-2.5 py-1 text-xs text-zinc-200">
@@ -1577,12 +1413,12 @@ function formatDateShort(iso: string): string {
                 `,
               )
               .join('')
-          : '<span class="text-xs text-zinc-500">Chưa có từ khóa nào.</span>';
+          : '<span class="text-xs text-zinc-500">Chưa có từ khóa nào trong lĩnh vực này.</span>';
 
         rssListEl.querySelectorAll<HTMLButtonElement>('[data-remove-rss]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.dataset.removeRss);
-            stateFeeds.splice(idx, 1);
+            getSelectedDomainConfig().rss_feeds.splice(idx, 1);
             renderSourcesState();
           });
         });
@@ -1590,23 +1426,30 @@ function formatDateShort(iso: string): string {
         keywordListEl.querySelectorAll<HTMLButtonElement>('[data-remove-kw]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const idx = Number(btn.dataset.removeKw);
-            stateKeywords.splice(idx, 1);
+            getSelectedDomainConfig().keywords.splice(idx, 1);
             renderSourcesState();
           });
         });
       }
 
+      sourcesDomainSelect.addEventListener('change', renderSourcesState);
+
       document.getElementById('open-sources-btn')?.addEventListener('click', async () => {
         sourcesPinInput.value = '';
-        showSourcesStatus('Đang tải cấu hình từ GitHub...', 'info');
+        showSourcesStatus('Đang tải cấu hình 6 lĩnh vực từ GitHub...', 'info');
         sourcesDialog.showModal();
 
         try {
           const res = await fetch('/api/sources', { cache: 'no-store' });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || 'Không thể tải cấu hình.');
-          stateFeeds = Array.isArray(data.rss_feeds) ? data.rss_feeds : [];
-          stateKeywords = Array.isArray(data.keywords) ? data.keywords : [];
+          const incoming = (data.domains || {}) as Record<string, Partial<DomainConfig>>;
+          for (const d of DOMAIN_LIST) {
+            stateDomains[d] = {
+              rss_feeds: Array.isArray(incoming[d]?.rss_feeds) ? [...(incoming[d]!.rss_feeds as string[])] : [],
+              keywords: Array.isArray(incoming[d]?.keywords) ? [...(incoming[d]!.keywords as string[])] : [],
+            };
+          }
           renderSourcesState();
           sourcesStatusEl.className = 'hidden';
         } catch (err) {
@@ -1624,7 +1467,8 @@ function formatDateShort(iso: string): string {
           showSourcesStatus('URL RSS phải bắt đầu bằng http:// hoặc https://', 'error');
           return;
         }
-        if (!stateFeeds.includes(val)) stateFeeds.push(val);
+        const cfg = getSelectedDomainConfig();
+        if (!cfg.rss_feeds.includes(val)) cfg.rss_feeds.push(val);
         newRssInput.value = '';
         sourcesStatusEl.className = 'hidden';
         renderSourcesState();
@@ -1633,8 +1477,9 @@ function formatDateShort(iso: string): string {
       document.getElementById('add-keyword-btn')?.addEventListener('click', () => {
         const val = newKeywordInput.value.trim();
         if (!val) return;
-        if (!stateKeywords.some((k) => k.toLowerCase() === val.toLowerCase())) {
-          stateKeywords.push(val);
+        const cfg = getSelectedDomainConfig();
+        if (!cfg.keywords.some((k) => k.toLowerCase() === val.toLowerCase())) {
+          cfg.keywords.push(val);
         }
         newKeywordInput.value = '';
         sourcesStatusEl.className = 'hidden';
@@ -1654,14 +1499,17 @@ function formatDateShort(iso: string): string {
           const res = await fetch('/api/sources', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pin, rss_feeds: stateFeeds, keywords: stateKeywords }),
+            body: JSON.stringify({ pin, domains: stateDomains }),
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error || 'Lưu thất bại.');
-          stateFeeds = data.rss_feeds;
-          stateKeywords = data.keywords;
+          if (data.domains) {
+            for (const d of DOMAIN_LIST) {
+              stateDomains[d] = data.domains[d] || { rss_feeds: [], keywords: [] };
+            }
+          }
           renderSourcesState();
-          showSourcesStatus('Đã lưu cấu hình lên GitHub thành công.', 'success');
+          showSourcesStatus('Đã lưu cấu hình đa ngành lên GitHub thành công.', 'success');
         } catch (err) {
           showSourcesStatus(err instanceof Error ? err.message : 'Lỗi lưu cấu hình.', 'error');
         } finally {
@@ -1671,8 +1519,9 @@ function formatDateShort(iso: string): string {
       });
 
       // Initialize UI state
+      syncSearchControls();
       syncBookmarkButtons();
-      applyFilters(false);
+      applyFilters();
     </script>
   </body>
 </html>

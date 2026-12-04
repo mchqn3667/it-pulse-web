@@ -54,13 +54,6 @@
   transition-timing-function: var(--ease-apple);
 }
 
-/* Top scroll progress bar */
-.scroll-progress-bar {
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
-}
-
 /* Dynamic frosted glass header */
 .editorial-header {
   height: 56px;
@@ -76,102 +69,24 @@
   border-bottom-color: rgba(63, 63, 70, 0.95);
 }
 
-/* Cursor-tracking 1px silver spotlight border */
-.spotlight-card {
-  position: relative;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  transition: border-color 280ms var(--ease-apple);
-}
-
-.spotlight-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    380px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    rgba(255, 255, 255, 0.16),
-    transparent 45%
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.spotlight-card > * {
-  position: relative;
-  z-index: 2;
-}
-
-/* Lead Story 3D perspective tilt */
-.lead-tilt-card {
-  transform-style: preserve-3d;
-  transition:
-    transform 400ms var(--ease-apple),
-    border-color 280ms var(--ease-apple);
-  will-change: transform;
-}
-
-/* Kinetic tag ticker */
-@keyframes marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.ticker-viewport {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-}
-
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-  will-change: transform;
-}
-
-.ticker-viewport:hover .ticker-track {
-  animation-play-state: paused;
-}
-
-/* Sliding category tab indicator */
+/* Sliding pill indicator */
 .tab-indicator {
   transition:
-    transform 380ms var(--ease-apple),
-    width 380ms var(--ease-apple),
-    opacity 250ms var(--ease-apple);
+    transform 360ms var(--ease-apple),
+    width 360ms var(--ease-apple);
   will-change: transform, width;
 }
 
-/* Apple Blur-Spring Scroll Reveal (translateY(20px) + blur(4px), 35ms stagger) */
-.article-card.reveal-pending {
-  opacity: 0;
-  transform: translateY(20px) scale(0.985);
-  filter: blur(4px);
+/* Progressive disclosure: Compact vs Detailed view mode */
+#articles-feed[data-view-mode="compact"] .article-summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.article-card.reveal-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  filter: blur(0);
-  transition:
-    opacity 550ms var(--ease-apple),
-    transform 550ms var(--ease-apple),
-    filter 550ms var(--ease-apple),
-    border-color 280ms var(--ease-apple);
+#articles-feed[data-view-mode="compact"] .tag-extra {
+  display: none;
 }
 
 /* macOS-style dialog modal spring transition */
@@ -187,10 +102,10 @@ dialog.editorial-dialog {
   opacity: 0;
   transform: scale(0.95) translateY(10px);
   transition:
-    opacity 380ms var(--ease-apple),
-    transform 380ms var(--ease-apple),
-    display 380ms allow-discrete,
-    overlay 380ms allow-discrete;
+    opacity 360ms var(--ease-apple),
+    transform 360ms var(--ease-apple),
+    display 360ms allow-discrete,
+    overlay 360ms allow-discrete;
 }
 
 dialog.editorial-dialog[open] {
@@ -210,10 +125,10 @@ dialog.editorial-dialog::backdrop {
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
   transition:
-    background-color 380ms var(--ease-apple),
-    backdrop-filter 380ms var(--ease-apple),
-    display 380ms allow-discrete,
-    overlay 380ms allow-discrete;
+    background-color 360ms var(--ease-apple),
+    backdrop-filter 360ms var(--ease-apple),
+    display 360ms allow-discrete,
+    overlay 360ms allow-discrete;
 }
 
 dialog.editorial-dialog[open]::backdrop {
@@ -239,15 +154,5 @@ dialog.editorial-dialog[open]::backdrop {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .ticker-track {
-    animation: none;
-  }
-
-  .article-card.reveal-pending {
-    opacity: 1;
-    transform: none;
-    filter: none;
   }
 }

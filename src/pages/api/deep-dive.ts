@@ -4,13 +4,28 @@ import type { APIRoute } from 'astro';
 import { GoogleGenAI, Type } from '@google/genai';
 import { getEnv, jsonResponse } from '../../lib/server-utils';
 
+const DOMAIN_PERSONAS: Record<string, string> = {
+  'IT & AI':
+    'Chuyên gia Kỹ thuật Phần mềm & Hệ thống AI (Software Engineering, Backend, Data Engineering, AI Agents)',
+  'Vi mạch':
+    'Kiến trúc sư Thiết kế Vi mạch & Bán dẫn (ASIC/FPGA, RTL/Verilog, Verification, EDA, VLSI, TSMC)',
+  'Điện':
+    'Kỹ sư Hệ thống Điện & Điện tử Công suất (Power Electronics, Smart Grid, PLC/SCADA, Embedded, EV Battery, PCB)',
+  'Cơ khí':
+    'Kỹ sư Cơ khí Chế tạo & Robot (CAD/CAE/FEA, CNC, Additive Manufacturing, Digital Twin, Robotics, Actuator)',
+  'Hàng không':
+    'Kỹ sư Hàng không & Vũ trụ (Aerodynamics, Propulsion/Jet Engine, Avionics, UAV/eVTOL, MRO, Airbus/Boeing)',
+  'Thiết kế đồ họa':
+    'Giám đốc Thiết kế Thương hiệu & Hệ thống Giao diện (Typography, Branding, Design System, Figma, Motion Design, 3D Rendering, UI/UX)',
+};
+
 export const POST: APIRoute = async ({ request }) => {
   const apiKey = getEnv('GEMINI_API_KEY');
   if (!apiKey) {
     return jsonResponse({ error: 'Chưa cấu hình GEMINI_API_KEY trên máy chủ.' }, 500);
   }
 
-  let body: { title?: string; summary?: string; tags?: string[] };
+  let body: { title?: string; summary?: string; tags?: string[]; domain?: string };
   try {
     body = await request.json();
   } catch {
@@ -19,6 +34,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   const title = typeof body.title === 'string' ? body.title.trim() : '';
   const summary = typeof body.summary === 'string' ? body.summary.trim() : '';
+  const domain = typeof body.domain === 'string' && body.domain.trim() ? body.domain.trim() : 'IT & AI';
   const tags = Array.isArray(body.tags)
     ? body.tags.filter((t): t is string => typeof t === 'string').slice(0, 6)
     : [];
@@ -27,16 +43,19 @@ export const POST: APIRoute = async ({ request }) => {
     return jsonResponse({ error: 'Thiếu tiêu đề hoặc tóm tắt bài viết để phân tích.' }, 400);
   }
 
+  const persona = DOMAIN_PERSONAS[domain] || DOMAIN_PERSONAS['IT & AI'];
+
   const prompt = [
-    'Bạn là Senior Engineering Mentor tại Việt Nam. Hãy phân tích sâu tin tức/công nghệ sau cho kỹ sư phần mềm & sinh viên IT:',
+    `Bạn là ${persona} tại Việt Nam.`,
+    `Hãy phân tích chuyên sâu bài viết thuộc lĩnh vực "${domain}" dưới đây cho kỹ sư, chuyên viên và sinh viên ngành ${domain}:`,
     `Tiêu đề: ${title}`,
     `Tóm tắt: ${summary}`,
-    `Thẻ liên quan: ${tags.join(', ') || 'IT'}`,
+    `Thẻ liên quan: ${tags.join(', ') || domain}`,
     '',
-    'Trả về JSON tiếng Việt súc tích, thực tế:',
-    '- career_impact: Tác động trực tiếp đến cơ hội việc làm, mức lương hoặc yêu cầu phỏng vấn.',
-    '- learning_roadmap: Đúng 3 bước hành động cụ thể (step: tên bước ngắn, action: việc cần làm/tài liệu/kỹ năng).',
-    '- mini_project: Một ý tưởng mini project thực chiến có thể đưa vào CV (name, description, tech_stack).',
+    'Trả về JSON tiếng Việt súc tích, bám sát chuyên môn thực tế của ngành:',
+    `- career_impact: Tác động trực tiếp đến cơ hội việc làm, kỹ năng tuyển dụng, mức đãi ngộ hoặc yêu cầu phỏng vấn trong ngành ${domain}.`,
+    '- learning_roadmap: Đúng 3 bước hành động cụ thể (step: tên bước ngắn, action: công cụ, tiêu chuẩn, kiến thức hoặc bài tập thực hành cần làm).',
+    `- mini_project: Một ý tưởng mini project / đồ án thực chiến thuộc ngành ${domain} có thể đưa vào CV/Portfolio (name, description, tech_stack gồm công cụ/phần mềm/ngôn ngữ đặc thù của ngành).`,
   ].join('\n');
 
   try {

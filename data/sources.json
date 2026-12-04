@@ -1,15 +1,103 @@
 {
-  "rss_feeds": [
-    "https://hnrss.org/frontpage?points=100",
-    "https://dev.to/feed/tag/backend",
-    "https://dev.to/feed/tag/ai"
-  ],
-  "keywords": [
-    "Backend",
-    "Data Engineering",
-    "AI Agent",
-    "Python",
-    "C++",
-    "Fresher/Intern IT Việt Nam"
-  ]
+  "domains": {
+    "IT & AI": {
+      "rss_feeds": [
+        "https://hnrss.org/frontpage?points=100",
+        "https://dev.to/feed/tag/backend",
+        "https://dev.to/feed/tag/ai"
+      ],
+      "keywords": [
+        "Backend",
+        "Data Engineering",
+        "AI Agent",
+        "Python",
+        "C++",
+        "Fresher/Intern IT Việt Nam"
+      ]
+    },
+    "Vi mạch": {
+      "rss_feeds": [
+        "https://semiwiki.com/feed/",
+        "https://www.eetimes.com/feed/",
+        "https://chipsandcheese.com/feed/"
+      ],
+      "keywords": [
+        "ASIC",
+        "FPGA",
+        "RTL",
+        "Verilog",
+        "RISC-V",
+        "Semiconductor",
+        "EDA",
+        "TSMC"
+      ]
+    },
+    "Điện": {
+      "rss_feeds": [
+        "https://spectrum.ieee.org/feeds/topic/energy.rss",
+        "https://electrical-engineering-portal.com/feed",
+        "https://www.controleng.com/feed/"
+      ],
+      "keywords": [
+        "Power Electronics",
+        "Smart Grid",
+        "PLC",
+        "SCADA",
+        "Embedded",
+        "EV Battery",
+        "PCB"
+      ]
+    },
+    "Cơ khí": {
+      "rss_feeds": [
+        "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+        "https://hackaday.com/blog/feed/",
+        "https://www.therobotreport.com/feed/"
+      ],
+      "keywords": [
+        "CAD",
+        "FEA",
+        "CNC",
+        "Additive Manufacturing",
+        "Digital Twin",
+        "Robotics",
+        "Actuator"
+      ]
+    },
+    "Hàng không": {
+      "rss_feeds": [
+        "https://aerospaceamerica.aiaa.org/feed/",
+        "https://simpleflying.com/feed/",
+        "https://spacenews.com/feed/"
+      ],
+      "keywords": [
+        "Aerospace",
+        "Avionics",
+        "Propulsion",
+        "UAV",
+        "eVTOL",
+        "Jet Engine",
+        "Aerodynamics",
+        "Airbus",
+        "Boeing",
+        "MRO"
+      ]
+    },
+    "Thiết kế đồ họa": {
+      "rss_feeds": [
+        "https://www.smashingmagazine.com/feed/",
+        "https://www.creativebloq.com/feeds/all",
+        "https://www.itsnicethat.com/rss"
+      ],
+      "keywords": [
+        "Typography",
+        "Branding",
+        "Design System",
+        "Figma",
+        "Motion Design",
+        "3D Rendering",
+        "UI/UX"
+      ]
+    }
+  }
 }
