@@ -1,246 +1,259 @@
 {
-  "updated_at": "2026-12-04T11:29:41Z",
+  "updated_at": "2026-12-04T14:32:15Z",
   "total_articles": 15,
-  "market_pulse_note": "Ghi nhận 15 tin nổi bật xoay quanh Backend, Security, Python, Developer; dẫn đầu là \"Bảo Mật Dữ Liệu Khách Hàng: Hướng Dẫn Thực Tế Cho Lập Trình Viên\".",
+  "market_pulse_note": "Tổng hợp 15 tín hiệu mới (8 tin thị trường việc làm) trên 4 lĩnh vực xoay quanh Robotics, Cơ khí, ABB, Tuyển dụng, Power Electronics; tiêu điểm là \"Tuyển dụng Kỹ sư Giải pháp Cơ khí Robotics tại ABB Khu Công nghệ cao TP.HCM\".",
   "articles": [
     {
-      "title": "Bảo Mật Dữ Liệu Khách Hàng: Hướng Dẫn Thực Tế Cho Lập Trình Viên",
-      "summary": "Việc bảo mật dữ liệu không chỉ giúp tránh các lỗ hổng kỹ thuật do cấu hình sai hay lộ khóa API mà còn là kỹ năng cốt lõi giúp các lập trình viên Backend xây dựng uy tín nghề nghiệp. Các kỹ sư và fresher IT tại Việt Nam cần chủ động áp dụng quy trình bảo mật ngay từ giai đoạn đầu phát triển ứng dụng.",
-      "category": "industry_trend",
+      "title": "Tuyển dụng Kỹ sư Giải pháp Cơ khí Robotics tại ABB Khu Công nghệ cao TP.HCM",
+      "summary": "Tập đoàn ABB đang tuyển dụng vị trí Kỹ sư Giải pháp Cơ khí cho xưởng robotics tại Khu Công nghệ cao Quận 9, TP.HCM. Công việc đòi hỏi chuyên môn vững vàng về cơ khí tự động hóa và thiết kế giải pháp công nghiệp. Đây là cơ hội hấp dẫn cho các kỹ sư phát triển sự nghiệp trong lĩnh vực công nghệ cao và robot công nghiệp.",
+      "category": "job_market",
       "tags": [
-        "Backend",
-        "Security",
-        "Python",
-        "Developer"
+        "Robotics",
+        "Cơ khí",
+        "ABB",
+        "Tuyển dụng"
       ],
       "relevance_score": 9,
-      "id": "6e06fbec8590",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/iwebwiser_pvt/how-to-protect-customer-data-when-building-a-website-or-mobile-app-43ah",
-      "published_at": "2026-12-04T11:16:55Z"
+      "id": "37dd443bee50",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/mechanical-solution-engineer-robotics-worshop-hi-tech-park-q9-hcm-at-abb-4495830545",
+      "published_at": "2026-12-04T14:29:10Z"
     },
     {
-      "title": "Phân biệt Primary Key, Foreign Key, Unique và Index trong SQL cho Backend",
-      "summary": "Bài viết cung cấp tóm tắt kỹ thuật ngắn gọn giúp các lập trình viên Backend và sinh viên IT phân biệt chính xác bốn khái niệm cốt lõi trong thiết kế cơ sở dữ liệu SQL. Việc nắm vững ràng buộc dữ liệu và cấu trúc tối ưu hiệu năng này giúp cải thiện đáng kể kỹ năng lập trình và phỏng vấn kỹ thuật.",
-      "category": "tech_innovation",
+      "title": "Tuyển dụng Kỹ sư Trưởng Điện - Máy biến áp tại GE Vernova (Hải Phòng)",
+      "summary": "GE Vernova đang tuyển dụng vị trí Kỹ sư Trưởng Điện chuyên ngành máy biến áp tại khu vực Hải Phòng và Thái Bình. Vị trí này đòi hỏi chuyên môn vững chắc về Power Electronics, hệ thống điện công nghiệp và khả năng quản lý dự án kỹ thuật cao. Đây là cơ hội nghề nghiệp hấp dẫn cho các kỹ sư điện muốn phát triển trong tập đoàn năng lượng hàng đầu.",
+      "category": "job_market",
       "tags": [
-        "Backend",
-        "SQL",
-        "Database",
-        "Python"
+        "Power Electronics",
+        "Smart Grid",
+        "Embedded",
+        "PCB"
       ],
       "relevance_score": 9,
-      "id": "9db63f376539",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/abdeldjalilchougui/primary-key-vs-foreign-key-vs-unique-vs-index-a-sql-cheat-sheet-2l74",
-      "published_at": "2026-12-04T11:13:21Z"
+      "id": "22437c976b95",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/lead-electrical-engineer-transformer-haiphong-vietnam-at-ge-vernova-4489753426",
+      "published_at": "2026-12-04T14:29:06Z"
     },
     {
-      "title": "Hiểu rõ Cơ sở dữ liệu Thời gian thực: Giải pháp lưu trữ dữ liệu chuỗi thời gian tối ưu cho Backend",
-      "summary": "Bài viết giải thích bản chất của dữ liệu chuỗi thời gian và lý do các hệ thống backend quy mô lớn cần chuyển sang CSDL chuyên dụng khi bảng dữ liệu đạt hàng tỷ dòng. Kiến thức này rất quan trọng giúp các kỹ sư phần mềm tối ưu hiệu năng hệ thống và xử lý bài toán dữ liệu lớn thực tế tại Việt Nam.",
-      "category": "tech_innovation",
+      "title": "Hitachi Energy tuyển dụng chuyên gia R&D điện từ và ngắn mạch máy biến áp",
+      "summary": "Hitachi Energy tại Bắc Ninh đang tìm kiếm chuyên gia nghiên cứu và phát triển (R&D) phụ trách hành vi điện từ và ngắn mạch cho dòng máy biến áp phân phối ngâm dầu DTR. Vị trí này đòi hỏi chuyên môn cao về thiết kế điện và là cơ hội hấp dẫn cho các kỹ sư điện phát triển sự nghiệp trong lĩnh vực năng lượng.",
+      "category": "job_market",
       "tags": [
-        "Backend",
-        "Data Engineering",
-        "Python",
-        "Database"
+        "Power Electronics",
+        "Smart Grid",
+        "Embedded",
+        "PCB"
       ],
       "relevance_score": 9,
-      "id": "71e51f0ea386",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/abdeldjalilchougui/time-series-databases-explained-storing-data-that-arrives-by-the-clock-3nbk",
-      "published_at": "2026-12-04T11:11:20Z"
+      "id": "e291a2867b4c",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
+      "published_at": "2026-12-04T14:29:06Z"
     },
     {
-      "title": "Cơ sở dữ liệu đồ thị: Khi các mối quan hệ là cốt lõi của dữ liệu",
-      "summary": "Cơ sở dữ liệu đồ thị giải quyết tối ưu các bài toán truy vấn phức tạp dựa trên đường dẫn kết nối mà cơ sở dữ liệu quan hệ truyền thống gặp khó khăn. Việc nắm vững công nghệ này giúp kỹ sư backend và dữ liệu nâng cao năng lực thiết kế hệ thống hiệu suất cao.",
+      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies",
+      "summary": "Infineon Technologies đang tìm kiếm kỹ sư phần cứng và tài chính hệ thống tại Thành phố Hồ Chí Minh. Vị trí này đòi hỏi năng lực chuyên môn vững chắc về thiết kế phần cứng vi mạch, mang lại cơ hội phát triển nghề nghiệp hấp dẫn trong ngành bán dẫn tại Việt Nam.",
+      "category": "job_market",
+      "tags": [
+        "Hardware Engineer",
+        "Semiconductor",
+        "Infineon",
+        "FP&A"
+      ],
+      "relevance_score": 9,
+      "id": "c4dfa360cab0",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/system-fp-a-hardware-engineer-senior-engineer-at-infineon-technologies-4459303122",
+      "published_at": "2026-12-04T14:29:04Z"
+    },
+    {
+      "title": "Phân biệt chiến lược caching Write-through và Write-back trong Backend",
+      "summary": "Hiểu rõ sự khác biệt cốt lõi giữa write-through và write-back caching giúp lập trình viên backend xử lý dữ liệu an toàn và tối ưu hiệu suất hệ thống. Bài viết phân tích chi tiết luồng ghi dữ liệu và cơ chế hoạt động thực tế qua mã nguồn Python.",
       "category": "tech_innovation",
       "tags": [
         "Backend",
-        "Data Engineering",
-        "Database",
-        "Python"
-      ],
-      "relevance_score": 8,
-      "id": "6f8d7cce3fbc",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/abdeldjalilchougui/graph-databases-when-relationships-are-the-data-36pf",
-      "published_at": "2026-12-04T11:09:20Z"
-    },
-    {
-      "title": "Kiến trúc BIAN: Kiểm thử tích hợp hệ thống ngân hàng không qua trung gian người dùng",
-      "summary": "Bài viết phân tích cách kiểm thử tích hợp giữa các domain trong kiến trúc ngân hàng BIAN mà không làm mất đi quyền ra quyết định của từng hệ thống. Đây là kiến thức Backend và Data Engineering quan trọng giúp kỹ sư phần mềm thiết kế luồng xử lý tin nhắn bất đồng bộ hiệu quả.",
-      "category": "tech_innovation",
-      "tags": [
-        "Backend",
-        "Data Engineering",
-        "Architecture",
-        "Python"
-      ],
-      "relevance_score": 8,
-      "id": "ea6231533a81",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/sophie-pyxis/bian-teste-a-integracao-sem-transferir-a-decisao-para-o-consumidor-3bb4",
-      "published_at": "2026-12-04T11:00:00Z"
-    },
-    {
-      "title": "HookForge: Công cụ mã nguồn mở quản lý Webhook viết bằng Go",
-      "summary": "HookForge là một Open-Source Webhook Engine mạnh mẽ giúp tách rời hệ thống backend chính khỏi các dịch vụ bên thứ ba bằng cơ chế định tuyến sự kiện thông minh. Công cụ này cung cấp khả năng tự động thử lại, giới hạn tốc độ và giao diện quản trị, là dự án tuyệt vời để các kỹ sư backend Việt Nam học hỏi về kiến trúc phân tán.",
-      "category": "tech_innovation",
-      "tags": [
-        "Backend",
-        "Go",
-        "Webhook",
-        "Open Source"
-      ],
-      "relevance_score": 8,
-      "id": "741c03c7f059",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/mubashirtaj/hookforge-an-open-source-webhook-engine-written-in-go-21ib",
-      "published_at": "2026-12-04T10:47:22Z"
-    },
-    {
-      "title": "Suýt tìm ra khóa riêng tư d=4 của eMudhra: Bài học bảo mật",
-      "summary": "Bài viết phân tích quá trình suýt tìm ra khóa riêng tư d=4 của eMudhra, mang đến góc nhìn sâu sắc về lỗ hổng mã hóa. Đây là bài học quan trọng cho các kỹ sư phần mềm và chuyên gia bảo mật tại Việt Nam trong việc xây dựng hệ thống an toàn.",
-      "category": "tech_innovation",
-      "tags": [
-        "Bảo mật",
-        "Mã hóa",
         "Python",
-        "C++"
-      ],
-      "relevance_score": 8,
-      "id": "8353aa64d63f",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
-      "published_at": "2026-12-04T09:15:31Z"
-    },
-    {
-      "title": "Nợ trí tuệ trong kỷ nguyên sau trí tuệ nhân tạo tạo sinh",
-      "summary": "Sự bùng nổ của các công cụ AI tạo sinh giúp tăng tốc độ viết mã nhưng đồng thời làm gia tăng đáng kể gánh nặng nợ trí tuệ và sự thiếu hiểu biết về hệ thống bên dưới. Đối với kỹ sư phần mềm và lập trình viên Việt Nam, việc lạm dụng mã do AI sinh ra mà thiếu kiểm soát có thể làm suy giảm năng lực thiết kế hệ thống cốt lõi và làm giảm chất lượng kỹ thuật dài hạn.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "Backend",
-        "Industry Trend"
-      ],
-      "relevance_score": 8,
-      "id": "9142a8f6b9d8",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai",
-      "published_at": "2026-12-04T07:24:44Z"
-    },
-    {
-      "title": "Tương lai của ngành phần mềm thuộc về mã nguồn mở",
-      "summary": "Xu hướng mã nguồn mở đang định hình lại cách các kỹ sư phần mềm xây dựng và phát triển hệ thống. Đối với lập trình viên và sinh viên IT tại Việt Nam, việc tham gia đóng góp vào các dự án mã nguồn mở mang lại cơ hội nâng cao kỹ năng thực chiến và mở rộng mạng lưới nghề nghiệp toàn cầu.",
-      "category": "industry_trend",
-      "tags": [
-        "Open Source",
-        "Software Engineering",
-        "Fresher IT",
-        "Tech Trend"
-      ],
-      "relevance_score": 8,
-      "id": "8e4eedc0bf8b",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://bexx.io/post/future-of-software-is-open-source",
-      "published_at": "2026-12-04T06:34:56Z"
-    },
-    {
-      "title": "Đảm bảo an toàn cho kết nối HTTPS trên trình duyệt Chrome",
-      "summary": "Google công bố các cải tiến mới nhằm nâng cao tính bảo mật cho kết nối HTTPS trên trình duyệt Chrome, giúp ngăn chặn các mối đe dọa an ninh mạng. Đây là thông tin quan trọng mà các kỹ sư phần mềm và lập trình viên Backend cần nắm vững để xây dựng và duy trì các hệ thống web an toàn.",
-      "category": "tech_innovation",
-      "tags": [
-        "HTTPS",
-        "Chrome",
-        "Security",
-        "Backend"
-      ],
-      "relevance_score": 8,
-      "id": "949bc47968e5",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome",
-      "published_at": "2026-12-04T05:16:56Z"
-    },
-    {
-      "title": "OpenAI gặp khó khăn trong việc huy động vốn: Bong bóng AI đang xì hơi?",
-      "summary": "Những thách thức tài chính của OpenAI cho thấy thị trường trí tuệ nhân tạo đang bước vào giai đoạn thực tế hơn, ảnh hưởng trực tiếp đến xu hướng tuyển dụng và định hướng kỹ năng của các kỹ sư AI và Python tại Việt Nam. Đây là lúc cộng đồng IT cần tập trung vào các giải pháp AI thực chiến và hiệu quả chi phí thay vì chỉ chạy theo phong trào.",
-      "category": "industry_trend",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "Job Market"
-      ],
-      "relevance_score": 8,
-      "id": "838c23a05f14",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://futurism.com/artificial-intelligence/openai-financial-trouble",
-      "published_at": "2026-12-04T04:14:12Z"
-    },
-    {
-      "title": "Đánh giá chi tiết mô hình AI Qwen4-35B-A3B trên nền tảng phân tích",
-      "summary": "Mô hình ngôn ngữ lớn Qwen4-35B-A3B đang thu hút sự chú ý lớn từ cộng đồng kỹ thuật nhờ các điểm chuẩn hiệu năng ấn tượng. Đây là cơ hội cho các kỹ sư AI và Data Engineering tại Việt Nam nghiên cứu và tích hợp các giải pháp AI Agent tiên tiến vào hệ thống.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "Data Engineering",
-        "Tech Innovation"
-      ],
-      "relevance_score": 8,
-      "id": "479aad624a0c",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "published_at": "2026-12-04T02:12:12Z"
-    },
-    {
-      "title": "Phản ứng cứng rắn của Jensen Huang trước Ủy ban Thượng viện Mỹ và ảnh hưởng đến ngành chip",
-      "summary": "Phi điều trần của CEO Nvidia Jensen Huang trước Thượng viện Mỹ xoay quanh các lệnh kiểm soát xuất khẩu và chuỗi cung ứng chip toàn cầu. Sự kiện này tác động mạnh mẽ đến chiến lược phát triển hạ tầng AI của các công ty công nghệ lớn, mở ra hoặc thu hẹp cơ hội việc làm trong lĩnh vực AI và phần cứng tại Việt Nam.",
-      "category": "industry_trend",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "C++",
         "Data Engineering"
       ],
+      "relevance_score": 9,
+      "id": "136ba2b0e63d",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/darshan_turakhia/write-through-vs-write-back-caching-where-does-the-data-live-when-you-acknowledge-a-write-5410",
+      "published_at": "2026-12-04T14:04:07Z"
+    },
+    {
+      "title": "Đóng gói tiên tiến và chip AI thúc đẩy đổi mới vật liệu bán dẫn",
+      "summary": "Nhu cầu bùng nổ về chip AI cùng công nghệ đóng gói tiên tiến đang định hình lại chiến lược phát triển vật liệu bán dẫn của Merck KGaA. Xu hướng này tạo ra những bước đột phá về kỹ thuật và mở ra nhiều cơ hội nghề nghiệp chuyên sâu trong ngành công nghiệp vi mạch.",
+      "category": "industry_trend",
+      "tags": [
+        "Semiconductor",
+        "ASIC",
+        "TSMC",
+        "EDA"
+      ],
+      "relevance_score": 9,
+      "id": "873008cd7f2d",
+      "domain": "Vi mạch",
+      "source_name": "EE Times",
+      "url": "https://www.eetimes.com/advanced-packaging-and-ai-chips-drive-materials-innovation",
+      "published_at": "2026-12-04T08:52:11Z"
+    },
+    {
+      "title": "Phân tích kiến trúc vi mạch Venice cùng chuyên gia AMD Mahesh Subramony",
+      "summary": "Bài viết cung cấp góc nhìn sâu sắc về thiết kế kiến trúc vi mạch tiên tiến và xu hướng phát triển công nghệ bán dẫn từ chuyên gia hàng đầu tại AMD. Đây là nguồn tài nguyên hữu ích cho các kỹ sư thiết kế RTL và FPGA muốn cập nhật công nghệ mới.",
+      "category": "tech_innovation",
+      "tags": [
+        "Semiconductor",
+        "AMD",
+        "RTL",
+        "FPGA"
+      ],
+      "relevance_score": 9,
+      "id": "c4a59bbe1d8c",
+      "domain": "Vi mạch",
+      "source_name": "Chips and Cheese",
+      "url": "https://chipsandcheese.com/p/talking-venice-with-mahesh-subramony",
+      "published_at": "2026-11-16T20:32:28Z"
+    },
+    {
+      "title": "Kỹ thuật thiết kế đường dây tải điện trên không chịu bão băng và gió lớn",
+      "summary": "Bài viết kỹ thuật này phân tích tác động cộng hưởng của băng giá, gió mạnh và thảm thực vật lên đường dây phân phối điện trên không. Các kỹ sư điện sẽ nắm bắt giải pháp nâng cao độ bền hệ thống, từ việc sử dụng cáp đệm chịu lực đến đánh giá toàn diện kết cấu cột điện.",
+      "category": "industry_trend",
+      "tags": [
+        "Power Electronics",
+        "Smart Grid",
+        "Embedded",
+        "PCB"
+      ],
+      "relevance_score": 9,
+      "id": "a9c874132469",
+      "domain": "Điện",
+      "source_name": "IEEE Spectrum",
+      "url": "https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain",
+      "published_at": "2026-11-13T11:00:02Z"
+    },
+    {
+      "title": "Toàn cảnh tuyển dụng và việc làm IT tại khu vực Thành phố Hồ Chí Minh",
+      "summary": "Thị trường tuyển dụng IT tại Thành phố Hồ Chí Minh đang tập trung mạnh vào các vị trí Backend, Data Engineering và phát triển AI Agent với mức đãi ngộ cạnh tranh. Các nhà tuyển dụng ưu tiên ứng viên có nền tảng vững chắc về Python, C++ cùng khả năng giải quyết bài toán thực tế. Đây là cơ hội lớn cho các kỹ sư công nghệ và lập trình viên Fresher hoặc Intern tại Việt Nam gia nhập các dự án đổi mới sáng tạo.",
+      "category": "job_market",
+      "tags": [
+        "Việc làm IT",
+        "Tuyển dụng IT",
+        "Fresher IT",
+        "Data Engineering"
+      ],
+      "relevance_score": 9,
+      "id": "22b82a8c060b",
+      "domain": "IT & AI",
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4xNzlWcXVDbEhYM3VuMDY2akRNUFZjdXlZcmNSbmNJZTBtSG5pN1BsRGVhRjZ6TnltcnQzTmVTRFRQRUZaT2JqNnJzS3NuOXc0YU1fTHpjN1loZw?oc=5",
+      "published_at": "2016-10-14T12:52:24Z"
+    },
+    {
+      "title": "Central Retail tuyển dụng Project Manager IT tại Việt Nam",
+      "summary": "Central Retail đang tìm kiếm vị trí Project Manager nhằm dẫn dắt các dự án công nghệ trọng điểm tại thị trường Việt Nam. Ứng dụng thành công các kỹ năng quản lý dự án linh hoạt, phối hợp chặt chẽ cùng đội ngũ kỹ thuật là yêu cầu cốt lõi. Cơ hội này mang lại mức đãi ngộ hấp dẫn cùng môi trường làm việc năng động cho nhân sự IT.",
+      "category": "job_market",
+      "tags": [
+        "Project Manager",
+        "Tuyển dụng IT",
+        "Central Retail",
+        "IT Việt Nam"
+      ],
       "relevance_score": 8,
-      "id": "3c4256a50864",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
-      "published_at": "2026-12-03T23:09:47Z"
+      "id": "d47ae3ce0ff4",
+      "domain": "IT & AI",
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZHJxUGF0ZEhwQnVtSFFqSVFyU291R2NPaG82U0hhanRJSHhmLVllUnZIMU4wakZDMkdZSC1yRjA3RFNtcjg0dkcwTnlBdkdmYXlqaW1URkpPdk9fVk1FOGo0dHl4RDFUczdNcTg3RFZycGNHV0Q5NEd0cFA2Wms4aEc5TlJzbVpjSkk1dFdCVVVSeDd2eXBEeEVn?oc=5",
+      "published_at": "2026-12-04T09:34:03Z"
     },
     {
-      "title": "Memtest86+ v9.10 ra mắt hỗ trợ NUMA cho máy chủ đa socket",
-      "summary": "Phiên bản mới của công cụ kiểm tra bộ nhớ Memtest86+ chính thức hỗ trợ kiến trúc NUMA trên các máy chủ đa socket. Đây là bản cập nhật quan trọng giúp các kỹ sư hạ tầng và hệ thống tối ưu hóa việc chẩn đoán lỗi phần cứng trên quy mô lớn.",
-      "category": "tech_innovation",
+      "title": "SkyLab tuyển dụng DevOps Engineer cấp độ Mid và Senior chuyên môn Kubernetes",
+      "summary": "SkyLab đang tìm kiếm các kỹ sư DevOps từ cấp độ Mid đến Senior để tham gia phát triển hệ thống hạ tầng. Công ty yêu cầu ứng viên có chuyên môn vững chắc về Kubernetes và hệ điều hành Linux để đáp ứng các dự án quy mô lớn. Đây là cơ hội nghề nghiệp hấp dẫn cho nhân sự IT Việt Nam muốn thử sức trong môi trường kỹ thuật cao.",
+      "category": "job_market",
       "tags": [
-        "C++",
-        "Hardware",
-        "Systems",
-        "Backend"
+        "DevOps",
+        "Kubernetes",
+        "Linux",
+        "IT Vietnam"
       ],
-      "relevance_score": 6,
-      "id": "c4fd98e6fce1",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://github.com/memtest86plus/memtest86plus/releases/tag/v9.10",
-      "published_at": "2026-12-04T04:17:06Z"
+      "relevance_score": 8,
+      "id": "0af4a2b5f7b5",
+      "domain": "IT & AI",
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdURYLUtZa1JtUVJ0UDRWaTl4bUM5b0wzUE0xQVRUN1hHUHlpX0ZfRURscnRNRmZuT3JoalUyYTFYdTM2MTh6NHFQMmluYkhWUVNMRDMyMVJXSjRQTDBLTU50cXFkRXl2RlpZMWJ3a01xUERWX01XMTlhRnk2VEtLLWtheW9xNXVSWFE3VWtLNzh5XzZRal9ITkNuWTkyLWJaanZCeWUxbGNoZWdfQmhkX3lIZUM?oc=5",
+      "published_at": "2026-12-04T04:42:43Z"
     },
     {
-      "title": "macOS 27.3: Cảnh báo quyền truy cập mới gây tranh cãi lớn cho lập trình viên",
-      "summary": "Bài viết phân tích về cơ chế cảnh báo quyền Accessibility mới trên macOS 27.3 bị đánh giá là quá phiền toái, gây ảnh hưởng trực tiếp đến quy trình làm việc và công cụ của các kỹ sư phần mềm. Việc nắm bắt các thay đổi về hệ điều hành này rất quan trọng để lập trình viên macOS và các nhà phát triển công cụ tối ưu hóa trải nghiệm ứng dụng.",
+      "title": "Cơ hội việc làm lập trình viên Java tại Việt Nam trên ITviec",
+      "summary": "Thị trường tuyển dụng IT tại Việt Nam đang ghi nhận nhiều vị trí việc làm hấp dẫn dành cho lập trình viên Java với mức lương cạnh tranh. Các doanh nghiệp công nghệ tại Hà Nội và Thành phố Hồ Chí Minh liên tục tìm kiếm ứng viên có nền tảng vững chắc về lập trình hướng đối tượng, cơ sở dữ liệu và các framework phổ biến như Spring Boot.",
+      "category": "job_market",
+      "tags": [
+        "Java",
+        "Tuyển dụng IT",
+        "Việc làm IT",
+        "ITviec"
+      ],
+      "relevance_score": 8,
+      "id": "3fc22648cb41",
+      "domain": "IT & AI",
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5Kbk9HeXR2bTR1cnNLQmJpMHlybDBaa1hieUpKellybTQ4M3g1cHRsNFl3a19IRjFadmxxa3NDR3hDWTFXVXc?oc=5",
+      "published_at": "2026-12-04T03:40:52Z"
+    },
+    {
+      "title": "Ưu đãi Black Friday: Giảm 15% các khóa học và gói PRO chuyên ngành điện",
+      "summary": "Chương trình ưu đãi nhân dịp Black Friday mang đến cơ hội tiếp cận các nguồn tài nguyên giáo dục hàng đầu cho kỹ sư điện và chuyên gia trong ngành. Với mức giảm giá 15% cho thành viên EEP Pro và các khóa học video, các kỹ sư có thể nâng cao năng lực chuyên môn về các công nghệ kỹ thuật điện mới nhất.",
+      "category": "industry_trend",
+      "tags": [
+        "Electrical Engineering",
+        "Smart Grid",
+        "Power Electronics"
+      ],
+      "relevance_score": 8,
+      "id": "beea14397c1a",
+      "domain": "Điện",
+      "source_name": "EEP – Electrical Engineering Portal",
+      "url": "https://electrical-engineering-portal.com/enjoy-black-friday-15-off-on-pro-plan-and-courses",
+      "published_at": "2026-11-27T07:59:54Z"
+    },
+    {
+      "title": "DARPA Thách thức các đội ngũ kỹ thuật đưa robot tham gia ứng phó thảm họa",
+      "summary": "Cuộc thi DARPA Triage Challenge với giải thưởng 2,5 triệu USD thúc đẩy các kỹ sư phát triển hệ thống robot tự hành và máyδ bay không người lái nhằm hỗ trợ lực lượng cứu hộ trong các thảm họa quy mô lớn. Sự kiện này thể hiện bước tiến quan trọng trong việc ứng dụng robot và công nghệ truyền động vào thực tế.",
       "category": "tech_innovation",
       "tags": [
-        "macOS",
-        "Developer",
-        "Security",
-        "TechTrend"
+        "Robotics",
+        "Actuator",
+        "Digital Twin",
+        "AI"
+      ],
+      "relevance_score": 8,
+      "id": "d67bccbea50f",
+      "domain": "Cơ khí",
+      "source_name": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/darpa-triage-challenge-final-robots",
+      "published_at": "2026-11-25T15:00:03Z"
+    },
+    {
+      "title": "Glenn Zorpette và hành trình bốn thập kỷ định hình báo chí kỹ thuật điện và công nghệ",
+      "summary": "Bài viết nhìn lại sự nghiệp của biên tập viên Glenn Zorpette từ năm 1984 đến nay, phản ánh sự phát triển vượt bậc của hạ tầng công nghệ, hệ thống điện và truyền thông. Câu chuyện là nguồn cảm hứng lớn cho các kỹ sư và phóng viên kỹ thuật trong việc dấn thân trải nghiệm thực tế để nắm bắt các xu hướng đổi mới.",
+      "category": "industry_trend",
+      "tags": [
+        "Embedded",
+        "Smart Grid",
+        "Tech Innovation"
       ],
       "relevance_score": 6,
-      "id": "4ac9b6e9a133",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous",
-      "published_at": "2026-12-03T21:41:18Z"
+      "id": "8d8e31b5f749",
+      "domain": "Điện",
+      "source_name": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/glenn-zorpette-retires",
+      "published_at": "2026-12-01T14:00:01Z"
     }
   ]
 }
