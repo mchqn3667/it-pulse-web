@@ -1,104 +1,154 @@
 {
-  "updated_at": "2026-12-04T15:08:05Z",
-  "total_articles": 10,
-  "market_pulse_note": "Tổng hợp 10 tín hiệu mới (4 tin thị trường việc làm) trên 2 lĩnh vực xoay quanh RISC-V, ASIC, Open Source, Architecture, Robotics; tiêu điểm là \"RISC-V: Kiến trúc tập lệnh phổ biến nhưng còn nhiều điểm mù ứng dụng\".",
+  "updated_at": "2026-12-05T05:09:25Z",
+  "total_articles": 30,
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, Avionics, Viettel, JobMarket, SystemsEngineering; tiêu điểm là \"Tuyển dụng Kỹ sư Trưởng Điện & Điện tử tại Viettel Aerospace Institute\".",
   "articles": [
     {
-      "title": "RISC-V: Kiến trúc tập lệnh phổ biến nhưng còn nhiều điểm mù ứng dụng",
-      "summary": "Bài viết nhìn lại lịch sử hình thành và sự phát triển mã nguồn mở của kiến trúc tập lệnh RISC từ dự án Berkeley. Phân tích đi sâu vào thực trạng ứng dụng thực tế của RISC-V trong hệ sinh thái thiết kế vi mạch hiện đại.",
-      "category": "tech_innovation",
+      "title": "Tuyển dụng Kỹ sư Trưởng Điện & Điện tử tại Viettel Aerospace Institute",
+      "summary": "Viettel Aerospace Institute (VTX) tại Thạch Thất, Hà Nội đang tuyển dụng vị trí Principal Electrical & Electronics Engineer với mức đãi ngộ hấp dẫn lên đến $6000. Đây là cơ hội việc làm lớn trong lĩnh vực hàng không, yêu cầu chuyên môn sâu về điện tử hàng không và hệ thống điện.",
+      "category": "job_market",
       "tags": [
-        "RISC-V",
-        "ASIC",
-        "Open Source",
-        "Architecture"
+        "Aerospace",
+        "Avionics",
+        "Viettel",
+        "JobMarket"
       ],
       "relevance_score": 10,
-      "id": "1292471c169f",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/ip/risc-v/376986-risc-v-everyone-knows-it-but-no-one-knows-what-its-for",
-      "published_at": "2026-12-03T16:00:46Z"
+      "id": "41a01a14a852",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/principal-electrical-electronics-engineer-upto-%246000-at-viettel-aerospace-institute-vtx-4494788025",
+      "published_at": "2026-12-05T05:08:46Z"
     },
     {
-      "title": "Tuyển dụng Kỹ sư cơ khí – Thiết kế Robot tại Phenikaa-X",
-      "summary": "Vị trí tuyển dụng Kỹ sư cơ khí – Thiết kế Robot tại công ty Phenikaa-X khu vực Hà Nội, Việt Nam. Yêu cầu kỹ năng thiết kế CAD và phát triển hệ thống robotics, cơ cấu chấp hành actuator với mức đãi ngộ cạnh tranh trong ngành.",
+      "title": "Tuyển dụng Chuyên gia Kỹ thuật Hệ thống tại Viettel Aerospace Institute",
+      "summary": "Viettel Aerospace Institute (VTX) tại Thạch Thất, Hà Nội tuyển dụng Systems Engineering Expert. Công việc yêu cầu năng lực thiết kế và tích hợp hệ thống hàng không tiên tiến, đáp ứng tiêu chuẩn khắt khe của ngành.",
+      "category": "job_market",
+      "tags": [
+        "SystemsEngineering",
+        "Aerospace",
+        "Viettel",
+        "JobMarket"
+      ],
+      "relevance_score": 10,
+      "id": "ca0028c564d9",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/systems-engineering-expert-at-viettel-aerospace-institute-vtx-4495696517",
+      "published_at": "2026-12-05T05:08:46Z"
+    },
+    {
+      "title": "Kỹ sư cơ khí thiết kế robot tại Phenikaa-X",
+      "summary": "Vị trí tuyển dụng Kỹ sư cơ khí – Thiết kế Robot làm việc tại Phenikaa-X, khu vực Hà Nội. Công việc đòi hỏi kỹ năng chuyên môn về cơ khí và thiết kế robot, đóng góp vào sự phát triển của công nghệ tự động hóa trong nước.",
       "category": "job_market",
       "tags": [
         "Robotics",
-        "CAD",
-        "Actuator",
-        "Phenikaa-X"
+        "Cơ khí",
+        "Tuyển dụng",
+        "CAD"
       ],
-      "relevance_score": 9,
+      "relevance_score": 10,
       "id": "e762bce61e1c",
       "domain": "Cơ khí",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-c%C6%A1-kh%C3%AD-%E2%80%93-thi%E1%BA%BFt-k%E1%BA%BF-robot-mechanical-engineer-at-phenikaa-x-4448031048",
-      "published_at": "2026-12-04T15:07:40Z"
+      "published_at": "2026-12-05T05:08:43Z"
     },
     {
-      "title": "Tuyển dụng Mechanical Solution Engineer tại ABB Khu Công nghệ cao Q9",
-      "summary": "Vị trí Mechanical Solution Engineer tại ABB Robotics Workshop đặt tại Khu Công nghệ cao, Thành phố Hồ Chí Minh. Công việc đòi hỏi chuyên môn vững chắc về tự động hóa, thiết kế máy và tích hợp hệ thống robotics công nghiệp.",
+      "title": "Kỹ sư giải pháp cơ khí tại ABB khu vực TP.HCM",
+      "summary": "Vị trí Mechanical Solution Engineer tại xưởng robot ABB thuộc Khu Công nghệ Cao, Quận 9, TP.HCM. Công việc tập trung vào việc phát triển và tích hợp các giải pháp cơ khí và robotics tiên tiến trong môi trường công nghiệp.",
       "category": "job_market",
       "tags": [
         "Robotics",
+        "Cơ khí",
         "ABB",
-        "CNC",
-        "Automation"
+        "TP.HCM"
       ],
-      "relevance_score": 9,
+      "relevance_score": 10,
       "id": "37dd443bee50",
       "domain": "Cơ khí",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/mechanical-solution-engineer-robotics-worshop-hi-tech-park-q9-hcm-at-abb-4495830545",
-      "published_at": "2026-12-04T15:07:40Z"
+      "published_at": "2026-12-05T05:08:43Z"
     },
     {
-      "title": "Tuyển dụng Mechanical Machine Design Engineer tại HCLTech Vietnam",
-      "summary": "Vị trí Mechanical Machine Design Engineer tại HCLTech Vietnam ở Thành phố Hồ Chí Minh. Yêu cầu kỹ năng chuyên sâu về thiết kế máy, sử dụng thành thạo phần mềm CAD và phân tích kết cấu FEA với chế độ đãi ngộ hấp dẫn.",
+      "title": "Kỹ sư thiết kế máy cơ khí tại HCLTech Việt Nam",
+      "summary": "Vị trí Mechanical Machine Design Engineer tại HCLTech Vietnam, khu vực TP.HCM. Vai trò này yêu cầu năng lực thiết kế máy móc công nghiệp, sử dụng thành thạo các công cụ CAD và phân tích kỹ thuật.",
       "category": "job_market",
       "tags": [
         "CAD",
-        "FEA",
-        "Machine Design",
-        "HCLTech"
+        "Cơ khí",
+        "HCLTech",
+        "Thiết kế máy"
       ],
-      "relevance_score": 9,
+      "relevance_score": 10,
       "id": "540e46f5839c",
       "domain": "Cơ khí",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/mechanical-machine-design-engineer-at-hcltech-vietnam-4497517307",
-      "published_at": "2026-12-04T15:07:40Z"
+      "published_at": "2026-12-05T05:08:43Z"
     },
     {
-      "title": "Tuyển dụng Trưởng nhóm Thiết kế và Giải pháp cơ khí tại Viet Dynamic JSC",
-      "summary": "Vị trí Mechanical Design Leader tại Viet Dynamic JSC, Hà Nội. Yêu cầu năng lực lãnh đạo đội ngũ kỹ sư, thành thạo CAD/FEA và am hiểu quy trình chế tạo CNC, mang lại mức lương và phúc lợi cao cho ứng viên tài năng.",
+      "title": "Trưởng nhóm thiết kế và giải pháp cơ khí tại Viet Dynamic",
+      "summary": "Vị trí Mechanical Design Leader tại Viet Dynamic JSC, làm việc tại Hà Nội. Vị trí yêu cầu khả năng lãnh đạo đội ngũ kỹ sư, hoạch định giải pháp cơ khí và triển khai các dự án tự động hóa phức tạp.",
       "category": "job_market",
       "tags": [
-        "CAD",
-        "FEA",
-        "CNC",
-        "Leadership"
+        "Cơ khí",
+        "Quản lý",
+        "Thiết kế"
       ],
-      "relevance_score": 9,
+      "relevance_score": 10,
       "id": "4172d90bbcda",
       "domain": "Cơ khí",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/mechanical-design-leader-tr%C6%B0%E1%BB%9Fng-nh%C3%B3m-gi%E1%BA%A3i-ph%C3%A1p-v%C3%A0-thi%E1%BA%BFt-k%E1%BA%BF-at-viet-dynamic-jsc-4497120733",
-      "published_at": "2026-12-04T15:07:40Z"
+      "published_at": "2026-12-05T05:08:43Z"
     },
     {
-      "title": "Microsoft mở rộng hệ thống Azure Maia hợp tác cùng TSMC",
-      "summary": "Microsoft chuẩn bị mở rộng nền tảng bộ tăng tốc AI tùy chỉnh Azure Maia lên quy mô đa gigawatt từ năm 2027. Sự hợp tác chiến lược với TSMC này nhằm mục đích nâng cao hiệu suất hạ tầng AI và tối ưu hóa quy trình sản xuất chất bán dẫn.",
+      "title": "Tuyển dụng FPGA Emulation Engineer tại Qualcomm",
+      "summary": "Qualcomm đang tuyển dụng các cấp độ Staff, Senior Staff và Principal cho vị trí FPGA Emulation Engineer tại khu vực TP. Hồ Chí Minh. Công việc liên quan đến mô phỏng phần cứng và kiểm thử vi mạch phức tạp.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Qualcomm",
+        "Emulation",
+        "TP.HCM"
+      ],
+      "relevance_score": 10,
+      "id": "7d5f3d55de72",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
+      "published_at": "2026-12-05T05:08:37Z"
+    },
+    {
+      "title": "Sự chuyển đổi của đóng gói tiên tiến: Intel, TSMC và Samsung",
+      "summary": "Bài viết phân tích xu hướng công nghệ đóng gói tiên tiến trong ngành bán dẫn. Sự bùng nổ của hạ tầng AI đòi hỏi các hãng lớn như Intel, TSMC và Samsung phải thay đổi cách tiếp cận để đáp ứng nhu cầu tính toán và bộ nhớ lớn.",
       "category": "industry_trend",
       "tags": [
         "TSMC",
         "Semiconductor",
-        "AI Accelerator",
-        "Azure Maia"
+        "Advanced Packaging",
+        "AI"
       ],
-      "relevance_score": 9,
+      "relevance_score": 10,
+      "id": "2a6e3bdc16b7",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/377120-the-transformation-of-advanced-packaging-are-intel-tsmc-and-samsung-converging-or-diverging",
+      "published_at": "2026-12-04T18:00:59Z"
+    },
+    {
+      "title": "Microsoft mở rộng hệ thống Azure Maia hợp tác cùng TSMC",
+      "summary": "Microsoft chuẩn bị triển khai nền tảng tăng tốc AI Azure Maia với quy mô đa gigawatt từ năm 2027. Dự án này tiếp tục củng cố chiến lược hợp tác chiến lược giữa Microsoft và TSMC trong lĩnh vực gia công vi mạch.",
+      "category": "industry_trend",
+      "tags": [
+        "TSMC",
+        "ASIC",
+        "AI Accelerator",
+        "Semiconductor"
+      ],
+      "relevance_score": 10,
       "id": "d34fa228d2a0",
       "domain": "Vi mạch",
       "source_name": "SemiWiki",
@@ -106,70 +156,360 @@
       "published_at": "2026-12-04T14:00:16Z"
     },
     {
-      "title": "Đóng gói tiên tiến và chip AI thúc đẩy đổi mới vật liệu bán dẫn",
-      "summary": "Nhu cầu bùng nổ về chip AI cùng công nghệ đóng gói tiên tiến đang định hình lại chiến lược công nghệ bán dẫn của Merck KGaA. Xu hướng này đòi hỏi sự phát triển nhanh chóng của các vật liệu bán dẫn thế hệ mới.",
-      "category": "industry_trend",
+      "title": "Hướng dẫn cơ bản về sơ đồ mạch điều khiển và rơ-le máy biến áp 220kV",
+      "summary": "Tài liệu chuyên sâu hướng dẫn kỹ sư điện thiết kế hoàn chỉnh hệ thống điều khiển và bảo vệ rơ-le cho trạm biến áp 220/110/11kV. Bài viết giải thích cách phối hợp các tủ bảo vệ để vận hành an toàn hệ thống lưới điện truyền tải.",
+      "category": "tech_innovation",
       "tags": [
-        "Advanced Packaging",
-        "Semiconductor",
-        "AI Chips",
-        "Materials"
+        "Smart Grid",
+        "Transformer",
+        "Relay Panel",
+        "High Voltage"
       ],
-      "relevance_score": 9,
-      "id": "873008cd7f2d",
-      "domain": "Vi mạch",
-      "source_name": "EE Times",
-      "url": "https://www.eetimes.com/advanced-packaging-and-ai-chips-drive-materials-innovation",
-      "published_at": "2026-12-04T08:52:11Z"
+      "relevance_score": 10,
+      "id": "fb600caa61da",
+      "domain": "Điện",
+      "source_name": "EEP – Electrical Engineering Portal",
+      "url": "https://electrical-engineering-portal.com/beginners-guide-220kv-transformer-control-relay-panel-schematics",
+      "published_at": "2026-11-30T13:23:55Z"
     },
     {
-      "title": "Phỏng vấn CTO Anirudh Kothur về nền tảng Stratos tại Tuple Technologies",
-      "summary": "Anirudh Kothur chia sẻ về Stratos, nền tảng hạ tầng doanh nghiệp tích hợp quản lý bản quyền EDA, an ninh mạng và tối ưu hóa chi phí. Giải pháp này hỗ trợ đắc lực cho các tổ chức phát triển vi mạch và thiết kế bán dẫn.",
-      "category": "industry_trend",
+      "title": "Tuyển dụng UI/UX Designer tại planmyfestival.co",
+      "summary": "Vị trí tuyển dụng UI/UX Designer tại công ty planmyfestival.co, Sóc Trăng, Việt Nam. Yêu cầu kỹ năng chính về thiết kế giao diện và trải nghiệm người dùng với mức đãi ngộ hấp dẫn.",
+      "category": "job_market",
       "tags": [
-        "EDA",
-        "Semiconductor",
-        "Tuple Technologies"
+        "UI/UX",
+        "job_market",
+        "Figma",
+        "Design"
       ],
       "relevance_score": 9,
-      "id": "922a75403728",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/semiconductor-services/tuple-technologies/376922-cto-interview-with-anirudh-kothur-of-tuple-tech",
-      "published_at": "2026-12-03T18:00:29Z"
+      "id": "b789bc8e04fc",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-planmyfestival-co-4449669786",
+      "published_at": "2026-12-05T05:08:49Z"
     },
     {
-      "title": "Không quân Hoa Kỳ thử nghiệm robot hình người Digit trong kiểm tra máy bay",
-      "summary": "Robot hình người Digit của công ty Agility sẽ đảm nhận các công việc kiểm tra chi tiết và thủ công để bổ sung cho các nền tảng tự động hiện có của Asylon Robotics. Ứng dụng này đánh dấu bước tiến mới trong việc đưa hệ thống robotics vào bảo trì hàng không.",
+      "title": "Tuyển dụng UI/UX Designer tại TRIP Global",
+      "summary": "Vị trí tuyển dụng UI/UX Designer tại công ty TRIP Global, Thị Trấn Cầu Diễn, Hà Nội, Việt Nam. Kỹ năng chính tập trung vào UI/UX, Design System và tối ưu hóa trải nghiệm số.",
+      "category": "job_market",
+      "tags": [
+        "UI/UX",
+        "job_market",
+        "Branding",
+        "Figma"
+      ],
+      "relevance_score": 9,
+      "id": "0ab9db5f96b6",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-trip-global-4342028098",
+      "published_at": "2026-12-05T05:08:49Z"
+    },
+    {
+      "title": "Tuyển dụng Associate UI Designer tại Detailers movement",
+      "summary": "Vị trí tuyển dụng Associate UI Designer tại Detailers movement, Thành phố Hồ Chí Minh, Việt Nam. Kỹ năng cốt lõi bao gồm UI/UX, thành thạo Figma và tư duy thiết kế giao diện sáng tạo.",
+      "category": "job_market",
+      "tags": [
+        "UI/UX",
+        "job_market",
+        "Figma",
+        "Design"
+      ],
+      "relevance_score": 9,
+      "id": "7bc2989176aa",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/associate-ui-designer-at-detailers-movement-4442675662",
+      "published_at": "2026-12-05T05:08:49Z"
+    },
+    {
+      "title": "Tuyển dụng UI/UX Designer tại Madison Technologies",
+      "summary": "Vị trí tuyển dụng UI/UX Designer tại Madison Technologies, Đà Nẵng, Việt Nam. Yêu cầu chuyên môn về thiết kế giao diện, trải nghiệm người dùng và tư duy sản phẩm số.",
+      "category": "job_market",
+      "tags": [
+        "UI/UX",
+        "job_market",
+        "Figma",
+        "Design"
+      ],
+      "relevance_score": 9,
+      "id": "811df5a2c4f8",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-madison-technologies-4495119966",
+      "published_at": "2026-12-05T05:08:49Z"
+    },
+    {
+      "title": "Tuyển dụng Kỹ sư Phần cứng tại Viettel Aviation Technology Center",
+      "summary": "Viettel Aviation Technology Center (VATC) tại khu vực Hà Nội đang tìm kiếm Kỹ sư Phần cứng (Hardware Engineer). Vị trí này đóng vai trò quan trọng trong việc phát triển các thiết bị và hệ thống phần cứng phục vụ cho ngành hàng không và công nghệ bay.",
+      "category": "job_market",
+      "tags": [
+        "Avionics",
+        "Hardware",
+        "Viettel",
+        "JobMarket"
+      ],
+      "relevance_score": 9,
+      "id": "77206b70f9ad",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/hardware-engineer-at-viettel-aviation-technology-center-vatc-4497293927",
+      "published_at": "2026-12-05T05:08:46Z"
+    },
+    {
+      "title": "Tuyển dụng Kỹ sư Điện – Điện tử UAV tại Phenikaa-X",
+      "summary": "Phenikaa-X tại Hà Nội đang tuyển dụng Kỹ sư Điện – Điện tử chuyên ngành UAV. Vị trí này tập trung vào nghiên cứu, thiết kế và phát triển hệ thống điều khiển điện tử cho các phương tiện bay không người lái.",
+      "category": "job_market",
+      "tags": [
+        "UAV",
+        "Avionics",
+        "Phenikaa-X",
+        "JobMarket"
+      ],
+      "relevance_score": 9,
+      "id": "0e82a2134070",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-%C4%91i%E1%BB%87n-%E2%80%93-%C4%91i%E1%BB%87n-t%E1%BB%AD-uav-at-phenikaa-x-4491910565",
+      "published_at": "2026-12-05T05:08:46Z"
+    },
+    {
+      "title": "Kỹ sư Điện Trưởng - Máy Biến Áp tại GE Vernova",
+      "summary": "Vị trí tuyển dụng Kỹ sư Điện Trưởng chuyên sâu về máy biến áp tại GE Vernova, làm việc tại khu vực Hải Phòng và Thái Bình, Việt Nam. Công việc yêu cầu năng lực kỹ thuật điện cao cấp, thiết kế hệ thống nguồn điện và phối hợp dự án lớn trong ngành Điện.",
+      "category": "job_market",
+      "tags": [
+        "Power Electronics",
+        "Transformer",
+        "GE Vernova",
+        "Job Market"
+      ],
+      "relevance_score": 9,
+      "id": "22437c976b95",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/lead-electrical-engineer-transformer-haiphong-vietnam-at-ge-vernova-4489753426",
+      "published_at": "2026-12-05T05:08:40Z"
+    },
+    {
+      "title": "Chuyên gia R&D Điện từ và Ngắn mạch Máy biến áp phân phối tại Hitachi Energy",
+      "summary": "Vị trí chuyên gia nghiên cứu và phát triển về hành vi điện từ và ngắn mạch cho máy biến áp phân phối ngâm dầu tại Hitachi Energy, Bắc Ninh, Việt Nam. Yêu cầu kỹ năng chuyên sâu về mô phỏng điện từ và thiết kế phần cứng điện lực.",
+      "category": "job_market",
+      "tags": [
+        "Hitachi Energy",
+        "Transformer",
+        "R&D",
+        "Electromagnetic"
+      ],
+      "relevance_score": 9,
+      "id": "e291a2867b4c",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
+      "published_at": "2026-12-05T05:08:40Z"
+    },
+    {
+      "title": "Kỹ sư Chuyên gia Truyền tải Điện áp cao và Hệ thống cáp tại Fichtner",
+      "summary": "Vị trí tuyển dụng chuyên gia kỹ thuật cho hệ thống truyền tải điện áp cao và cáp ngầm tại Fichtner, Hà Nội, Việt Nam. Công việc đòi hỏi chuyên môn vững chắc về hạ tầng lưới điện cao áp và giải pháp năng lượng.",
+      "category": "job_market",
+      "tags": [
+        "High-Voltage",
+        "Power Transmission",
+        "Fichtner",
+        "Cable Systems"
+      ],
+      "relevance_score": 9,
+      "id": "2a6a760bd3c5",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/specialist-engineer-for-high-voltage-power-transmission-and-cable-systems-m-f-x-at-fichtner-4342131042",
+      "published_at": "2026-12-05T05:08:40Z"
+    },
+    {
+      "title": "Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech",
+      "summary": "Viettel High Tech đang tuyển dụng vị trí Kỹ sư chính FPGA tại khu vực Hà Nội. Công việc tập trung vào lĩnh vực vi mạch với yêu cầu chuyên môn cao về thiết kế FPGA và các công cụ EDA tiên tiến.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Viettel High Tech",
+        "Vi mạch",
+        "Hà Nội"
+      ],
+      "relevance_score": 9,
+      "id": "16a4ea861678",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-ch%C3%ADnh-fpga-fpga-engineer-at-viettel-high-tech-4352126812",
+      "published_at": "2026-12-05T05:08:37Z"
+    },
+    {
+      "title": "Tuyển dụng Senior FPGA Designer tại Zhone Technologies",
+      "summary": "Zhone Technologies đang tìm kiếm nhân sự cho vị trí Senior FPGA Designer tại Hà Nội. Vị trí này đòi hỏi kinh nghiệm vững chắc về thiết kế phần cứng và lập trình RTL cho các hệ thống vi mạch.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Zhone Technologies",
+        "RTL",
+        "Hà Nội"
+      ],
+      "relevance_score": 9,
+      "id": "9ae8d2a94101",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
+      "published_at": "2026-12-05T05:08:37Z"
+    },
+    {
+      "title": "Lên lịch tác vụ trễ đến một năm mà không cần Redis hay BullMQ",
+      "summary": "Bài viết giới thiệu giải pháp tối ưu cho Backend khi cần lên lịch thực hiện các tác vụ HTTP callback hoặc background job trong tương lai mà không phải tốn tài nguyên cấu hình Redis hay BullMQ. Phương pháp này giúp tiết kiệm hạ tầng cho các ứng dụng quy mô lớn.",
+      "category": "tech_innovation",
+      "tags": [
+        "Backend",
+        "Redis",
+        "BullMQ",
+        "Architecture"
+      ],
+      "relevance_score": 9,
+      "id": "28974d1cd5d2",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/hpoyrazk/schedule-delayed-tasks-up-to-a-year-ahead-without-redis-or-bullmq-3nc2",
+      "published_at": "2026-12-05T05:00:00Z"
+    },
+    {
+      "title": "Bài học thực tế từ việc cân bằng độ chính xác mô hình AI và đánh giá thủ công",
+      "summary": "Chia sẻ chuyên sâu về quy trình phát triển trình phân loại tuân thủ cho kịch bản bán hàng livestream bằng AI. Bài viết phân tích lý do tại sao việc hạ điểm số đánh giá kiểm thử từ mức tuyệt đối xuống ngưỡng thực tế giúp tránh các lỗi logic tiềm ẩn.",
+      "category": "industry_trend",
+      "tags": [
+        "AI",
+        "Python",
+        "Machine Learning",
+        "Data Engineering"
+      ],
+      "relevance_score": 9,
+      "id": "afcd820b6cca",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/1ouxilisi/i-could-have-shipped-a-100-eval-score-i-shipped-085-instead-j5a",
+      "published_at": "2026-12-05T04:58:59Z"
+    },
+    {
+      "title": "OpenAI công bố nghiên cứu bác bỏ giả thuyết Poincaré bốn chiều",
+      "summary": "Một báo cáo kỹ thuật mới từ OpenAI đã giải quyết và bác bỏ giả thuyết Poincaré bốn chiều trơn. Nghiên cứu này đóng góp quan trọng vào toán học lý thuyết và các ứng dụng AI trong mô hình hóa cấu trúc phức tạp.",
+      "category": "tech_innovation",
+      "tags": [
+        "OpenAI",
+        "AI Research",
+        "Math",
+        "Tech Innovation"
+      ],
+      "relevance_score": 9,
+      "id": "3b443485d171",
+      "domain": "IT & AI",
+      "source_name": "Hacker News: Front Page",
+      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+      "published_at": "2026-12-05T01:56:13Z"
+    },
+    {
+      "title": "Trợ lý AI tự động khám phá và đưa ra phát hiện mới đầy bất ngờ",
+      "summary": "Cộng đồng công nghệ xôn xao trước khả năng tự chủ của AI khi hệ thống tự động thực hiện các khám phá khoa học mà không cần sự can thiệp trực tiếp của con người. Xu hướng này đánh dấu bước tiến lớn của các hệ thống AI Agent thông minh.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "OpenAI",
+        "Innovation",
+        "Tech Trend"
+      ],
+      "relevance_score": 9,
+      "id": "cb84aa9c14cf",
+      "domain": "IT & AI",
+      "source_name": "Hacker News: Front Page",
+      "url": "https://echo.ls/dots-cwc",
+      "published_at": "2026-12-05T00:32:42Z"
+    },
+    {
+      "title": "Sứ mệnh Griffin-1 của Voyager chuẩn bị phóng tải trọng thương mại lớn lên Mặt Trăng",
+      "summary": "Sứ mệnh Griffin-1 dự kiến phóng vào tháng Giêng sẽ vận chuyển tải trọng thương mại lớn nhất từ trước đến nay lên bề mặt Mặt Trăng. Đây cũng là xe tự hành đầu tiên của Hoa Kỳ đổ bộ lên mặt trăng kể từ kỷ nguyên Apollo.",
+      "category": "tech_innovation",
+      "tags": [
+        "Aerospace",
+        "Propulsion",
+        "NASA",
+        "Space"
+      ],
+      "relevance_score": 9,
+      "id": "3cac19035cd4",
+      "domain": "Hàng không",
+      "source_name": "Aerospace America",
+      "url": "https://aerospaceamerica.aiaa.org/voyagers-griffin-1-set-to-mark-largest-commercial-lunar-payload-first-u-s-lunar-rover-in-decades",
+      "published_at": "2026-12-04T20:47:34Z"
+    },
+    {
+      "title": "Video tổng hợp robot mới từ IEEE Spectrum",
+      "summary": "Chuyên mục video tuần này giới thiệu các hệ thống robotics tiên tiến, nổi bật là robot Ardan đa dụng từ Verne Robotics. Thiết kế tối ưu hóa giúp tự động hóa dễ tiếp cận hơn cho các doanh nghiệp phổ thông.",
       "category": "tech_innovation",
       "tags": [
         "Robotics",
-        "Actuator",
-        "Humanoid"
+        "Tự động hóa",
+        "Actuator"
       ],
-      "relevance_score": 8,
-      "id": "f90931b014ff",
+      "relevance_score": 9,
+      "id": "29bce2e0144e",
       "domain": "Cơ khí",
-      "source_name": "The Robot Report",
-      "url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections",
-      "published_at": "2026-12-03T22:58:50Z"
+      "source_name": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/video-friday-general-purpose-robot",
+      "published_at": "2026-12-04T17:00:01Z"
     },
     {
-      "title": "Vi xử lý Oryon 3 của Qualcomm đạt hiệu năng đỉnh cao",
-      "summary": "Bài viết đánh giá chi tiết quá trình phát triển và những bước đột phá về kiến trúc vi xử lý của Qualcomm với dòng chip Oryon 3 dành cho máy tính xách tay, đánh dấu bước tiến quan trọng trong thị trường chip hiệu năng cao.",
-      "category": "tech_innovation",
+      "title": "Trung tâm dữ liệu phải công khai mức tiêu thụ điện bất ổn theo quy định mới",
+      "summary": "Sự bùng nổ của trí tuệ nhân tạo khiến các trung tâm dữ liệu tiêu thụ lượng điện khổng lồ, gây áp lực lớn lên lưới điện quốc gia. Các cơ quan quản lý Bắc Mỹ yêu cầu các cơ sở này phải công khai dữ liệu tương tác với lưới điện để đảm bảo độ ổn định của hệ thống.",
+      "category": "industry_trend",
       "tags": [
-        "Qualcomm",
-        "Oryon 3",
-        "Processor",
-        "Architecture"
+        "Smart Grid",
+        "Power Systems",
+        "Data Center",
+        "Regulations"
+      ],
+      "relevance_score": 9,
+      "id": "70a0de1899f0",
+      "domain": "Điện",
+      "source_name": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/nercs-data-center-power-rules",
+      "published_at": "2026-11-24T13:00:02Z"
+    },
+    {
+      "title": "Đánh giá thế giới nghệ thuật trong Guns of Eschaton",
+      "summary": "Khám phá phong cách thiết kế thế giới đầy ấn tượng và kỳ lạ của giám đốc nghệ thuật Viktor Antonov trong tựa game mới, mang lại nhiều bài học giá trị về thị giác và 3D Rendering.",
+      "category": "industry_trend",
+      "tags": [
+        "3D Rendering",
+        "Motion Design",
+        "Art Direction",
+        "Gaming"
       ],
       "relevance_score": 8,
-      "id": "bfa95f785c22",
-      "domain": "Vi mạch",
-      "source_name": "Chips and Cheese",
-      "url": "https://chipsandcheese.com/p/qualcomms-oryon-3-reaches-the-top",
-      "published_at": "2026-11-26T02:14:27Z"
+      "id": "78bd63b1feea",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "Creative Bloq",
+      "url": "https://www.creativebloq.com/reviews/guns-of-eschaton-review-viktor-antonovs-high-noon-hell-is-worth-the-pain",
+      "published_at": "2026-12-04T14:00:00Z"
+    },
+    {
+      "title": "Orient Software tuyển dụng kỹ sư bảo mật chất lượng cao",
+      "summary": "Orient Software Development Corp. đang tuyển dụng vị trí Middle/Senior Cyber Security Engineer tại Việt Nam. Công việc yêu cầu chuyên môn sâu về bảo mật mạng và ứng dụng, mang lại mức lương cạnh tranh và môi trường làm việc quốc tế.",
+      "category": "job_market",
+      "tags": [
+        "Cyber Security",
+        "Orient Software",
+        "IT Vietnam",
+        "Job Market"
+      ],
+      "relevance_score": 8,
+      "id": "25f9c40c5743",
+      "domain": "IT & AI",
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQWhWSWtCMERTazRTdGt5MWN6NU5HNkdMSlQyb29YMG9aelA1eUx2cDhfUGp5eVRRdExDWkVNWWxpcDJjaUNzN0JWcjh2dXBiMnh4MDFKVG12Ny04Q1lLMllLZDRwT3F5RWxYeXlLY082ZjZpOVNuLTBpd21jVDhKOEpWeTFLTlQ5YVhFZzJuTW81ZTFRY2tQa1pRQVNVYUZycWlORWVzNnJkaU03WHMzZEtBSnFhUG1tRFJ6VzZMbmhRZGlmSVpfeVlOTEdhUW8?oc=5",
+      "published_at": "2026-12-04T09:48:11Z"
     }
   ]
 }
