@@ -31,15 +31,18 @@ jobs:
           WEB_REPO_DIR: ${{ github.workspace }}
         run: python scripts/etl_pipeline.py
 
-      - name: Commit and push updated articles
+      - name: Run Data Quality Gate (pytest)
+        run: pytest -v tests/test_data_quality.py
+
+      - name: Commit and push updated articles and metrics
         run: |
-          if git diff --quiet -- data/articles.json; then
-            echo "No changes to data/articles.json"
+          if git diff --quiet -- data/articles.json data/metrics.json; then
+            echo "No changes to data/articles.json or data/metrics.json"
             exit 0
           fi
           TIMESTAMP=$(TZ='Asia/Ho_Chi_Minh' date '+%Y-%m-%d %H:%M:%S %Z')
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json
-          git commit -m "chore(data): update IT pulse news ($TIMESTAMP)"
+          git add data/articles.json data/metrics.json
+          git commit -m "chore(data): update pulse news & metrics ($TIMESTAMP)"
           git push origin HEAD:main

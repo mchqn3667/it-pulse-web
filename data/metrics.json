@@ -1,0 +1,27 @@
+{
+  "last_run": "2026-12-04T14:41:15Z",
+  "engine": "ollama",
+  "model": "ollama/qwen3.5:4b",
+  "raw_collected": 44,
+  "duplicates_removed": 6,
+  "saved_articles": 22,
+  "execution_seconds": 41.85,
+  "failed_sources": [
+    {
+      "url": "https://www.controleng.com/feed/",
+      "error": "HTTP 403 Forbidden"
+    },
+    {
+      "url": "https://www.therobotreport.com/feed/",
+      "error": "HTTP 403 Forbidden"
+    },
+    {
+      "url": "https://simpleflying.com/feed/",
+      "error": "RemoteDisconnected"
+    },
+    {
+      "url": "https://www.itsnicethat.com/rss",
+      "error": "HTTP 404 Not Found"
+    }
+  ]
+}

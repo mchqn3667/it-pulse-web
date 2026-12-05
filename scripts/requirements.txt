@@ -3,3 +3,4 @@ pydantic
 feedparser
 requests
 beautifulsoup4
+pytest

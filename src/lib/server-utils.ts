@@ -9,6 +9,8 @@ export interface WorkflowRunInfo {
   html_url: string;
 }
 
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+
 export function getEnv(name: string): string {
   const metaVal = (import.meta.env as Record<string, string | undefined>)[name];
   const procVal = typeof process !== 'undefined' ? process.env[name] : undefined;
@@ -27,6 +29,66 @@ export function jsonResponse(
       ...extraHeaders,
     },
   });
+}
+
+export function getClientIp(request: Request, clientAddress?: string): string {
+  const fwd = request.headers.get('x-forwarded-for');
+  if (fwd) {
+    const first = fwd.split(',')[0]?.trim();
+    if (first) return first;
+  }
+  const realIp = request.headers.get('x-real-ip')?.trim();
+  if (realIp) return realIp;
+  return clientAddress || 'unknown';
+}
+
+export function checkRateLimit(
+  bucket: string,
+  ip: string,
+  maxRequests: number,
+  windowMs: number,
+): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  if (rateLimitStore.size > 500) {
+    for (const [k, v] of rateLimitStore.entries()) {
+      if (v.resetAt <= now) rateLimitStore.delete(k);
+    }
+  }
+  const key = `${bucket}:${ip}`;
+  const entry = rateLimitStore.get(key);
+  if (!entry || entry.resetAt <= now) {
+    rateLimitStore.set(key, { count: 1, resetAt: now + windowMs });
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (entry.count >= maxRequests) {
+    return { allowed: false, retryAfterSec: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) };
+  }
+  entry.count += 1;
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+export function handleGeminiError(err: unknown): Response {
+  const status =
+    typeof (err as { status?: number })?.status === 'number'
+      ? (err as { status: number }).status
+      : 0;
+  const message = err instanceof Error ? err.message : String(err);
+
+  if (
+    status === 429 ||
+    message.includes('429') ||
+    message.includes('RESOURCE_EXHAUSTED') ||
+    message.toLowerCase().includes('quota')
+  ) {
+    return jsonResponse(
+      {
+        error:
+          'Hệ thống AI đang quá tải hoặc tạm hết hạn mức (HTTP 429). Vui lòng thử lại sau ít phút.',
+      },
+      429,
+    );
+  }
+  return jsonResponse({ error: `Lỗi phân tích AI: ${message}` }, 500);
 }
 
 export function verifyPin(inputPin: string, expectedPin: string): boolean {

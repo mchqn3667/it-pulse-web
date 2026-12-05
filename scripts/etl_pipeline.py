@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import difflib
 import email.utils
 import hashlib
 import html
@@ -17,7 +18,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal, get_args
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlparse
 
 import feedparser
 import requests
@@ -113,6 +114,8 @@ MAX_WORKERS = 8
 MAX_CANDIDATES_PER_DOMAIN = 8
 TOP_PER_DOMAIN = 5
 MIN_JOB_MARKET_ARTICLES = 6
+TITLE_SIMILARITY_THRESHOLD = 0.82
+TRACKING_QUERY_PARAMS = {"fbclid", "gclid", "mc_cid", "mc_eid", "ref"}
 
 
 class CuratedItemLLM(BaseModel):
@@ -146,6 +149,22 @@ class NewsFeed(BaseModel):
     articles: list[Article]
 
 
+class FailedSource(BaseModel):
+    url: str
+    error: str
+
+
+class ETLMetrics(BaseModel):
+    last_run: str
+    engine: Literal["ollama", "gemini"]
+    model: str
+    raw_collected: int
+    duplicates_removed: int
+    saved_articles: int
+    execution_seconds: float
+    failed_sources: list[FailedSource]
+
+
 def normalize_url(raw_url: str) -> str:
     url = raw_url.strip()
     if not url:
@@ -153,8 +172,35 @@ def normalize_url(raw_url: str) -> str:
     parsed = urlparse(url)
     if parsed.scheme not in {"http", "https"} or not parsed.netloc:
         return ""
-    clean = parsed._replace(scheme=parsed.scheme.lower(), netloc=parsed.netloc.lower(), fragment="")
-    return clean.geturl().rstrip("/") or clean.geturl()
+    kept_query = [
+        (k, v)
+        for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+        if not k.lower().startswith("utm_") and k.lower() not in TRACKING_QUERY_PARAMS
+    ]
+    clean_path = parsed.path.rstrip("/")
+    clean = parsed._replace(
+        scheme=parsed.scheme.lower(),
+        netloc=parsed.netloc.lower(),
+        path=clean_path,
+        query=urlencode(kept_query),
+        fragment="",
+    )
+    return clean.geturl()
+
+
+def normalize_title(raw_title: str) -> str:
+    lowered = clean_html(raw_title).lower()
+    no_punct = re.sub(r"[^\w\s]", " ", lowered)
+    return re.sub(r"\s+", " ", no_punct).strip()
+
+
+def is_duplicate_title(norm_title: str, seen_titles: list[str]) -> bool:
+    if not norm_title:
+        return True
+    for existing in seen_titles:
+        if difflib.SequenceMatcher(None, norm_title, existing).ratio() >= TITLE_SIMILARITY_THRESHOLD:
+            return True
+    return False
 
 
 def article_id_from_url(url: str) -> str:
@@ -229,6 +275,22 @@ def load_domain_sources(repo_dir: Path) -> dict[DomainName, tuple[list[str], lis
     return result
 
 
+def load_existing_articles(articles_path: Path) -> list[Article]:
+    if not articles_path.exists():
+        return []
+    try:
+        raw = json.loads(articles_path.read_text(encoding="utf-8"))
+        loaded: list[Article] = []
+        for row in raw.get("articles", []):
+            try:
+                loaded.append(Article.model_validate(row))
+            except ValidationError:
+                continue
+        return loaded
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
 def extract_json_array(text: str) -> list[dict[str, Any]]:
     match = re.search(r"\[.*\]", text, re.DOTALL)
     if not match:
@@ -276,7 +338,7 @@ def collect_gemini_search(client: genai.Client | None, domain: DomainName, keywo
         return []
 
 
-def _fetch_single_rss(feed_url: str, per_feed: int = 6) -> list[dict[str, str]]:
+def _fetch_single_rss(feed_url: str, per_feed: int = 6) -> tuple[list[dict[str, str]], FailedSource | None]:
     headers = {"User-Agent": "Mozilla/5.0 (compatible; TechDesignPulseRadar/1.0)"}
     bucket: list[dict[str, str]] = []
     try:
@@ -298,32 +360,38 @@ def _fetch_single_rss(feed_url: str, per_feed: int = 6) -> list[dict[str, str]]:
                 "published_at": to_iso_utc(pub),
                 "raw_content": summary[:700],
             })
-    except Exception:
-        pass
-    return bucket
+        return bucket, None
+    except Exception as exc:
+        return [], FailedSource(url=feed_url, error=str(exc)[:140])
 
 
 def collect_all_domain_rss_parallel(
     domain_sources: dict[DomainName, tuple[list[str], list[str]]],
     executor: concurrent.futures.ThreadPoolExecutor,
     per_feed: int = 6,
-) -> dict[DomainName, list[dict[str, str]]]:
-    """Fetch all RSS feeds across all 6 domains concurrently and interleave round-robin per domain."""
-    future_map: dict[DomainName, list[concurrent.futures.Future[list[dict[str, str]]]]] = {
+) -> tuple[dict[DomainName, list[dict[str, str]]], list[FailedSource]]:
+    """Fetch all RSS feeds across all 6 domains concurrently and record any failed feeds."""
+    future_map: dict[DomainName, list[concurrent.futures.Future[tuple[list[dict[str, str]], FailedSource | None]]]] = {
         d: [executor.submit(_fetch_single_rss, url, per_feed) for url in domain_sources[d][0]]
         for d in DOMAINS
     }
     result: dict[DomainName, list[dict[str, str]]] = {}
+    failures: list[FailedSource] = []
     for d in DOMAINS:
-        buckets = [fut.result() for fut in future_map[d]]
-        buckets = [b for b in buckets if b]
+        buckets: list[list[dict[str, str]]] = []
+        for fut in future_map[d]:
+            bucket, err = fut.result()
+            if err is not None:
+                failures.append(err)
+            elif bucket:
+                buckets.append(bucket)
         interleaved: list[dict[str, str]] = []
         for idx in range(per_feed):
             for bucket in buckets:
                 if idx < len(bucket):
                     interleaved.append(bucket[idx])
         result[d] = interleaved
-    return result
+    return result, failures
 
 
 def _fetch_linkedin_jobs(browser_headers: dict[str, str]) -> dict[DomainName, list[dict[str, str]]]:
@@ -366,7 +434,7 @@ def _fetch_linkedin_jobs(browser_headers: dict[str, str]) -> dict[DomainName, li
     return by_domain
 
 
-def _fetch_topdev_jobs(browser_headers: dict[str, str]) -> list[tuple[DomainName, dict[str, str]]]:
+def _fetch_topdev_jobs(browser_headers: dict[str, str]) -> tuple[list[tuple[DomainName, dict[str, str]]], FailedSource | None]:
     items: list[tuple[DomainName, dict[str, str]]] = []
     try:
         resp = requests.get(TOPDEV_JOBS_API, headers=browser_headers, timeout=REQUEST_TIMEOUT)
@@ -396,12 +464,12 @@ def _fetch_topdev_jobs(browser_headers: dict[str, str]) -> list[tuple[DomainName
                     "raw_content": f"Vị trí: {title}. Công ty: {company}. Mức lương: {salary}. Kỹ năng: {skills_text}.",
                     "hint_category": "job_market",
                 }))
-    except Exception:
-        pass
-    return items
+        return items, None
+    except Exception as exc:
+        return [], FailedSource(url=TOPDEV_JOBS_API, error=str(exc)[:140])
 
 
-def _fetch_itviec_gnews(browser_headers: dict[str, str]) -> list[tuple[DomainName, dict[str, str]]]:
+def _fetch_itviec_gnews(browser_headers: dict[str, str]) -> tuple[list[tuple[DomainName, dict[str, str]]], FailedSource | None]:
     items: list[tuple[DomainName, dict[str, str]]] = []
     try:
         resp = requests.get(ITVIEC_GNEWS_RSS, headers=browser_headers, timeout=REQUEST_TIMEOUT)
@@ -423,12 +491,12 @@ def _fetch_itviec_gnews(browser_headers: dict[str, str]) -> list[tuple[DomainNam
                 "raw_content": summary[:700] or title,
                 "hint_category": "job_market",
             }))
-    except Exception:
-        pass
-    return items
+        return items, None
+    except Exception as exc:
+        return [], FailedSource(url=ITVIEC_GNEWS_RSS, error=str(exc)[:140])
 
 
-def _fetch_remoteok_jobs(browser_headers: dict[str, str]) -> list[tuple[DomainName, dict[str, str]]]:
+def _fetch_remoteok_jobs(browser_headers: dict[str, str]) -> tuple[list[tuple[DomainName, dict[str, str]]], FailedSource | None]:
     items: list[tuple[DomainName, dict[str, str]]] = []
     try:
         resp = requests.get(REMOTEOK_API, headers=browser_headers, timeout=REQUEST_TIMEOUT)
@@ -457,12 +525,12 @@ def _fetch_remoteok_jobs(browser_headers: dict[str, str]) -> list[tuple[DomainNa
                     "raw_content": f"Vị trí: {position}. Công ty: {company}. Khu vực: {location}. Đãi ngộ: {salary}. Kỹ năng: {tags_text}.",
                     "hint_category": "job_market",
                 }))
-    except Exception:
-        pass
-    return items
+        return items, None
+    except Exception as exc:
+        return [], FailedSource(url=REMOTEOK_API, error=str(exc)[:140])
 
 
-def _fetch_hn_hiring(browser_headers: dict[str, str]) -> list[tuple[DomainName, dict[str, str]]]:
+def _fetch_hn_hiring(browser_headers: dict[str, str]) -> tuple[list[tuple[DomainName, dict[str, str]]], FailedSource | None]:
     items: list[tuple[DomainName, dict[str, str]]] = []
     try:
         resp = requests.get(HN_WHOS_HIRING_RSS, headers=browser_headers, timeout=REQUEST_TIMEOUT)
@@ -484,14 +552,14 @@ def _fetch_hn_hiring(browser_headers: dict[str, str]) -> list[tuple[DomainName, 
                 "raw_content": summary[:700] or title,
                 "hint_category": "job_market",
             }))
-    except Exception:
-        pass
-    return items
+        return items, None
+    except Exception as exc:
+        return [], FailedSource(url=HN_WHOS_HIRING_RSS, error=str(exc)[:140])
 
 
 def fetch_job_market_signals(
     executor: concurrent.futures.ThreadPoolExecutor,
-) -> dict[DomainName, list[dict[str, str]]]:
+) -> tuple[dict[DomainName, list[dict[str, str]]], list[FailedSource]]:
     """Collect job postings & labor market signals concurrently across all job sources."""
     browser_headers = {
         "User-Agent": (
@@ -507,10 +575,14 @@ def fetch_job_market_signals(
     f_hn = executor.submit(_fetch_hn_hiring, browser_headers)
 
     by_domain: dict[DomainName, list[dict[str, str]]] = f_linkedin.result()
+    failures: list[FailedSource] = []
     for fut in (f_topdev, f_itviec, f_remoteok, f_hn):
-        for dom, item in fut.result():
+        rows, err = fut.result()
+        if err is not None:
+            failures.append(err)
+        for dom, item in rows:
             by_domain[dom].append(item)
-    return by_domain
+    return by_domain, failures
 
 
 def is_ollama_available() -> bool:
@@ -526,7 +598,11 @@ def build_batch_curation_prompt(
 ) -> str:
     entries_text = []
     for idx, item in enumerate(items):
-        hint = " | hint_category=job_market (BẮT BUỘC giữ category='job_market', tóm tắt rõ Vị trí/Xu hướng, Công ty/Khu vực, Kỹ năng chính, Mức đãi ngộ nếu có)" if item.get("hint_category") == "job_market" else ""
+        hint = (
+            " | hint_category=job_market (BẮT BUỘC giữ category='job_market', tóm tắt rõ Vị trí/Xu hướng, Công ty/Khu vực, Kỹ năng chính, Mức đãi ngộ nếu có)"
+            if item.get("hint_category") == "job_market"
+            else ""
+        )
         entries_text.append(
             f"[{idx}] Tiêu đề: {item['title']} | Nguồn: {item['source_name']}{hint}\n"
             f"    Nội dung: {item['raw_content'] or 'Không có mô tả thêm'}"
@@ -669,9 +745,9 @@ def atomic_write_json(target: Path, payload: dict[str, Any]) -> None:
 
 
 def publish_changes(repo_dir: Path) -> None:
-    rel_file = "data/articles.json"
-    subprocess.run(["git", "add", rel_file], cwd=repo_dir, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-    diff = subprocess.run(["git", "diff", "--cached", "--quiet", "--", rel_file], cwd=repo_dir)
+    rel_files = ["data/articles.json", "data/metrics.json"]
+    subprocess.run(["git", "add", *rel_files], cwd=repo_dir, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    diff = subprocess.run(["git", "diff", "--cached", "--quiet", "--", *rel_files], cwd=repo_dir)
     if diff.returncode == 0:
         return
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -686,8 +762,9 @@ def publish_changes(repo_dir: Path) -> None:
 
 
 def main() -> int:
+    start_ts = time.monotonic()
     parser = argparse.ArgumentParser(description="Tech & Design Pulse Radar ETL Pipeline")
-    parser.add_argument("--publish", action="store_true", help="Git add, commit and push updated articles.json")
+    parser.add_argument("--publish", action="store_true", help="Git add, commit and push updated articles.json and metrics.json")
     args = parser.parse_args()
 
     repo_dir = Path(os.environ.get("WEB_REPO_DIR") or Path(__file__).resolve().parent.parent).resolve()
@@ -699,33 +776,51 @@ def main() -> int:
         print("Error: Neither local Ollama (127.0.0.1:11434) nor GEMINI_API_KEY is available.", file=sys.stderr)
         return 1
 
-    engine_name = f"ollama/{OLLAMA_MODEL}" if use_ollama else f"gemini/{GEMINI_CURATION_MODEL}"
+    engine_type: Literal["ollama", "gemini"] = "ollama" if use_ollama else "gemini"
+    engine_model = f"ollama/{OLLAMA_MODEL}" if use_ollama else f"gemini/{GEMINI_CURATION_MODEL}"
+
     domain_sources = load_domain_sources(repo_dir)
+    articles_path = repo_dir / "data" / "articles.json"
+    metrics_path = repo_dir / "data" / "metrics.json"
+    existing_articles = load_existing_articles(articles_path)
+
+    seen_urls: set[str] = {normalize_url(a.url) for a in existing_articles if normalize_url(a.url)}
+    seen_titles: list[str] = [normalize_title(a.title) for a in existing_articles if normalize_title(a.title)]
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        rss_by_domain = collect_all_domain_rss_parallel(domain_sources, executor, per_feed=6)
-        job_signals_by_domain = fetch_job_market_signals(executor)
+        rss_by_domain, rss_failures = collect_all_domain_rss_parallel(domain_sources, executor, per_feed=6)
+        job_signals_by_domain, job_failures = fetch_job_market_signals(executor)
         search_futures = {
             d: executor.submit(collect_gemini_search, gemini_client, d, domain_sources[d][1])
             for d in DOMAINS
         }
         search_by_domain = {d: fut.result() for d, fut in search_futures.items()}
 
-    seen_urls: set[str] = set()
+    failed_sources = rss_failures + job_failures
+    raw_collected = 0
+    duplicates_removed = 0
     by_domain_curated: dict[DomainName, list[Article]] = {d: [] for d in DOMAINS}
+    for art in existing_articles:
+        by_domain_curated[art.domain].append(art)
+
+    newly_curated_count = 0
 
     for domain in DOMAINS:
         _, keywords = domain_sources[domain]
         news_items = search_by_domain.get(domain, []) + rss_by_domain.get(domain, [])
         job_items = job_signals_by_domain.get(domain, [])
         raw_candidates = interleave_candidates(job_items, news_items)
+        raw_collected += len(raw_candidates)
 
         deduped_domain: list[dict[str, str]] = []
         for item in raw_candidates:
             url = normalize_url(item.get("url", ""))
-            if not url or url in seen_urls:
+            norm_title = normalize_title(item.get("title", ""))
+            if not url or url in seen_urls or is_duplicate_title(norm_title, seen_titles):
+                duplicates_removed += 1
                 continue
             seen_urls.add(url)
+            seen_titles.append(norm_title)
             item["url"] = url
             deduped_domain.append(item)
             if len(deduped_domain) >= MAX_CANDIDATES_PER_DOMAIN:
@@ -764,22 +859,33 @@ def main() -> int:
                     published_at=src_item["published_at"],
                 )
             )
+            newly_curated_count += 1
 
     final_articles = select_balanced_articles(by_domain_curated)
-
     if not final_articles:
-        print("Error: No curated articles passed relevance threshold across all 6 domains.", file=sys.stderr)
+        print("Error: No curated articles available across all 6 domains.", file=sys.stderr)
         return 1
 
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     feed = NewsFeed(
-        updated_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        updated_at=now_iso,
         total_articles=len(final_articles),
         market_pulse_note=build_market_pulse_note(final_articles),
         articles=final_articles,
     )
+    atomic_write_json(articles_path, feed.model_dump())
 
-    output_path = repo_dir / "data" / "articles.json"
-    atomic_write_json(output_path, feed.model_dump())
+    metrics = ETLMetrics(
+        last_run=now_iso,
+        engine=engine_type,
+        model=engine_model,
+        raw_collected=raw_collected,
+        duplicates_removed=duplicates_removed,
+        saved_articles=len(final_articles),
+        execution_seconds=round(time.monotonic() - start_ts, 2),
+        failed_sources=failed_sources,
+    )
+    atomic_write_json(metrics_path, metrics.model_dump())
 
     if args.publish:
         publish_changes(repo_dir)
@@ -788,8 +894,8 @@ def main() -> int:
     job_total = sum(1 for a in final_articles if a.category == "job_market")
     breakdown = ", ".join(f"{d}:{domain_counts.get(d, 0)}" for d in DOMAINS)
     top_titles = " | ".join(a.title for a in final_articles[:3])
-    print("Status: OK")
-    print(f"Engine: {engine_name}")
+    print(f"Status: OK (new:{newly_curated_count}, deduped:{duplicates_removed}, failed_rss:{len(failed_sources)})")
+    print(f"Engine: {engine_model} ({metrics.execution_seconds}s)")
     print(f"Saved: {len(final_articles)} articles (jobs:{job_total} | {breakdown})")
     print(f"Top 3: {top_titles}")
     return 0

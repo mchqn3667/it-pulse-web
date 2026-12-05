@@ -2,7 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { GoogleGenAI, Type } from '@google/genai';
-import { getEnv, jsonResponse } from '../../lib/server-utils';
+import { getEnv, handleGeminiError, jsonResponse } from '../../lib/server-utils';
 
 const DOMAIN_PERSONAS: Record<string, string> = {
   'IT & AI':
@@ -108,26 +108,6 @@ export const POST: APIRoute = async ({ request }) => {
     const parsed = JSON.parse(response.text);
     return jsonResponse(parsed, 200);
   } catch (err: unknown) {
-    const status = typeof (err as { status?: number })?.status === 'number'
-      ? (err as { status: number }).status
-      : 0;
-    const message = err instanceof Error ? err.message : String(err);
-
-    if (
-      status === 429 ||
-      message.includes('429') ||
-      message.includes('RESOURCE_EXHAUSTED') ||
-      message.toLowerCase().includes('quota')
-    ) {
-      return jsonResponse(
-        {
-          error:
-            'Hệ thống AI đang quá tải hoặc tạm hết hạn mức (HTTP 429). Vui lòng thử lại sau ít phút.',
-        },
-        429,
-      );
-    }
-
-    return jsonResponse({ error: `Lỗi phân tích AI: ${message}` }, 500);
+    return handleGeminiError(err);
   }
 };
