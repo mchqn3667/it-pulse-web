@@ -1,8 +1,75 @@
 {
-  "updated_at": "2026-12-05T05:09:25Z",
+  "updated_at": "2026-12-06T04:48:59Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, Avionics, Viettel, JobMarket, SystemsEngineering; tiêu điểm là \"Tuyển dụng Kỹ sư Trưởng Điện & Điện tử tại Viettel Aerospace Institute\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (17 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Airbus, Avionics, MRO, Aerospace, Boeing; tiêu điểm là \"Sự cố kẹt cần đẩy giữa chuyến bay buộc FAA ban hành lệnh an toàn thứ hai cho Airbus A220\".",
   "articles": [
+    {
+      "title": "Sự cố kẹt cần đẩy giữa chuyến bay buộc FAA ban hành lệnh an toàn thứ hai cho Airbus A220",
+      "summary": "Phi hành đoàn gặp khó khăn với cần đẩy bị kẹt đã làm lộ ra lỗi lắp ráp tiềm ẩn, thúc đẩy các cơ quan quản lý thực hiện biện pháp an toàn khẩn cấp trong toàn ngành hàng không. Sự cố này ảnh hưởng trực tiếp đến quy trình bảo dưỡng MRO và thiết kế hệ thống điều khiển bay.",
+      "category": "industry_trend",
+      "tags": [
+        "Airbus",
+        "Avionics",
+        "MRO",
+        "Aerospace"
+      ],
+      "relevance_score": 10,
+      "id": "948b085286d8",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/mid-flight-throttle-jam-faa-second-airbus-a220-safety-order",
+      "published_at": "2026-12-06T04:09:59Z"
+    },
+    {
+      "title": "So sánh tầm bay giữa Airbus A350-1000 và Boeing 777-300ER trên các chặng đường dài",
+      "summary": "Airbus A350-1000 và Boeing 777-300ER là hai dòng máy bay thân rộng chủ lực cho các đường bay dài trên thế giới. Lợi thế nhỏ về tầm bay của A350 mang lại góc nhìn chiến lược quan trọng cho các hãng hàng không khi tối ưu hóa đội bay và hiệu suất động cơ.",
+      "category": "industry_trend",
+      "tags": [
+        "Airbus",
+        "Boeing",
+        "Propulsion",
+        "Jet Engine"
+      ],
+      "relevance_score": 10,
+      "id": "bc22d85e8dab",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/how-much-more-range-a350-1000-has-vs-boeing-777-300er",
+      "published_at": "2026-12-06T02:45:17Z"
+    },
+    {
+      "title": "Giải pháp chế tạo máy bơm tuabin tự làm mát chống quá nhiệt",
+      "summary": "Bài viết phân tích thách thức trong quá trình thiết kế máy bơm tuabin tên lửa - một trong những linh kiện cơ khí phức tạp nhất với điều kiện vận hành khắc nghiệt chịu nhiệt độ và áp suất cao. Giải pháp chế tạo tự chế giúp duy trì độ bền và ngăn ngừa hiện tượng tan chảy vật liệu trong quá trình đốt cháy.",
+      "category": "tech_innovation",
+      "tags": [
+        "Cơ khí",
+        "Nhiệt động lực học",
+        "Chế tạo",
+        "Vật liệu"
+      ],
+      "relevance_score": 10,
+      "id": "2aebaf07fc0b",
+      "domain": "Cơ khí",
+      "source_name": "Blog – Hackaday",
+      "url": "https://hackaday.com/2026/12/05/homemade-turbopump-keeps-itself-from-melting",
+      "published_at": "2026-12-05T21:00:00Z"
+    },
+    {
+      "title": "Sự trở lại của các kiểu chữ viết tay nhờ AI",
+      "summary": "Chuyên gia Jordan Bell từ Monotype bàn luận về xu hướng tìm kiếm sự bất hoàn hảo mang tính con người trong kiểu chữ. Sự bùng nổ của AI đã tạo ra hiệu ứng ngược, thúc đẩy sự quan tâm trở lại đối với các font chữ viết tay truyền thống.",
+      "category": "industry_trend",
+      "tags": [
+        "Typography",
+        "Font Design",
+        "AI Trend"
+      ],
+      "relevance_score": 10,
+      "id": "773e8109e70b",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "Creative Bloq",
+      "url": "https://www.creativebloq.com/features/how-ai-sparked-an-unlikely-resurgence-of-handwriting-fonts",
+      "published_at": "2026-12-05T12:00:00Z"
+    },
     {
       "title": "Tuyển dụng Kỹ sư Trưởng Điện & Điện tử tại Viettel Aerospace Institute",
       "summary": "Viettel Aerospace Institute (VTX) tại Thạch Thất, Hà Nội đang tuyển dụng vị trí Principal Electrical & Electronics Engineer với mức đãi ngộ hấp dẫn lên đến $6000. Đây là cơ hội việc làm lớn trong lĩnh vực hàng không, yêu cầu chuyên môn sâu về điện tử hàng không và hệ thống điện.",
@@ -173,6 +240,155 @@
       "published_at": "2026-11-30T13:23:55Z"
     },
     {
+      "title": "Nhận diện hiểm họa lớn nhất khi vận hành trạm biến áp 400 kV (Phần 1)",
+      "summary": "Phân tích thực tế vận hành trạm biến áp truyền tải siêu cao áp 400 kV cho thấy nguy hiểm không chỉ đến từ việc chạm trực tiếp vào thanh cái. Kỹ sư cần nắm vững các yếu tố kỹ thuật an toàn phức tạp khác trong trạm.",
+      "category": "tech_innovation",
+      "tags": [
+        "Smart Grid",
+        "Substation",
+        "High Voltage"
+      ],
+      "relevance_score": 10,
+      "id": "64ce1abbd920",
+      "domain": "Điện",
+      "source_name": "EEP – Electrical Engineering Portal",
+      "url": "https://electrical-engineering-portal.com/greatest-danger-operating-400-kv-power-substation-part-1",
+      "published_at": "2026-11-23T08:44:59Z"
+    },
+    {
+      "title": "Thiết kế đường dây trên không chống chịu băng tuyết và gió bão",
+      "summary": "Tài liệu kỹ thuật hướng dẫn cách đánh giá tải trọng gió, băng và thảm thực vật tác động lên đường dây phân phối trên không. Các kỹ sư có thể lựa chọn giải pháp cáp bọc hoặc cáp spacer nhằm nâng cao độ bền vững cho lưới điện.",
+      "category": "tech_innovation",
+      "tags": [
+        "Smart Grid",
+        "Power Electronics",
+        "Overhead Lines"
+      ],
+      "relevance_score": 10,
+      "id": "a9c874132469",
+      "domain": "Điện",
+      "source_name": "IEEE Spectrum",
+      "url": "https://content.knowledgehub.wiley.com/engineering-overhead-electric-lines-for-ice-wind-and-freezing-rain",
+      "published_at": "2026-11-13T11:00:02Z"
+    },
+    {
+      "title": "Tuyển dụng Kỹ sư Điện tại Aurecon Việt Nam",
+      "summary": "Vị trí tuyển dụng Kỹ sư Điện tại công ty Aurecon khu vực Việt Nam. Công việc yêu cầu chuyên môn vững về hệ thống điện, thiết kế mạng lưới và các kỹ năng phân tích kỹ thuật công nghiệp hiện đại.",
+      "category": "job_market",
+      "tags": [
+        "job_market",
+        "Aurecon",
+        "Vietnam",
+        "Electrical Engineer"
+      ],
+      "relevance_score": 9,
+      "id": "29aa5c2f9088",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/electrical-engineer-at-aurecon-4492780718",
+      "published_at": "2026-12-06T04:48:28Z"
+    },
+    {
+      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon",
+      "summary": "Vị trí System FP&A & Hardware Engineer / Senior Engineer tại Infineon Technologies, khu vực TP. Hồ Chí Minh, Việt Nam. Yêu cầu kỹ năng chuyên môn về thiết kế phần cứng và tài chính doanh nghiệp trong lĩnh vực vi mạch.",
+      "category": "job_market",
+      "tags": [
+        "job_market",
+        "Infineon",
+        "Hardware",
+        "Vietnam"
+      ],
+      "relevance_score": 9,
+      "id": "c4dfa360cab0",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/system-fp-a-hardware-engineer-senior-engineer-at-infineon-technologies-4459303122",
+      "published_at": "2026-12-06T04:48:25Z"
+    },
+    {
+      "title": "Tuyển dụng Middle/Senior AI Engineer tại Titan DMS",
+      "summary": "Công ty Titan Dealer Management Solutions (Titan DMS) đang tuyển dụng vị trí Middle/Senior AI Engineer tại Thành phố Hồ Chí Minh, Việt Nam. Vị trí này yêu cầu chuyên môn cao về AI và kỹ năng giải quyết bài toán kỹ thuật phức tạp trong lĩnh vực IT.",
+      "category": "job_market",
+      "tags": [
+        "AI Engineer",
+        "Ho Chi Minh City",
+        "Titan DMS",
+        "IT & AI"
+      ],
+      "relevance_score": 9,
+      "id": "02461b99aa72",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/middle-senior-ai-engineer-at-titan-dealer-management-solutions-titan-dms-4443286351",
+      "published_at": "2026-12-06T04:48:22Z"
+    },
+    {
+      "title": "Tuyển dụng Senior AI/ML Engineer tại Clearer",
+      "summary": "Công ty Clearer có trụ sở tại Củ Chi, Thành phố Hồ Chí Minh đang tìm kiếm nhân sự cho vị trí Senior AI/ML Engineer. Công việc tập trung vào việc nghiên cứu và phát triển các mô hình trí tuệ nhân tạo và học máy tiên tiến.",
+      "category": "job_market",
+      "tags": [
+        "AI/ML",
+        "Clearer",
+        "Cu Chi",
+        "Job Market"
+      ],
+      "relevance_score": 9,
+      "id": "35b935d7161a",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-ai-ml-engineer-at-clearer-4485267982",
+      "published_at": "2026-12-06T04:48:22Z"
+    },
+    {
+      "title": "Tuyển dụng Senior Backend Engineer (AI) tại PLAYSTUDIOS",
+      "summary": "Công ty PLAYSTUDIOS tại Hà Nội, Việt Nam đang tuyển dụng vị trí Senior Backend Engineer chuyên sâu về mảng AI. Vị trí này đòi hỏi nền tảng backend vững chắc kết hợp khả năng tích hợp công nghệ trí tuệ nhân tạo.",
+      "category": "job_market",
+      "tags": [
+        "Backend",
+        "AI",
+        "PLAYSTUDIOS",
+        "Hanoi"
+      ],
+      "relevance_score": 9,
+      "id": "11ff8b8032fb",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-backend-engineer-ai-at-playstudios-4495483160",
+      "published_at": "2026-12-06T04:48:22Z"
+    },
+    {
+      "title": "Khám phá những chiếc Boeing 737 lâu đời nhất vẫn đang được Southwest Airlines khai thác năm 2026",
+      "summary": "Hãng hàng không Southwest vẫn đang duy trì khai thác các dòng máy bay Boeing 737 có tuổi đời trên 20 năm cho các chuyến bay nội địa Mỹ. Điều này đặt ra yêu cầu khắt khe về công tác bảo dưỡng định kỳ MRO và quản lý vòng đời khai thác của hãng.",
+      "category": "industry_trend",
+      "tags": [
+        "Boeing",
+        "MRO",
+        "Aviation"
+      ],
+      "relevance_score": 9,
+      "id": "3030d65d7c32",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/oldest-boeing-737s-southwest-airlines-flies-2026",
+      "published_at": "2026-12-06T02:00:17Z"
+    },
+    {
+      "title": "Hành trình chuyển hướng sang nghệ thuật 3D",
+      "summary": "Câu chuyện truyền cảm hứng về một kỹ sư hóa học rẽ hướng trở thành giám đốc nghệ thuật quảng cáo chuyên về nghệ thuật 3D. Bài viết phản ánh sự dịch chuyển kỹ năng và niềm đam mê trong lĩnh vực thiết kế đồ họa chuyên nghiệp.",
+      "category": "industry_trend",
+      "tags": [
+        "3D Rendering",
+        "Career",
+        "Art Direction"
+      ],
+      "relevance_score": 9,
+      "id": "c207c5e548bc",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "Creative Bloq",
+      "url": "https://www.creativebloq.com/features/this-chemical-engineer-turned-advertising-art-director-found-his-passion-in-3d-art",
+      "published_at": "2026-12-05T13:00:00Z"
+    },
+    {
       "title": "Tuyển dụng UI/UX Designer tại planmyfestival.co",
       "summary": "Vị trí tuyển dụng UI/UX Designer tại công ty planmyfestival.co, Sóc Trăng, Việt Nam. Yêu cầu kỹ năng chính về thiết kế giao diện và trải nghiệm người dùng với mức đãi ngộ hấp dẫn.",
       "category": "job_market",
@@ -224,57 +440,6 @@
       "published_at": "2026-12-05T05:08:49Z"
     },
     {
-      "title": "Tuyển dụng UI/UX Designer tại Madison Technologies",
-      "summary": "Vị trí tuyển dụng UI/UX Designer tại Madison Technologies, Đà Nẵng, Việt Nam. Yêu cầu chuyên môn về thiết kế giao diện, trải nghiệm người dùng và tư duy sản phẩm số.",
-      "category": "job_market",
-      "tags": [
-        "UI/UX",
-        "job_market",
-        "Figma",
-        "Design"
-      ],
-      "relevance_score": 9,
-      "id": "811df5a2c4f8",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-madison-technologies-4495119966",
-      "published_at": "2026-12-05T05:08:49Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư Phần cứng tại Viettel Aviation Technology Center",
-      "summary": "Viettel Aviation Technology Center (VATC) tại khu vực Hà Nội đang tìm kiếm Kỹ sư Phần cứng (Hardware Engineer). Vị trí này đóng vai trò quan trọng trong việc phát triển các thiết bị và hệ thống phần cứng phục vụ cho ngành hàng không và công nghệ bay.",
-      "category": "job_market",
-      "tags": [
-        "Avionics",
-        "Hardware",
-        "Viettel",
-        "JobMarket"
-      ],
-      "relevance_score": 9,
-      "id": "77206b70f9ad",
-      "domain": "Hàng không",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/hardware-engineer-at-viettel-aviation-technology-center-vatc-4497293927",
-      "published_at": "2026-12-05T05:08:46Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư Điện – Điện tử UAV tại Phenikaa-X",
-      "summary": "Phenikaa-X tại Hà Nội đang tuyển dụng Kỹ sư Điện – Điện tử chuyên ngành UAV. Vị trí này tập trung vào nghiên cứu, thiết kế và phát triển hệ thống điều khiển điện tử cho các phương tiện bay không người lái.",
-      "category": "job_market",
-      "tags": [
-        "UAV",
-        "Avionics",
-        "Phenikaa-X",
-        "JobMarket"
-      ],
-      "relevance_score": 9,
-      "id": "0e82a2134070",
-      "domain": "Hàng không",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-%C4%91i%E1%BB%87n-%E2%80%93-%C4%91i%E1%BB%87n-t%E1%BB%AD-uav-at-phenikaa-x-4491910565",
-      "published_at": "2026-12-05T05:08:46Z"
-    },
-    {
       "title": "Kỹ sư Điện Trưởng - Máy Biến Áp tại GE Vernova",
       "summary": "Vị trí tuyển dụng Kỹ sư Điện Trưởng chuyên sâu về máy biến áp tại GE Vernova, làm việc tại khu vực Hải Phòng và Thái Bình, Việt Nam. Công việc yêu cầu năng lực kỹ thuật điện cao cấp, thiết kế hệ thống nguồn điện và phối hợp dự án lớn trong ngành Điện.",
       "category": "job_market",
@@ -292,40 +457,6 @@
       "published_at": "2026-12-05T05:08:40Z"
     },
     {
-      "title": "Chuyên gia R&D Điện từ và Ngắn mạch Máy biến áp phân phối tại Hitachi Energy",
-      "summary": "Vị trí chuyên gia nghiên cứu và phát triển về hành vi điện từ và ngắn mạch cho máy biến áp phân phối ngâm dầu tại Hitachi Energy, Bắc Ninh, Việt Nam. Yêu cầu kỹ năng chuyên sâu về mô phỏng điện từ và thiết kế phần cứng điện lực.",
-      "category": "job_market",
-      "tags": [
-        "Hitachi Energy",
-        "Transformer",
-        "R&D",
-        "Electromagnetic"
-      ],
-      "relevance_score": 9,
-      "id": "e291a2867b4c",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
-      "published_at": "2026-12-05T05:08:40Z"
-    },
-    {
-      "title": "Kỹ sư Chuyên gia Truyền tải Điện áp cao và Hệ thống cáp tại Fichtner",
-      "summary": "Vị trí tuyển dụng chuyên gia kỹ thuật cho hệ thống truyền tải điện áp cao và cáp ngầm tại Fichtner, Hà Nội, Việt Nam. Công việc đòi hỏi chuyên môn vững chắc về hạ tầng lưới điện cao áp và giải pháp năng lượng.",
-      "category": "job_market",
-      "tags": [
-        "High-Voltage",
-        "Power Transmission",
-        "Fichtner",
-        "Cable Systems"
-      ],
-      "relevance_score": 9,
-      "id": "2a6a760bd3c5",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/specialist-engineer-for-high-voltage-power-transmission-and-cable-systems-m-f-x-at-fichtner-4342131042",
-      "published_at": "2026-12-05T05:08:40Z"
-    },
-    {
       "title": "Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech",
       "summary": "Viettel High Tech đang tuyển dụng vị trí Kỹ sư chính FPGA tại khu vực Hà Nội. Công việc tập trung vào lĩnh vực vi mạch với yêu cầu chuyên môn cao về thiết kế FPGA và các công cụ EDA tiên tiến.",
       "category": "job_market",
@@ -340,23 +471,6 @@
       "domain": "Vi mạch",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-ch%C3%ADnh-fpga-fpga-engineer-at-viettel-high-tech-4352126812",
-      "published_at": "2026-12-05T05:08:37Z"
-    },
-    {
-      "title": "Tuyển dụng Senior FPGA Designer tại Zhone Technologies",
-      "summary": "Zhone Technologies đang tìm kiếm nhân sự cho vị trí Senior FPGA Designer tại Hà Nội. Vị trí này đòi hỏi kinh nghiệm vững chắc về thiết kế phần cứng và lập trình RTL cho các hệ thống vi mạch.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Zhone Technologies",
-        "RTL",
-        "Hà Nội"
-      ],
-      "relevance_score": 9,
-      "id": "9ae8d2a94101",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
       "published_at": "2026-12-05T05:08:37Z"
     },
     {
@@ -392,124 +506,6 @@
       "source_name": "DEV Community: ai",
       "url": "https://dev.to/1ouxilisi/i-could-have-shipped-a-100-eval-score-i-shipped-085-instead-j5a",
       "published_at": "2026-12-05T04:58:59Z"
-    },
-    {
-      "title": "OpenAI công bố nghiên cứu bác bỏ giả thuyết Poincaré bốn chiều",
-      "summary": "Một báo cáo kỹ thuật mới từ OpenAI đã giải quyết và bác bỏ giả thuyết Poincaré bốn chiều trơn. Nghiên cứu này đóng góp quan trọng vào toán học lý thuyết và các ứng dụng AI trong mô hình hóa cấu trúc phức tạp.",
-      "category": "tech_innovation",
-      "tags": [
-        "OpenAI",
-        "AI Research",
-        "Math",
-        "Tech Innovation"
-      ],
-      "relevance_score": 9,
-      "id": "3b443485d171",
-      "domain": "IT & AI",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
-      "published_at": "2026-12-05T01:56:13Z"
-    },
-    {
-      "title": "Trợ lý AI tự động khám phá và đưa ra phát hiện mới đầy bất ngờ",
-      "summary": "Cộng đồng công nghệ xôn xao trước khả năng tự chủ của AI khi hệ thống tự động thực hiện các khám phá khoa học mà không cần sự can thiệp trực tiếp của con người. Xu hướng này đánh dấu bước tiến lớn của các hệ thống AI Agent thông minh.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI Agent",
-        "OpenAI",
-        "Innovation",
-        "Tech Trend"
-      ],
-      "relevance_score": 9,
-      "id": "cb84aa9c14cf",
-      "domain": "IT & AI",
-      "source_name": "Hacker News: Front Page",
-      "url": "https://echo.ls/dots-cwc",
-      "published_at": "2026-12-05T00:32:42Z"
-    },
-    {
-      "title": "Sứ mệnh Griffin-1 của Voyager chuẩn bị phóng tải trọng thương mại lớn lên Mặt Trăng",
-      "summary": "Sứ mệnh Griffin-1 dự kiến phóng vào tháng Giêng sẽ vận chuyển tải trọng thương mại lớn nhất từ trước đến nay lên bề mặt Mặt Trăng. Đây cũng là xe tự hành đầu tiên của Hoa Kỳ đổ bộ lên mặt trăng kể từ kỷ nguyên Apollo.",
-      "category": "tech_innovation",
-      "tags": [
-        "Aerospace",
-        "Propulsion",
-        "NASA",
-        "Space"
-      ],
-      "relevance_score": 9,
-      "id": "3cac19035cd4",
-      "domain": "Hàng không",
-      "source_name": "Aerospace America",
-      "url": "https://aerospaceamerica.aiaa.org/voyagers-griffin-1-set-to-mark-largest-commercial-lunar-payload-first-u-s-lunar-rover-in-decades",
-      "published_at": "2026-12-04T20:47:34Z"
-    },
-    {
-      "title": "Video tổng hợp robot mới từ IEEE Spectrum",
-      "summary": "Chuyên mục video tuần này giới thiệu các hệ thống robotics tiên tiến, nổi bật là robot Ardan đa dụng từ Verne Robotics. Thiết kế tối ưu hóa giúp tự động hóa dễ tiếp cận hơn cho các doanh nghiệp phổ thông.",
-      "category": "tech_innovation",
-      "tags": [
-        "Robotics",
-        "Tự động hóa",
-        "Actuator"
-      ],
-      "relevance_score": 9,
-      "id": "29bce2e0144e",
-      "domain": "Cơ khí",
-      "source_name": "IEEE Spectrum",
-      "url": "https://spectrum.ieee.org/video-friday-general-purpose-robot",
-      "published_at": "2026-12-04T17:00:01Z"
-    },
-    {
-      "title": "Trung tâm dữ liệu phải công khai mức tiêu thụ điện bất ổn theo quy định mới",
-      "summary": "Sự bùng nổ của trí tuệ nhân tạo khiến các trung tâm dữ liệu tiêu thụ lượng điện khổng lồ, gây áp lực lớn lên lưới điện quốc gia. Các cơ quan quản lý Bắc Mỹ yêu cầu các cơ sở này phải công khai dữ liệu tương tác với lưới điện để đảm bảo độ ổn định của hệ thống.",
-      "category": "industry_trend",
-      "tags": [
-        "Smart Grid",
-        "Power Systems",
-        "Data Center",
-        "Regulations"
-      ],
-      "relevance_score": 9,
-      "id": "70a0de1899f0",
-      "domain": "Điện",
-      "source_name": "IEEE Spectrum",
-      "url": "https://spectrum.ieee.org/nercs-data-center-power-rules",
-      "published_at": "2026-11-24T13:00:02Z"
-    },
-    {
-      "title": "Đánh giá thế giới nghệ thuật trong Guns of Eschaton",
-      "summary": "Khám phá phong cách thiết kế thế giới đầy ấn tượng và kỳ lạ của giám đốc nghệ thuật Viktor Antonov trong tựa game mới, mang lại nhiều bài học giá trị về thị giác và 3D Rendering.",
-      "category": "industry_trend",
-      "tags": [
-        "3D Rendering",
-        "Motion Design",
-        "Art Direction",
-        "Gaming"
-      ],
-      "relevance_score": 8,
-      "id": "78bd63b1feea",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "Creative Bloq",
-      "url": "https://www.creativebloq.com/reviews/guns-of-eschaton-review-viktor-antonovs-high-noon-hell-is-worth-the-pain",
-      "published_at": "2026-12-04T14:00:00Z"
-    },
-    {
-      "title": "Orient Software tuyển dụng kỹ sư bảo mật chất lượng cao",
-      "summary": "Orient Software Development Corp. đang tuyển dụng vị trí Middle/Senior Cyber Security Engineer tại Việt Nam. Công việc yêu cầu chuyên môn sâu về bảo mật mạng và ứng dụng, mang lại mức lương cạnh tranh và môi trường làm việc quốc tế.",
-      "category": "job_market",
-      "tags": [
-        "Cyber Security",
-        "Orient Software",
-        "IT Vietnam",
-        "Job Market"
-      ],
-      "relevance_score": 8,
-      "id": "25f9c40c5743",
-      "domain": "IT & AI",
-      "source_name": "ITviec / Google News",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQWhWSWtCMERTazRTdGt5MWN6NU5HNkdMSlQyb29YMG9aelA1eUx2cDhfUGp5eVRRdExDWkVNWWxpcDJjaUNzN0JWcjh2dXBiMnh4MDFKVG12Ny04Q1lLMllLZDRwT3F5RWxYeXlLY082ZjZpOVNuLTBpd21jVDhKOEpWeTFLTlQ5YVhFZzJuTW81ZTFRY2tQa1pRQVNVYUZycWlORWVzNnJkaU03WHMzZEtBSnFhUG1tRFJ6VzZMbmhRZGlmSVpfeVlOTEdhUW8?oc=5",
-      "published_at": "2026-12-04T09:48:11Z"
     }
   ]
 }
