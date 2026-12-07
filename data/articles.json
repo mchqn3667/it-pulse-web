@@ -1,8 +1,108 @@
 {
-  "updated_at": "2026-12-06T04:48:59Z",
+  "updated_at": "2026-12-07T05:08:30Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (17 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Airbus, Avionics, MRO, Aerospace, Boeing; tiêu điểm là \"Sự cố kẹt cần đẩy giữa chuyến bay buộc FAA ban hành lệnh an toàn thứ hai cho Airbus A220\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (16 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh UI/UX, Figma, Hitachi Energy, Biến áp phân phối, Điện từ; tiêu điểm là \"Tuyển dụng UI/UX Designer tại Madison Technologies Đà Nẵng\".",
   "articles": [
+    {
+      "title": "Tuyển dụng UI/UX Designer tại Madison Technologies Đà Nẵng",
+      "summary": "Vị trí tuyển dụng: UI/UX Designer. Công ty: Madison Technologies. Khu vực: Đà Nẵng, Việt Nam. Kỹ năng chính: UI/UX, Figma, thiết kế giao diện. Mức đãi ngộ: Cạnh tranh theo năng lực ứng viên.",
+      "category": "job_market",
+      "tags": [
+        "UI/UX",
+        "Figma"
+      ],
+      "relevance_score": 10,
+      "id": "811df5a2c4f8",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-madison-technologies-4495119966",
+      "published_at": "2026-12-07T05:08:10Z"
+    },
+    {
+      "title": "Tuyển dụng R&D Expert Professional về Điện từ và Ngắn mạch tại Hitachi Energy Bắc Ninh",
+      "summary": "Vị trí tuyển dụng R&D Expert Professional – Electromagnetic & Short-Circuit Behavior for DTR Liquid-filled Distribution Transformers tại công ty Hitachi Energy, khu vực Bắc Ninh. Yêu cầu chuyên môn cao về thiết kế máy biến áp phân phối, mô phỏng điện từ và phân tích dòng ngắn mạch. Mức đãi ngộ cạnh tranh theo năng lực.",
+      "category": "job_market",
+      "tags": [
+        "Hitachi Energy",
+        "Biến áp phân phối",
+        "Điện từ",
+        "R&D"
+      ],
+      "relevance_score": 10,
+      "id": "e291a2867b4c",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
+      "published_at": "2026-12-07T05:08:01Z"
+    },
+    {
+      "title": "Tuyển dụng Kỹ sư chuyên ngành Truyền tải điện cao thế và Cáp ngầm tại Fichtner Hà Nội",
+      "summary": "Vị trí tuyển dụng Specialist Engineer for High-Voltage Power Transmission and Cable Systems (m/f/x) tại công ty Fichtner, khu vực Hà Nội. Yêu cầu chuyên môn sâu về hệ thống truyền tải điện cao thế, cáp ngầm và thiết kế lưới điện. Mức đãi ngộ hấp dẫn cho kỹ sư giàu kinh nghiệm.",
+      "category": "job_market",
+      "tags": [
+        "Fichtner",
+        "Truyền tải điện",
+        "Cáp ngầm",
+        "Cao thế"
+      ],
+      "relevance_score": 10,
+      "id": "2a6a760bd3c5",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/specialist-engineer-for-high-voltage-power-transmission-and-cable-systems-m-f-x-at-fichtner-4342131042",
+      "published_at": "2026-12-07T05:08:01Z"
+    },
+    {
+      "title": "Tuyển dụng Kỹ sư thiết kế FPGA cao cấp tại Zhone Technologies",
+      "summary": "Vị trí tuyển dụng: Senior FPGA Designer. Công ty: Zhone Technologies. Khu vực: Hà Nội, Việt Nam. Kỹ năng chính: Thiết kế FPGA và hệ thống vi mạch nhúng. Mức đãi ngộ cạnh tranh theo năng lực.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Job Market",
+        "Vietnam",
+        "Hardware"
+      ],
+      "relevance_score": 10,
+      "id": "9ae8d2a94101",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
+      "published_at": "2026-12-07T05:07:58Z"
+    },
+    {
+      "title": "Tuyển dụng Senior AI/LLM Engineer (Python) tại Kake",
+      "summary": "Vị trí tuyển dụng Senior AI/LLM Engineer làm việc Remote cho công ty Kake tại TP. Hồ Chí Minh. Yêu cầu kỹ năng chuyên sâu về Python và LLM, với mức đãi ngộ cạnh tranh trong lĩnh vực IT & AI.",
+      "category": "job_market",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "LLM",
+        "Remote"
+      ],
+      "relevance_score": 10,
+      "id": "b584acbb6aad",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-ai-llm-engineer-python-remote-at-kake-4488245942",
+      "published_at": "2026-12-07T05:07:55Z"
+    },
+    {
+      "title": "Intel Foundry công bố gói vi mạch AI chín reticle đầu tiên trong ngành",
+      "summary": "Intel Foundry bắt đầu sản xuất thử nghiệm gói chip kích thước lớn 120 x 120 mm sử dụng chín reticle, tích hợp nhiều bộ xử lý và bộ nhớ băng thông cao trong một hệ thống đóng gói tiên tiến.",
+      "category": "tech_innovation",
+      "tags": [
+        "Semiconductor",
+        "Intel",
+        "ASIC",
+        "Packaging"
+      ],
+      "relevance_score": 10,
+      "id": "5a7696e173ce",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/intel/377167-intel-claims-a-foundry-first-with-its-nine-reticle-ai-chip-package",
+      "published_at": "2026-12-06T16:00:26Z"
+    },
     {
       "title": "Sự cố kẹt cần đẩy giữa chuyến bay buộc FAA ban hành lệnh an toàn thứ hai cho Airbus A220",
       "summary": "Phi hành đoàn gặp khó khăn với cần đẩy bị kẹt đã làm lộ ra lỗi lắp ráp tiềm ẩn, thúc đẩy các cơ quan quản lý thực hiện biện pháp an toàn khẩn cấp trong toàn ngành hàng không. Sự cố này ảnh hưởng trực tiếp đến quy trình bảo dưỡng MRO và thiết kế hệ thống điều khiển bay.",
@@ -272,38 +372,37 @@
       "published_at": "2026-11-13T11:00:02Z"
     },
     {
-      "title": "Tuyển dụng Kỹ sư Điện tại Aurecon Việt Nam",
-      "summary": "Vị trí tuyển dụng Kỹ sư Điện tại công ty Aurecon khu vực Việt Nam. Công việc yêu cầu chuyên môn vững về hệ thống điện, thiết kế mạng lưới và các kỹ năng phân tích kỹ thuật công nghiệp hiện đại.",
-      "category": "job_market",
+      "title": "Ứng dụng AI Computer Vision trong dây chuyền sản xuất ngành may mặc",
+      "summary": "Công nghệ AI và camera thông minh đang được triển khai tại các nhà máy để tự động hóa khâu kiểm tra lỗi sản phẩm may mặc, giải quyết vấn đề mệt mỏi thị giác của con người và tối ưu hóa năng suất nhà máy.",
+      "category": "tech_innovation",
       "tags": [
-        "job_market",
-        "Aurecon",
-        "Vietnam",
-        "Electrical Engineer"
+        "AI",
+        "ComputerVision",
+        "Automation"
       ],
       "relevance_score": 9,
-      "id": "29aa5c2f9088",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/electrical-engineer-at-aurecon-4492780718",
-      "published_at": "2026-12-06T04:48:28Z"
+      "id": "139224e64085",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/faraz_farhan_83ed23a154a2/the-garment-factory-floor-is-getting-ai-eyes-4ek8",
+      "published_at": "2026-12-07T05:00:00Z"
     },
     {
-      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon",
-      "summary": "Vị trí System FP&A & Hardware Engineer / Senior Engineer tại Infineon Technologies, khu vực TP. Hồ Chí Minh, Việt Nam. Yêu cầu kỹ năng chuyên môn về thiết kế phần cứng và tài chính doanh nghiệp trong lĩnh vực vi mạch.",
-      "category": "job_market",
+      "title": "Quản lý Laravel Queue Jobs trên Production: Thời gian chờ, thử lại và bẫy thường gặp",
+      "summary": "Bài viết kỹ thuật mổ xẻ các vấn đề vận hành hệ thống hàng đợi trong Laravel ở môi trường production. Kỹ sư backend cần nắm vững cấu hình timeout, retry_after và cơ chế khóa để tránh xung đột dữ liệu.",
+      "category": "tech_innovation",
       "tags": [
-        "job_market",
-        "Infineon",
-        "Hardware",
-        "Vietnam"
+        "Backend",
+        "PHP",
+        "Laravel",
+        "Queue"
       ],
       "relevance_score": 9,
-      "id": "c4dfa360cab0",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/system-fp-a-hardware-engineer-senior-engineer-at-infineon-technologies-4459303122",
-      "published_at": "2026-12-06T04:48:25Z"
+      "id": "beab5b549636",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/raadparsa/laravel-queue-jobs-in-production-timeouts-retries-uniqueness-and-the-traps-between-them-3c3j",
+      "published_at": "2026-12-07T04:39:10Z"
     },
     {
       "title": "Tuyển dụng Middle/Senior AI Engineer tại Titan DMS",
@@ -340,21 +439,19 @@
       "published_at": "2026-12-06T04:48:22Z"
     },
     {
-      "title": "Tuyển dụng Senior Backend Engineer (AI) tại PLAYSTUDIOS",
-      "summary": "Công ty PLAYSTUDIOS tại Hà Nội, Việt Nam đang tuyển dụng vị trí Senior Backend Engineer chuyên sâu về mảng AI. Vị trí này đòi hỏi nền tảng backend vững chắc kết hợp khả năng tích hợp công nghệ trí tuệ nhân tạo.",
+      "title": "Tuyển dụng Staff Product Designer tại Coinbase (Remote US)",
+      "summary": "Vị trí tuyển dụng: Staff Product Designer, Equities & Options. Công ty: Coinbase. Khu vực: Chỉ áp dụng tại Mỹ (Remote). Kỹ năng chính: Product Design, UI/UX, Design System. Mức đãi ngộ: Cạnh tranh và hấp dẫn.",
       "category": "job_market",
       "tags": [
-        "Backend",
-        "AI",
-        "PLAYSTUDIOS",
-        "Hanoi"
+        "UI/UX",
+        "Design System"
       ],
       "relevance_score": 9,
-      "id": "11ff8b8032fb",
-      "domain": "IT & AI",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-backend-engineer-ai-at-playstudios-4495483160",
-      "published_at": "2026-12-06T04:48:22Z"
+      "id": "9ac57426c9ec",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "RemoteOK",
+      "url": "https://remoteok.com/remote-jobs/remote-staff-product-designer-equities-options-coinbase-1138640",
+      "published_at": "2026-12-06T03:00:08Z"
     },
     {
       "title": "Khám phá những chiếc Boeing 737 lâu đời nhất vẫn đang được Southwest Airlines khai thác năm 2026",
@@ -404,108 +501,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-planmyfestival-co-4449669786",
       "published_at": "2026-12-05T05:08:49Z"
-    },
-    {
-      "title": "Tuyển dụng UI/UX Designer tại TRIP Global",
-      "summary": "Vị trí tuyển dụng UI/UX Designer tại công ty TRIP Global, Thị Trấn Cầu Diễn, Hà Nội, Việt Nam. Kỹ năng chính tập trung vào UI/UX, Design System và tối ưu hóa trải nghiệm số.",
-      "category": "job_market",
-      "tags": [
-        "UI/UX",
-        "job_market",
-        "Branding",
-        "Figma"
-      ],
-      "relevance_score": 9,
-      "id": "0ab9db5f96b6",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-trip-global-4342028098",
-      "published_at": "2026-12-05T05:08:49Z"
-    },
-    {
-      "title": "Tuyển dụng Associate UI Designer tại Detailers movement",
-      "summary": "Vị trí tuyển dụng Associate UI Designer tại Detailers movement, Thành phố Hồ Chí Minh, Việt Nam. Kỹ năng cốt lõi bao gồm UI/UX, thành thạo Figma và tư duy thiết kế giao diện sáng tạo.",
-      "category": "job_market",
-      "tags": [
-        "UI/UX",
-        "job_market",
-        "Figma",
-        "Design"
-      ],
-      "relevance_score": 9,
-      "id": "7bc2989176aa",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/associate-ui-designer-at-detailers-movement-4442675662",
-      "published_at": "2026-12-05T05:08:49Z"
-    },
-    {
-      "title": "Kỹ sư Điện Trưởng - Máy Biến Áp tại GE Vernova",
-      "summary": "Vị trí tuyển dụng Kỹ sư Điện Trưởng chuyên sâu về máy biến áp tại GE Vernova, làm việc tại khu vực Hải Phòng và Thái Bình, Việt Nam. Công việc yêu cầu năng lực kỹ thuật điện cao cấp, thiết kế hệ thống nguồn điện và phối hợp dự án lớn trong ngành Điện.",
-      "category": "job_market",
-      "tags": [
-        "Power Electronics",
-        "Transformer",
-        "GE Vernova",
-        "Job Market"
-      ],
-      "relevance_score": 9,
-      "id": "22437c976b95",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/lead-electrical-engineer-transformer-haiphong-vietnam-at-ge-vernova-4489753426",
-      "published_at": "2026-12-05T05:08:40Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech",
-      "summary": "Viettel High Tech đang tuyển dụng vị trí Kỹ sư chính FPGA tại khu vực Hà Nội. Công việc tập trung vào lĩnh vực vi mạch với yêu cầu chuyên môn cao về thiết kế FPGA và các công cụ EDA tiên tiến.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Viettel High Tech",
-        "Vi mạch",
-        "Hà Nội"
-      ],
-      "relevance_score": 9,
-      "id": "16a4ea861678",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-ch%C3%ADnh-fpga-fpga-engineer-at-viettel-high-tech-4352126812",
-      "published_at": "2026-12-05T05:08:37Z"
-    },
-    {
-      "title": "Lên lịch tác vụ trễ đến một năm mà không cần Redis hay BullMQ",
-      "summary": "Bài viết giới thiệu giải pháp tối ưu cho Backend khi cần lên lịch thực hiện các tác vụ HTTP callback hoặc background job trong tương lai mà không phải tốn tài nguyên cấu hình Redis hay BullMQ. Phương pháp này giúp tiết kiệm hạ tầng cho các ứng dụng quy mô lớn.",
-      "category": "tech_innovation",
-      "tags": [
-        "Backend",
-        "Redis",
-        "BullMQ",
-        "Architecture"
-      ],
-      "relevance_score": 9,
-      "id": "28974d1cd5d2",
-      "domain": "IT & AI",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/hpoyrazk/schedule-delayed-tasks-up-to-a-year-ahead-without-redis-or-bullmq-3nc2",
-      "published_at": "2026-12-05T05:00:00Z"
-    },
-    {
-      "title": "Bài học thực tế từ việc cân bằng độ chính xác mô hình AI và đánh giá thủ công",
-      "summary": "Chia sẻ chuyên sâu về quy trình phát triển trình phân loại tuân thủ cho kịch bản bán hàng livestream bằng AI. Bài viết phân tích lý do tại sao việc hạ điểm số đánh giá kiểm thử từ mức tuyệt đối xuống ngưỡng thực tế giúp tránh các lỗi logic tiềm ẩn.",
-      "category": "industry_trend",
-      "tags": [
-        "AI",
-        "Python",
-        "Machine Learning",
-        "Data Engineering"
-      ],
-      "relevance_score": 9,
-      "id": "afcd820b6cca",
-      "domain": "IT & AI",
-      "source_name": "DEV Community: ai",
-      "url": "https://dev.to/1ouxilisi/i-could-have-shipped-a-100-eval-score-i-shipped-085-instead-j5a",
-      "published_at": "2026-12-05T04:58:59Z"
     }
   ]
 }
