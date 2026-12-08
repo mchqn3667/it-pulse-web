@@ -1,8 +1,24 @@
 {
-  "updated_at": "2026-12-07T05:08:30Z",
+  "updated_at": "2026-12-08T08:59:35Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (16 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh UI/UX, Figma, Hitachi Energy, Biến áp phân phối, Điện từ; tiêu điểm là \"Tuyển dụng UI/UX Designer tại Madison Technologies Đà Nẵng\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (17 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh AI Agent, Job Market, Vietnam, UI/UX, Figma; tiêu điểm là \"Tuyển dụng Principal Software Engineer (Agentic AI) tại L4 Studio\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Principal Software Engineer (Agentic AI) tại L4 Studio",
+      "summary": "Vị trí tuyển dụng: Principal Software Engineer (Agentic AI). Công ty: L4 Studio tại Phường Ngọc Hà, Hà Nội, Việt Nam. Kỹ năng chính yêu cầu chuyên sâu về AI Agent và kiến trúc phần mềm cao cấp, mức đãi ngộ cạnh tranh cho nhân sự cấp cao.",
+      "category": "job_market",
+      "tags": [
+        "AI Agent",
+        "Job Market",
+        "Vietnam"
+      ],
+      "relevance_score": 10,
+      "id": "de7387ca1017",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/principal-software-engineer-agentic-ai-at-l4-studio-software-development-company-4498068997",
+      "published_at": "2026-12-08T08:58:46Z"
+    },
     {
       "title": "Tuyển dụng UI/UX Designer tại Madison Technologies Đà Nẵng",
       "summary": "Vị trí tuyển dụng: UI/UX Designer. Công ty: Madison Technologies. Khu vực: Đà Nẵng, Việt Nam. Kỹ năng chính: UI/UX, Figma, thiết kế giao diện. Mức đãi ngộ: Cạnh tranh theo năng lực ứng viên.",
@@ -372,135 +388,116 @@
       "published_at": "2026-11-13T11:00:02Z"
     },
     {
-      "title": "Ứng dụng AI Computer Vision trong dây chuyền sản xuất ngành may mặc",
-      "summary": "Công nghệ AI và camera thông minh đang được triển khai tại các nhà máy để tự động hóa khâu kiểm tra lỗi sản phẩm may mặc, giải quyết vấn đề mệt mỏi thị giác của con người và tối ưu hóa năng suất nhà máy.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI",
-        "ComputerVision",
-        "Automation"
-      ],
-      "relevance_score": 9,
-      "id": "139224e64085",
-      "domain": "IT & AI",
-      "source_name": "DEV Community: ai",
-      "url": "https://dev.to/faraz_farhan_83ed23a154a2/the-garment-factory-floor-is-getting-ai-eyes-4ek8",
-      "published_at": "2026-12-07T05:00:00Z"
-    },
-    {
-      "title": "Quản lý Laravel Queue Jobs trên Production: Thời gian chờ, thử lại và bẫy thường gặp",
-      "summary": "Bài viết kỹ thuật mổ xẻ các vấn đề vận hành hệ thống hàng đợi trong Laravel ở môi trường production. Kỹ sư backend cần nắm vững cấu hình timeout, retry_after và cơ chế khóa để tránh xung đột dữ liệu.",
-      "category": "tech_innovation",
-      "tags": [
-        "Backend",
-        "PHP",
-        "Laravel",
-        "Queue"
-      ],
-      "relevance_score": 9,
-      "id": "beab5b549636",
-      "domain": "IT & AI",
-      "source_name": "DEV Community: backend",
-      "url": "https://dev.to/raadparsa/laravel-queue-jobs-in-production-timeouts-retries-uniqueness-and-the-traps-between-them-3c3j",
-      "published_at": "2026-12-07T04:39:10Z"
-    },
-    {
-      "title": "Tuyển dụng Middle/Senior AI Engineer tại Titan DMS",
-      "summary": "Công ty Titan Dealer Management Solutions (Titan DMS) đang tuyển dụng vị trí Middle/Senior AI Engineer tại Thành phố Hồ Chí Minh, Việt Nam. Vị trí này yêu cầu chuyên môn cao về AI và kỹ năng giải quyết bài toán kỹ thuật phức tạp trong lĩnh vực IT.",
+      "title": "Báo cáo Lương IT & Thị trường tuyển dụng IT Việt Nam 2025-2026 từ ITviec",
+      "summary": "Báo cáo tổng quan về xu hướng tuyển dụng, mức lương và biến động thị trường nhân sự IT tại Việt Nam giai đoạn 2025-2026. Đây là tài liệu tham khảo hữu ích cho lập trình viên Fresher đến Senior trong việc định hướng nghề nghiệp.",
       "category": "job_market",
       "tags": [
-        "AI Engineer",
-        "Ho Chi Minh City",
-        "Titan DMS",
-        "IT & AI"
+        "Job Market",
+        "IT Vietnam",
+        "Salary Report"
       ],
-      "relevance_score": 9,
-      "id": "02461b99aa72",
+      "relevance_score": 10,
+      "id": "ee51bc8ae2e1",
       "domain": "IT & AI",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/middle-senior-ai-engineer-at-titan-dealer-management-solutions-titan-dms-4443286351",
-      "published_at": "2026-12-06T04:48:22Z"
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9Ealo0TDBvNUVrcnlRXzdlajFZS1JZRWJ2YmFEbVltQy1XLVVuUkJPZGY5RHVoc2lDZ0NvOTRHbWVjUGNJLWo4dmRPZVpTeUVndlV0RTVscy0zM0pfOW85eUEtdmRxTVg2R1VFWHdLM0tTdnZoOHdZbzd5cw?oc=5",
+      "published_at": "2024-12-19T05:00:38Z"
     },
     {
-      "title": "Tuyển dụng Senior AI/ML Engineer tại Clearer",
-      "summary": "Công ty Clearer có trụ sở tại Củ Chi, Thành phố Hồ Chí Minh đang tìm kiếm nhân sự cho vị trí Senior AI/ML Engineer. Công việc tập trung vào việc nghiên cứu và phát triển các mô hình trí tuệ nhân tạo và học máy tiên tiến.",
-      "category": "job_market",
-      "tags": [
-        "AI/ML",
-        "Clearer",
-        "Cu Chi",
-        "Job Market"
-      ],
-      "relevance_score": 9,
-      "id": "35b935d7161a",
-      "domain": "IT & AI",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-ai-ml-engineer-at-clearer-4485267982",
-      "published_at": "2026-12-06T04:48:22Z"
-    },
-    {
-      "title": "Tuyển dụng Staff Product Designer tại Coinbase (Remote US)",
-      "summary": "Vị trí tuyển dụng: Staff Product Designer, Equities & Options. Công ty: Coinbase. Khu vực: Chỉ áp dụng tại Mỹ (Remote). Kỹ năng chính: Product Design, UI/UX, Design System. Mức đãi ngộ: Cạnh tranh và hấp dẫn.",
-      "category": "job_market",
-      "tags": [
-        "UI/UX",
-        "Design System"
-      ],
-      "relevance_score": 9,
-      "id": "9ac57426c9ec",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "RemoteOK",
-      "url": "https://remoteok.com/remote-jobs/remote-staff-product-designer-equities-options-coinbase-1138640",
-      "published_at": "2026-12-06T03:00:08Z"
-    },
-    {
-      "title": "Khám phá những chiếc Boeing 737 lâu đời nhất vẫn đang được Southwest Airlines khai thác năm 2026",
-      "summary": "Hãng hàng không Southwest vẫn đang duy trì khai thác các dòng máy bay Boeing 737 có tuổi đời trên 20 năm cho các chuyến bay nội địa Mỹ. Điều này đặt ra yêu cầu khắt khe về công tác bảo dưỡng định kỳ MRO và quản lý vòng đời khai thác của hãng.",
-      "category": "industry_trend",
-      "tags": [
-        "Boeing",
-        "MRO",
-        "Aviation"
-      ],
-      "relevance_score": 9,
-      "id": "3030d65d7c32",
-      "domain": "Hàng không",
-      "source_name": "Simple Flying",
-      "url": "https://simpleflying.com/oldest-boeing-737s-southwest-airlines-flies-2026",
-      "published_at": "2026-12-06T02:00:17Z"
-    },
-    {
-      "title": "Hành trình chuyển hướng sang nghệ thuật 3D",
-      "summary": "Câu chuyện truyền cảm hứng về một kỹ sư hóa học rẽ hướng trở thành giám đốc nghệ thuật quảng cáo chuyên về nghệ thuật 3D. Bài viết phản ánh sự dịch chuyển kỹ năng và niềm đam mê trong lĩnh vực thiết kế đồ họa chuyên nghiệp.",
-      "category": "industry_trend",
-      "tags": [
-        "3D Rendering",
-        "Career",
-        "Art Direction"
-      ],
-      "relevance_score": 9,
-      "id": "c207c5e548bc",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "Creative Bloq",
-      "url": "https://www.creativebloq.com/features/this-chemical-engineer-turned-advertising-art-director-found-his-passion-in-3d-art",
-      "published_at": "2026-12-05T13:00:00Z"
-    },
-    {
-      "title": "Tuyển dụng UI/UX Designer tại planmyfestival.co",
-      "summary": "Vị trí tuyển dụng UI/UX Designer tại công ty planmyfestival.co, Sóc Trăng, Việt Nam. Yêu cầu kỹ năng chính về thiết kế giao diện và trải nghiệm người dùng với mức đãi ngộ hấp dẫn.",
+      "title": "Tuyển dụng UI/UX Designer tại TRIP Global",
+      "summary": "Vị trí UI/UX Designer tại công ty TRIP Global, khu vực Thị Trấn Cầu Diễn, Hà Nội, Việt Nam. Yêu cầu kỹ năng chuyên môn về Thiết kế đồ họa và giao diện người dùng. Mức đãi ngộ cạnh tranh theo năng lực ứng viên.",
       "category": "job_market",
       "tags": [
         "UI/UX",
         "job_market",
-        "Figma",
-        "Design"
+        "Figma"
       ],
       "relevance_score": 9,
-      "id": "b789bc8e04fc",
+      "id": "0ab9db5f96b6",
       "domain": "Thiết kế đồ họa",
       "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-planmyfestival-co-4449669786",
-      "published_at": "2026-12-05T05:08:49Z"
+      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-trip-global-4342028098",
+      "published_at": "2026-12-08T08:59:01Z"
+    },
+    {
+      "title": "Tuyển dụng User Experience Designer tại Astek Vietnam",
+      "summary": "Vị trí User Experience Designer tại công ty Astek Vietnam, khu vực Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu chuyên môn cao về Thiết kế đồ họa và nghiên cứu trải nghiệm người dùng.",
+      "category": "job_market",
+      "tags": [
+        "UI/UX",
+        "job_market"
+      ],
+      "relevance_score": 9,
+      "id": "3558b6e168a2",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/user-experience-designer-at-astek-vietnam-4347638670",
+      "published_at": "2026-12-08T08:59:01Z"
+    },
+    {
+      "title": "Tuyển dụng Senior UI/UX Designer tại Vitex Software JSC",
+      "summary": "Vị trí Senior UI/UX Designer tại công ty Vitex Software JSC, khu vực Hà Nội, Việt Nam. Yêu cầu kỹ năng chuyên sâu về Thiết kế đồ họa và tư duy sản phẩm số.",
+      "category": "job_market",
+      "tags": [
+        "UI/UX",
+        "job_market",
+        "Figma"
+      ],
+      "relevance_score": 9,
+      "id": "0cfc52842e29",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-ui-ux-designer-at-vitex-software-jsc-4499838157",
+      "published_at": "2026-12-08T08:59:01Z"
+    },
+    {
+      "title": "Tích hợp giám sát camera IP thời gian thực vào sản phẩm SaaS",
+      "summary": "Bài viết chia sẻ kinh nghiệm thực tế về việc kết nối camera an ninh vào hệ thống SaaS Backend, nhấn mạnh tầm quan trọng của việc quản lý API token và phân quyền tài khoản thay vì chỉ xử lý giao diện hiển thị video.",
+      "category": "industry_trend",
+      "tags": [
+        "Backend",
+        "SaaS",
+        "API"
+      ],
+      "relevance_score": 9,
+      "id": "5c1265044dc3",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/openset321/how-do-i-add-real-time-ip-camera-monitoring-to-my-saas-product-1563",
+      "published_at": "2026-12-08T08:42:41Z"
+    },
+    {
+      "title": "Tích hợp giám sát video camera IP vào nền tảng SaaS",
+      "summary": "Phân tích sâu hơn về việc xây dựng cơ chế Session API để bảo mật và quản lý luồng dữ liệu video từ camera IP trong kiến trúc Backend của các ứng dụng SaaS hiện đại, giải quyết triệt để các lỗ hổng phân quyền.",
+      "category": "industry_trend",
+      "tags": [
+        "Backend",
+        "API Security",
+        "SaaS"
+      ],
+      "relevance_score": 9,
+      "id": "80a72a630159",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: backend",
+      "url": "https://dev.to/openset321/how-can-i-integrate-ip-camera-video-monitoring-into-my-saas-platform-4c5j",
+      "published_at": "2026-12-08T08:41:44Z"
+    },
+    {
+      "title": "Không quân Mỹ và DIU chọn bảy công ty phát triển chương trình máy bay mô-đun",
+      "summary": "Không quân Mỹ và DIU đã lựa chọn bảy nhà thầu để tiếp tục phát triển phương tiện bay không người lái thế hệ mới thay thế MQ-9 Reaper. Chương trình Massed Modular Aircraft tập trung vào khả năng vận chuyển tải trọng lớn tầm xa với thiết kế mô-đun tiên tiến.",
+      "category": "tech_innovation",
+      "tags": [
+        "UAV",
+        "Aerospace",
+        "Military",
+        "Innovation"
+      ],
+      "relevance_score": 9,
+      "id": "41d581b21983",
+      "domain": "Hàng không",
+      "source_name": "Aerospace America",
+      "url": "https://aerospaceamerica.aiaa.org/air-force-diu-select-seven-to-move-forward-in-massed-modular-aircraft-program",
+      "published_at": "2026-12-07T18:08:07Z"
     }
   ]
 }
