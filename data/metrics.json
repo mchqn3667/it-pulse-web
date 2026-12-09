@@ -1,15 +1,15 @@
 {
-  "last_run": "2026-12-08T08:59:35Z",
+  "last_run": "2026-12-09T08:31:49Z",
   "engine": "gemini",
   "model": "gemini/gemini-3.5-flash-lite",
-  "raw_collected": 147,
-  "duplicates_removed": 14,
+  "raw_collected": 131,
+  "duplicates_removed": 17,
   "saved_articles": 30,
-  "execution_seconds": 50.9,
+  "execution_seconds": 46.14,
   "failed_sources": [
     {
-      "url": "https://www.controleng.com/feed/",
-      "error": "403 Client Error: Forbidden for url: https://www.controleng.com/feed/"
+      "url": "https://hnrss.org/frontpage?points=100",
+      "error": "HTTPSConnectionPool(host='hnrss.org', port=443): Max retries exceeded with url: /frontpage?points=100 (Caused by ConnectTimeoutError(<HTTPSC"
     },
     {
       "url": "https://www.itsnicethat.com/rss",
@@ -18,6 +18,10 @@
     {
       "url": "https://api.topdev.vn/td/v2/jobs/search/v2?page=1&limit=15",
       "error": "403 Client Error: Forbidden for url: https://api.topdev.vn/td/v2/jobs/search/v2?page=1&limit=15"
+    },
+    {
+      "url": "https://hnrss.org/whoishiring/jobs",
+      "error": "HTTPSConnectionPool(host='hnrss.org', port=443): Max retries exceeded with url: /whoishiring/jobs (Caused by ConnectTimeoutError(<HTTPSConne"
     }
   ]
 }
