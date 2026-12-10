@@ -1,8 +1,75 @@
 {
-  "updated_at": "2026-12-09T08:31:49Z",
+  "updated_at": "2026-12-10T12:00:18Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (21 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh UI/UX, job_market, Figma, Avionics, Aerospace; tiêu điểm là \"Tuyển dụng UI/UX Designer cấp độ Middle tại Golden Owl Digital\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, JobMarket, SystemsEngineering, Viettel, FeFET; tiêu điểm là \"Tuyển dụng Systems Engineering Expert tại Viettel Aerospace Institute\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Systems Engineering Expert tại Viettel Aerospace Institute",
+      "summary": "Viện Hàng không Viettel (VTX) tại Thạch Thất, Hà Nội đang tuyển dụng vị trí Chuyên gia Kỹ thuật Hệ thống (Systems Engineering Expert) trong lĩnh vực hàng không. Yêu cầu kỹ năng chuyên sâu về kỹ thuật hệ thống hàng không vũ trụ với chế độ đãi ngộ cạnh tranh.",
+      "category": "job_market",
+      "tags": [
+        "Aerospace",
+        "JobMarket",
+        "SystemsEngineering",
+        "Viettel"
+      ],
+      "relevance_score": 10,
+      "id": "ca0028c564d9",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/systems-engineering-expert-at-viettel-aerospace-institute-vtx-4495696517",
+      "published_at": "2026-12-10T11:59:37Z"
+    },
+    {
+      "title": "Điện toán trong bộ nhớ dựa trên FeFET đạt 1.887 TOPS/W trên quy trình 28nm CMOS",
+      "summary": "Các nhà nghiên cứu từ Technion và GlobalFoundries đã phát triển kiến trúc điện toán trong bộ nhớ không bay hơi sử dụng transistor hiệu ứng trường sắt điện (FeFET). Công nghệ này tính toán trong miền thời gian, mang lại hiệu quả năng lượng vượt trội trên tiến trình 28nm CMOS.",
+      "category": "tech_innovation",
+      "tags": [
+        "FeFET",
+        "CMOS",
+        "Semiconductor",
+        "IMC"
+      ],
+      "relevance_score": 10,
+      "id": "6a7b7d237f0b",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/globalfoundries/376989-fefet-based-time-domain-in-memory-computing-achieves-1887-tops-w-in-28nm-cmos",
+      "published_at": "2026-12-09T18:00:08Z"
+    },
+    {
+      "title": "Độ chính xác cấp độ nanomet ở tốc độ sản xuất công nghiệp bán dẫn",
+      "summary": "Dev Gulati phân tích các thách thức kỹ thuật trong việc chế tạo thiết bị bán dẫn ngày càng phức tạp. Bài viết tập trung vào các giải pháp tiên tiến như chiplet, bộ nhớ băng thông cao HBM và qua silicon xuyên tâm TSV nhằm duy trì độ chính xác nanomet.",
+      "category": "tech_innovation",
+      "tags": [
+        "TSMC",
+        "Chiplet",
+        "HBM",
+        "TSV"
+      ],
+      "relevance_score": 10,
+      "id": "f1dc179ce440",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/377171-nanometer-precision-at-production-speed",
+      "published_at": "2026-12-09T14:00:32Z"
+    },
+    {
+      "title": "Ra mắt sách mới: Maturing Design Systems",
+      "summary": "Tác giả Ben Callahan giới thiệu cuốn sách mới mang tên Maturing Design Systems. Cuốn sách cung cấp bộ khung phát triển và duy trì tính ổn định cho Design System dựa trên nhiều năm kinh nghiệm thực chiến.",
+      "category": "industry_trend",
+      "tags": [
+        "Design System",
+        "Books",
+        "UI/UX"
+      ],
+      "relevance_score": 10,
+      "id": "7300de6609be",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "Articles on Smashing Magazine — For Web Designers And De",
+      "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release",
+      "published_at": "2026-12-09T11:00:00Z"
+    },
     {
       "title": "Tuyển dụng UI/UX Designer cấp độ Middle tại Golden Owl Digital",
       "summary": "Vị trí tuyển dụng UI/UX Designer (Middle Level) tại công ty Golden Owl Digital, khu vực Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu kỹ năng chuyên sâu về UI/UX, Figma và tư duy thiết kế hệ thống sản phẩm số.",
@@ -133,6 +200,22 @@
       "source_name": "EEP – Electrical Engineering Portal",
       "url": "https://electrical-engineering-portal.com/greatest-danger-operating-400-kv-power-substation-part-2",
       "published_at": "2026-12-08T11:43:08Z"
+    },
+    {
+      "title": "Tối ưu hóa tài liệu Design System cho Trí tuệ Nhân tạo AI",
+      "summary": "Nghiên cứu của Luke Murphy chỉ ra cách các trợ lý AI đọc hiểu tài liệu Design System của bạn. Bài viết đề xuất những thay đổi cần thiết trên trang tài liệu để tương thích tốt hơn với các AI agents.",
+      "category": "tech_innovation",
+      "tags": [
+        "Design System",
+        "AI",
+        "Tech"
+      ],
+      "relevance_score": 10,
+      "id": "7549c7f0c33f",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "Articles on Smashing Magazine — For Web Designers And De",
+      "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready",
+      "published_at": "2026-12-08T10:00:00Z"
     },
     {
       "title": "Tuyển dụng Principal Software Engineer (Agentic AI) tại L4 Studio",
@@ -302,39 +385,6 @@
       "published_at": "2026-12-05T21:00:00Z"
     },
     {
-      "title": "Sự trở lại của các kiểu chữ viết tay nhờ AI",
-      "summary": "Chuyên gia Jordan Bell từ Monotype bàn luận về xu hướng tìm kiếm sự bất hoàn hảo mang tính con người trong kiểu chữ. Sự bùng nổ của AI đã tạo ra hiệu ứng ngược, thúc đẩy sự quan tâm trở lại đối với các font chữ viết tay truyền thống.",
-      "category": "industry_trend",
-      "tags": [
-        "Typography",
-        "Font Design",
-        "AI Trend"
-      ],
-      "relevance_score": 10,
-      "id": "773e8109e70b",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "Creative Bloq",
-      "url": "https://www.creativebloq.com/features/how-ai-sparked-an-unlikely-resurgence-of-handwriting-fonts",
-      "published_at": "2026-12-05T12:00:00Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư Trưởng Điện & Điện tử tại Viettel Aerospace Institute",
-      "summary": "Viettel Aerospace Institute (VTX) tại Thạch Thất, Hà Nội đang tuyển dụng vị trí Principal Electrical & Electronics Engineer với mức đãi ngộ hấp dẫn lên đến $6000. Đây là cơ hội việc làm lớn trong lĩnh vực hàng không, yêu cầu chuyên môn sâu về điện tử hàng không và hệ thống điện.",
-      "category": "job_market",
-      "tags": [
-        "Aerospace",
-        "Avionics",
-        "Viettel",
-        "JobMarket"
-      ],
-      "relevance_score": 10,
-      "id": "41a01a14a852",
-      "domain": "Hàng không",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/principal-electrical-electronics-engineer-upto-%246000-at-viettel-aerospace-institute-vtx-4494788025",
-      "published_at": "2026-12-05T05:08:46Z"
-    },
-    {
       "title": "Kỹ sư cơ khí thiết kế robot tại Phenikaa-X",
       "summary": "Vị trí tuyển dụng Kỹ sư cơ khí – Thiết kế Robot làm việc tại Phenikaa-X, khu vực Hà Nội. Công việc đòi hỏi kỹ năng chuyên môn về cơ khí và thiết kế robot, đóng góp vào sự phát triển của công nghệ tự động hóa trong nước.",
       "category": "job_market",
@@ -386,40 +436,6 @@
       "published_at": "2026-12-05T05:08:43Z"
     },
     {
-      "title": "Tuyển dụng FPGA Emulation Engineer tại Qualcomm",
-      "summary": "Qualcomm đang tuyển dụng các cấp độ Staff, Senior Staff và Principal cho vị trí FPGA Emulation Engineer tại khu vực TP. Hồ Chí Minh. Công việc liên quan đến mô phỏng phần cứng và kiểm thử vi mạch phức tạp.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Qualcomm",
-        "Emulation",
-        "TP.HCM"
-      ],
-      "relevance_score": 10,
-      "id": "7d5f3d55de72",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
-      "published_at": "2026-12-05T05:08:37Z"
-    },
-    {
-      "title": "Sự chuyển đổi của đóng gói tiên tiến: Intel, TSMC và Samsung",
-      "summary": "Bài viết phân tích xu hướng công nghệ đóng gói tiên tiến trong ngành bán dẫn. Sự bùng nổ của hạ tầng AI đòi hỏi các hãng lớn như Intel, TSMC và Samsung phải thay đổi cách tiếp cận để đáp ứng nhu cầu tính toán và bộ nhớ lớn.",
-      "category": "industry_trend",
-      "tags": [
-        "TSMC",
-        "Semiconductor",
-        "Advanced Packaging",
-        "AI"
-      ],
-      "relevance_score": 10,
-      "id": "2a6e3bdc16b7",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/377120-the-transformation-of-advanced-packaging-are-intel-tsmc-and-samsung-converging-or-diverging",
-      "published_at": "2026-12-04T18:00:59Z"
-    },
-    {
       "title": "Hướng dẫn cơ bản về sơ đồ mạch điều khiển và rơ-le máy biến áp 220kV",
       "summary": "Tài liệu chuyên sâu hướng dẫn kỹ sư điện thiết kế hoàn chỉnh hệ thống điều khiển và bảo vệ rơ-le cho trạm biến áp 220/110/11kV. Bài viết giải thích cách phối hợp các tủ bảo vệ để vận hành an toàn hệ thống lưới điện truyền tải.",
       "category": "tech_innovation",
@@ -453,53 +469,36 @@
       "published_at": "2024-12-19T05:00:38Z"
     },
     {
-      "title": "Tuyển dụng Middle/Senior AI Engineer tại Titan DMS TP.HCM",
-      "summary": "Titan Dealer Management Solutions (Titan DMS) đang tuyển dụng vị trí Middle/Senior AI Engineer tại TP.HCM, Việt Nam. Vị trí này tập trung vào lĩnh vực IT & AI với các kỹ năng chuyên môn cao về trí tuệ nhân tạo và học máy. Mức đãi ngộ cạnh tranh phù hợp với năng lực ứng viên.",
+      "title": "Tuyển dụng Senior AI/ML Engineer tại Clearer, Việt Nam",
+      "summary": "Vị trí tuyển dụng Senior AI/ML Engineer tại công ty Clearer, khu vực Quân Phuong Ha Trai, Việt Nam. Công việc yêu cầu chuyên môn sâu về trí tuệ nhân tạo và học máy nhằm phát triển các giải pháp công nghệ tiên tiến.",
       "category": "job_market",
       "tags": [
-        "AI Engineer",
-        "Titan DMS",
-        "Ho Chi Minh City",
-        "Job Market"
+        "AI/ML",
+        "Job Market",
+        "Vietnam"
       ],
       "relevance_score": 9,
-      "id": "02461b99aa72",
+      "id": "cba89ffe874d",
       "domain": "IT & AI",
       "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/middle-senior-ai-engineer-at-titan-dealer-management-solutions-titan-dms-4443286351",
-      "published_at": "2026-12-09T08:31:11Z"
+      "url": "https://vn.linkedin.com/jobs/view/senior-ai-ml-engineer-at-clearer-4498278594",
+      "published_at": "2026-12-10T11:59:25Z"
     },
     {
-      "title": "Tuyển dụng Senior AI/ML Engineer tại Clearer Củ Chi TP.HCM",
-      "summary": "Công ty Clearer đang tìm kiếm ứng viên vị trí Senior AI/ML Engineer làm việc tại khu vực Củ Chi, TP.HCM, Việt Nam. Công việc yêu cầu năng lực cốt lõi về Trí tuệ Nhân tạo và Học máy (AI/ML) trong ngành IT & AI với mức lương hấp dẫn.",
-      "category": "job_market",
-      "tags": [
-        "AI/ML Engineer",
-        "Clearer",
-        "Cu Chi",
-        "Job Market"
-      ],
-      "relevance_score": 9,
-      "id": "35b935d7161a",
-      "domain": "IT & AI",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-ai-ml-engineer-at-clearer-4485267982",
-      "published_at": "2026-12-09T08:31:11Z"
-    },
-    {
-      "title": "Pixar ra mắt RenderMan 28 tích hợp kết xuất Toy Story 5 cho VFX",
-      "summary": "Phiên bản RenderMan 28 mang đến khả năng khử nhiễu tương tác tăng tốc bằng GPU và công nghệ Gaussian splatting tiên tiến. Cập nhật này giúp tối ưu hóa đáng kể các đường ống sản xuất kỹ xảo điện ảnh và đồ họa 3D.",
+      "title": "Xây dựng môi trường thử nghiệm AI Mentor cho SEO trên GitHub",
+      "summary": "Hướng dẫn các nhà phát triển xây dựng một sandbox để kiểm tra và tối ưu hóa SEO thông qua AI mentor. Dự án tập trung vào các chủ đề cốt lõi như ý định tìm kiếm, khả năng thu thập dữ liệu và lập chỉ mục của công cụ tìm kiếm.",
       "category": "tech_innovation",
       "tags": [
-        "3D Rendering",
-        "Motion Design"
+        "AI Agent",
+        "Python",
+        "GitHub"
       ],
       "relevance_score": 9,
-      "id": "205b02d9ea79",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "Creative Bloq",
-      "url": "https://www.creativebloq.com/news/pixars-renderman-28-brings-toy-story-5-rendering-to-vfx-pipelines",
-      "published_at": "2026-12-08T23:16:57Z"
+      "id": "fa1f8e0fb1f8",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/ajirichest/building-an-seo-mentor-sandbox-on-github-5-topics-developers-should-track-2gej",
+      "published_at": "2026-12-10T11:50:42Z"
     }
   ]
 }
