@@ -1,8 +1,56 @@
 {
-  "updated_at": "2026-12-11T12:46:51Z",
+  "updated_at": "2026-12-12T12:57:18Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh FPGA, Semiconductor, Aerospace, JobMarket, SystemsEngineering; tiêu điểm là \"Tuyển dụng FPGA Emulation Engineer tại Qualcomm\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Semiconductor, FPGA, AI Agent, Python, API; tiêu điểm là \"Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies\".",
   "articles": [
+    {
+      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies",
+      "summary": "Vị trí tuyển dụng Kỹ sư Phân tích Tài chính Hệ thống và Phần cứng tại Infineon Technologies, Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu kỹ năng chuyên môn trong ngành vi mạch với mức đãi ngộ cạnh tranh.",
+      "category": "job_market",
+      "tags": [
+        "Semiconductor",
+        "FPGA"
+      ],
+      "relevance_score": 10,
+      "id": "c4dfa360cab0",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/system-fp-a-hardware-engineer-senior-engineer-at-infineon-technologies-4459303122",
+      "published_at": "2026-12-12T12:56:48Z"
+    },
+    {
+      "title": "Đo lường thời gian thực tế của AI Agent Runtime",
+      "summary": "Bài viết phân tích thực tế về thời gian chạy của AI Agent, vượt ra ngoài các phỏng đoán về độ dài ngữ cảnh hay kích thước mô hình. Bằng cách sử dụng các script Python tự động hóa gọi API, tác giả đo lường chính xác thời gian CPU thực tế tiêu tốn trong các tác vụ lập lịch.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "Python",
+        "API",
+        "Performance"
+      ],
+      "relevance_score": 10,
+      "id": "eb2bb9736886",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/enjoy_kumawat/if-you-think-an-agents-runtime-is-mostly-the-model-thinking-time-the-actual-run-oea",
+      "published_at": "2026-12-12T12:51:12Z"
+    },
+    {
+      "title": "Máy bay Boeing 737 của American Airlines hạ cánh khẩn cấp do lỗi động cơ",
+      "summary": "Một chiếc Boeing 737 đã gặp sự cố động cơ phải hoạt động ở mức lực đẩy cao không kiểm soát, buộc phi hành đoàn phải tuyên bố tình trạng khẩn cấp. Sự cố này nhấn mạnh tầm quan trọng của việc kiểm tra hệ thống động cơ phản lực và bảo dưỡng định kỳ.",
+      "category": "tech_innovation",
+      "tags": [
+        "Boeing",
+        "Jet Engine",
+        "Avionics"
+      ],
+      "relevance_score": 10,
+      "id": "6986d6ecc16a",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/american-airlines-boeing-737-runaway-engine-overspeed-emergency",
+      "published_at": "2026-12-12T12:15:22Z"
+    },
     {
       "title": "Tuyển dụng FPGA Emulation Engineer tại Qualcomm",
       "summary": "Vị trí tuyển dụng: FPGA Emulation Engineer (Staff/ Senior Staff/ Principal). Công ty: Qualcomm. Khu vực: Ho Chi Minh City Metropolitan Area. Kỹ năng chính yêu cầu liên quan đến thiết kế FPGA và mô phỏng hệ thống vi mạch.",
@@ -298,23 +346,6 @@
       "published_at": "2026-12-07T05:08:01Z"
     },
     {
-      "title": "Tuyển dụng Kỹ sư thiết kế FPGA cao cấp tại Zhone Technologies",
-      "summary": "Vị trí tuyển dụng: Senior FPGA Designer. Công ty: Zhone Technologies. Khu vực: Hà Nội, Việt Nam. Kỹ năng chính: Thiết kế FPGA và hệ thống vi mạch nhúng. Mức đãi ngộ cạnh tranh theo năng lực.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Job Market",
-        "Vietnam",
-        "Hardware"
-      ],
-      "relevance_score": 10,
-      "id": "9ae8d2a94101",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
-      "published_at": "2026-12-07T05:07:58Z"
-    },
-    {
       "title": "Tuyển dụng Senior AI/LLM Engineer (Python) tại Kake",
       "summary": "Vị trí tuyển dụng Senior AI/LLM Engineer làm việc Remote cho công ty Kake tại TP. Hồ Chí Minh. Yêu cầu kỹ năng chuyên sâu về Python và LLM, với mức đãi ngộ cạnh tranh trong lĩnh vực IT & AI.",
       "category": "job_market",
@@ -347,23 +378,6 @@
       "source_name": "Simple Flying",
       "url": "https://simpleflying.com/mid-flight-throttle-jam-faa-second-airbus-a220-safety-order",
       "published_at": "2026-12-06T04:09:59Z"
-    },
-    {
-      "title": "So sánh tầm bay giữa Airbus A350-1000 và Boeing 777-300ER trên các chặng đường dài",
-      "summary": "Airbus A350-1000 và Boeing 777-300ER là hai dòng máy bay thân rộng chủ lực cho các đường bay dài trên thế giới. Lợi thế nhỏ về tầm bay của A350 mang lại góc nhìn chiến lược quan trọng cho các hãng hàng không khi tối ưu hóa đội bay và hiệu suất động cơ.",
-      "category": "industry_trend",
-      "tags": [
-        "Airbus",
-        "Boeing",
-        "Propulsion",
-        "Jet Engine"
-      ],
-      "relevance_score": 10,
-      "id": "bc22d85e8dab",
-      "domain": "Hàng không",
-      "source_name": "Simple Flying",
-      "url": "https://simpleflying.com/how-much-more-range-a350-1000-has-vs-boeing-777-300er",
-      "published_at": "2026-12-06T02:45:17Z"
     },
     {
       "title": "Giải pháp chế tạo máy bơm tuabin tự làm mát chống quá nhiệt",
@@ -467,36 +481,21 @@
       "published_at": "2024-12-19T05:00:38Z"
     },
     {
-      "title": "Tuyển dụng Senior AI/ML Engineer tại Clearer, Việt Nam",
-      "summary": "Vị trí tuyển dụng Senior AI/ML Engineer tại công ty Clearer, khu vực Quân Phuong Ha Trai, Việt Nam. Công việc yêu cầu chuyên môn sâu về trí tuệ nhân tạo và học máy nhằm phát triển các giải pháp công nghệ tiên tiến.",
+      "title": "Tuyển dụng Middle/Senior AI Engineer tại Titan DMS",
+      "summary": "Công ty Titan Dealer Management Solutions (Titan DMS) đang tuyển dụng vị trí Middle/Senior AI Engineer tại Thành phố Hồ Chí Minh, Việt Nam. Vị trí này tập trung vào các giải pháp trí tuệ nhân tạo và kỹ thuật học máy tiên tiến trong lĩnh vực IT & AI.",
       "category": "job_market",
       "tags": [
-        "AI/ML",
-        "Job Market",
-        "Vietnam"
+        "AI Engineer",
+        "Titan DMS",
+        "Ho Chi Minh City",
+        "Job Market"
       ],
       "relevance_score": 9,
-      "id": "cba89ffe874d",
+      "id": "02461b99aa72",
       "domain": "IT & AI",
       "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-ai-ml-engineer-at-clearer-4498278594",
-      "published_at": "2026-12-10T11:59:25Z"
-    },
-    {
-      "title": "Xây dựng môi trường thử nghiệm AI Mentor cho SEO trên GitHub",
-      "summary": "Hướng dẫn các nhà phát triển xây dựng một sandbox để kiểm tra và tối ưu hóa SEO thông qua AI mentor. Dự án tập trung vào các chủ đề cốt lõi như ý định tìm kiếm, khả năng thu thập dữ liệu và lập chỉ mục của công cụ tìm kiếm.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "GitHub"
-      ],
-      "relevance_score": 9,
-      "id": "fa1f8e0fb1f8",
-      "domain": "IT & AI",
-      "source_name": "DEV Community: ai",
-      "url": "https://dev.to/ajirichest/building-an-seo-mentor-sandbox-on-github-5-topics-developers-should-track-2gej",
-      "published_at": "2026-12-10T11:50:42Z"
+      "url": "https://vn.linkedin.com/jobs/view/middle-senior-ai-engineer-at-titan-dealer-management-solutions-titan-dms-4443286351",
+      "published_at": "2026-12-12T12:56:45Z"
     }
   ]
 }
