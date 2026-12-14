@@ -1,8 +1,109 @@
 {
-  "updated_at": "2026-12-13T10:44:59Z",
+  "updated_at": "2026-12-14T11:31:16Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Semiconductor, FPGA, AI Agent, Python, API; tiêu điểm là \"Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, Avionics, JobMarket, Viettel, CAD; tiêu điểm là \"Tuyển dụng Kỹ sư trưởng Điện & Điện tử tại Viettel Aerospace\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Kỹ sư trưởng Điện & Điện tử tại Viettel Aerospace",
+      "summary": "Viettel Aerospace Institute - VTX tại Thạch Thất, Hà Nội đang tuyển dụng vị trí Kỹ sư trưởng Điện & Điện tử với mức đãi ngộ hấp dẫn lên đến 6000 USD. Vị trí này yêu cầu chuyên môn cao về thiết kế phần cứng và hệ thống điện tử hàng không.",
+      "category": "job_market",
+      "tags": [
+        "Aerospace",
+        "Avionics",
+        "JobMarket",
+        "Viettel"
+      ],
+      "relevance_score": 10,
+      "id": "41a01a14a852",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/principal-electrical-electronics-engineer-upto-%246000-at-viettel-aerospace-institute-vtx-4494788025",
+      "published_at": "2026-12-14T11:30:49Z"
+    },
+    {
+      "title": "Tuyển Dụng Mechanical Design Leader Tại Viet Dynamic JSC",
+      "summary": "Vị trí tuyển dụng: Trưởng nhóm Giải pháp và Thiết kế (Mechanical Design Leader) tại Viet Dynamic JSC, khu vực Hà Nội. Yêu cầu kỹ năng chuyên sâu về thiết kế cơ khí, CAD, và quản lý dự án. Mức đãi ngộ cạnh tranh theo năng lực ứng viên.",
+      "category": "job_market",
+      "tags": [
+        "CAD",
+        "Mechanical Design",
+        "Job Market",
+        "Hanoi"
+      ],
+      "relevance_score": 10,
+      "id": "4172d90bbcda",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/mechanical-design-leader-tr%C6%B0%E1%BB%9Fng-nh%C3%B3m-gi%E1%BA%A3i-ph%C3%A1p-v%C3%A0-thi%E1%BA%BFt-k%E1%BA%BF-at-viet-dynamic-jsc-4497120733",
+      "published_at": "2026-12-14T11:30:46Z"
+    },
+    {
+      "title": "Tuyển dụng FPGA Design Engineer tại Viettel High Tech",
+      "summary": "Vị trí tuyển dụng FPGA Design Engineer tại Viettel High Tech thuộc khu vực Thủ đô Hà Nội. Công việc tập trung vào nghiên cứu và phát triển hệ thống vi mạch số, đòi hỏi kỹ năng vững chắc về ngôn ngữ mô tả phần cứng Verilog và thiết kế FPGA.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Viettel",
+        "RTL",
+        "Verilog"
+      ],
+      "relevance_score": 10,
+      "id": "d27049ab3127",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/fpga-design-engineer-at-viettel-high-tech-4500937571",
+      "published_at": "2026-12-14T11:30:40Z"
+    },
+    {
+      "title": "Tối ưu hóa quy trình phân phối phần mềm khi kết hợp AI Agent với Jira",
+      "summary": "Dù AI Agent có khả năng tạo mã nguồn chỉ trong vài phút, tốc độ bàn giao sản phẩm thực tế vẫn bị chậm lại do các khâu quy trình. Bài viết phân tích cách tích hợp AI agent vào hệ thống quản lý Jira để tối ưu hóa toàn bộ vòng đời phát triển phần mềm.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "Jira",
+        "Software Delivery",
+        "Automation"
+      ],
+      "relevance_score": 10,
+      "id": "5beb0b93c0e6",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/pranav_bharti/your-ai-agents-are-fast-your-delivery-isnt-lessons-on-making-agentic-software-delivery-work-with-3boi",
+      "published_at": "2026-12-14T11:28:19Z"
+    },
+    {
+      "title": "Các dòng máy bay tiềm năng thay thế huyền thoại Boeing 777-300ER",
+      "summary": "Các hãng hàng không đang đối mặt với bài toán thay thế dòng máy bay thân rộng mang tính biểu tượng Boeing 777-300ER. Nhiều lựa chọn máy bay thế hệ mới với động cơ hiệu suất cao và khí động học tối ưu đang được cân nhắc.",
+      "category": "industry_trend",
+      "tags": [
+        "Boeing",
+        "Jet Engine",
+        "Aerodynamics"
+      ],
+      "relevance_score": 10,
+      "id": "9023adafb517",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/the-aircraft-set-to-replace-iconic-boeing-777-300er",
+      "published_at": "2026-12-14T10:15:17Z"
+    },
+    {
+      "title": "F88 tuyển dụng chương trình IT Freshers 2027 dành cho nhân tài công nghệ",
+      "summary": "F88 khởi động chương trình tuyển dụng IT Freshers 2027 nhằm tìm kiếm và đào tạo các tài năng trẻ ngành công nghệ tại Việt Nam. Đây là cơ hội bước đệm lý tưởng cho các kỹ sư mới ra trường muốn dấn thân vào lĩnh vực fintech.",
+      "category": "job_market",
+      "tags": [
+        "Fresher",
+        "Intern IT",
+        "F88",
+        "Fintech"
+      ],
+      "relevance_score": 10,
+      "id": "25cd7f4f8fc8",
+      "domain": "IT & AI",
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQLVpfRFg3eG9lNGZjejMwVG81YzF1Nk9sYjRWaEJ0UkVUMlpQdnEzN2pEWFJhSXdrR0N5N3J4SldyY1NpMGx0bHN6aGgySFIzVWhlR2NZTF9QbnRrLXZFZWdxb1E3YmxYWExlckpVLVRXUnZaYkV0TkNWTU96UlF0NmQzSVA2OV9PV1BJNnpKRktCVm4yMnRMeTBTU0F2U3FyQW52U2pBYnlCS0RDSnVFak1GTE8?oc=5",
+      "published_at": "2026-12-14T08:46:32Z"
+    },
     {
       "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies",
       "summary": "Vị trí tuyển dụng Kỹ sư Phân tích Tài chính Hệ thống và Phần cứng tại Infineon Technologies, Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu kỹ năng chuyên môn trong ngành vi mạch với mức đãi ngộ cạnh tranh.",
@@ -182,22 +283,6 @@
       "published_at": "2026-12-09T08:31:23Z"
     },
     {
-      "title": "Tuyển dụng Kỹ sư điện – điện tử (UAV) tại Phenikaa-X",
-      "summary": "Vị trí: Kỹ sư điện – điện tử chuyên ngành UAV. Công ty: Phenikaa-X tại khu vực Hà Nội, Việt Nam. Yêu cầu kỹ năng chuyên sâu về hệ thống điện tử hàng không và phương tiện bay không người lái, cung cấp môi trường làm việc công nghệ cao.",
-      "category": "job_market",
-      "tags": [
-        "job_market",
-        "UAV",
-        "Avionics"
-      ],
-      "relevance_score": 10,
-      "id": "0e82a2134070",
-      "domain": "Hàng không",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-%C4%91i%E1%BB%87n-%E2%80%93-%C4%91i%E1%BB%87n-t%E1%BB%AD-uav-at-phenikaa-x-4491910565",
-      "published_at": "2026-12-09T08:31:23Z"
-    },
-    {
       "title": "Tuyển dụng Kỹ sư Thiết kế Cơ khí Robotics tại Autonomous Inc.",
       "summary": "Autonomous Inc. tại Thành phố Hồ Chí Minh, Việt Nam đang tuyển dụng vị trí Mechanical Design Engineer - Robotics. Công việc yêu cầu kỹ năng chuyên môn về thiết kế cơ khí robot, CAD và tích hợp bộ chấp hành (actuator), với mức đãi ngộ cạnh tranh trong lĩnh vực cơ khí.",
       "category": "job_market",
@@ -230,23 +315,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/lead-electrical-engineer-transformer-haiphong-vietnam-at-ge-vernova-4489753426",
       "published_at": "2026-12-09T08:31:17Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech",
-      "summary": "Viettel High Tech tại Hà Nội đang tìm kiếm Kỹ sư chính FPGA để tham gia phát triển các dự án vi mạch chiến lược. Vị trí này đòi hỏi chuyên môn vững chắc về thiết kế FPGA, RTL và ngôn ngữ mô tả phần cứng Verilog. Mức đãi ngộ cạnh tranh cùng cơ hội thăng tiến tốt trong ngành bán dẫn.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Viettel",
-        "RTL",
-        "Verilog"
-      ],
-      "relevance_score": 10,
-      "id": "16a4ea861678",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-ch%C3%ADnh-fpga-fpga-engineer-at-viettel-high-tech-4352126812",
-      "published_at": "2026-12-09T08:31:14Z"
     },
     {
       "title": "Rủi ro nguy hiểm trong trạm biến áp 400 kV (Phần 2)",
@@ -363,23 +431,6 @@
       "published_at": "2026-12-07T05:07:55Z"
     },
     {
-      "title": "Sự cố kẹt cần đẩy giữa chuyến bay buộc FAA ban hành lệnh an toàn thứ hai cho Airbus A220",
-      "summary": "Phi hành đoàn gặp khó khăn với cần đẩy bị kẹt đã làm lộ ra lỗi lắp ráp tiềm ẩn, thúc đẩy các cơ quan quản lý thực hiện biện pháp an toàn khẩn cấp trong toàn ngành hàng không. Sự cố này ảnh hưởng trực tiếp đến quy trình bảo dưỡng MRO và thiết kế hệ thống điều khiển bay.",
-      "category": "industry_trend",
-      "tags": [
-        "Airbus",
-        "Avionics",
-        "MRO",
-        "Aerospace"
-      ],
-      "relevance_score": 10,
-      "id": "948b085286d8",
-      "domain": "Hàng không",
-      "source_name": "Simple Flying",
-      "url": "https://simpleflying.com/mid-flight-throttle-jam-faa-second-airbus-a220-safety-order",
-      "published_at": "2026-12-06T04:09:59Z"
-    },
-    {
       "title": "Giải pháp chế tạo máy bơm tuabin tự làm mát chống quá nhiệt",
       "summary": "Bài viết phân tích thách thức trong quá trình thiết kế máy bơm tuabin tên lửa - một trong những linh kiện cơ khí phức tạp nhất với điều kiện vận hành khắc nghiệt chịu nhiệt độ và áp suất cao. Giải pháp chế tạo tự chế giúp duy trì độ bền và ngăn ngừa hiện tượng tan chảy vật liệu trong quá trình đốt cháy.",
       "category": "tech_innovation",
@@ -431,23 +482,6 @@
       "published_at": "2026-12-05T05:08:43Z"
     },
     {
-      "title": "Kỹ sư thiết kế máy cơ khí tại HCLTech Việt Nam",
-      "summary": "Vị trí Mechanical Machine Design Engineer tại HCLTech Vietnam, khu vực TP.HCM. Vai trò này yêu cầu năng lực thiết kế máy móc công nghiệp, sử dụng thành thạo các công cụ CAD và phân tích kỹ thuật.",
-      "category": "job_market",
-      "tags": [
-        "CAD",
-        "Cơ khí",
-        "HCLTech",
-        "Thiết kế máy"
-      ],
-      "relevance_score": 10,
-      "id": "540e46f5839c",
-      "domain": "Cơ khí",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/mechanical-machine-design-engineer-at-hcltech-vietnam-4497517307",
-      "published_at": "2026-12-05T05:08:43Z"
-    },
-    {
       "title": "Hướng dẫn cơ bản về sơ đồ mạch điều khiển và rơ-le máy biến áp 220kV",
       "summary": "Tài liệu chuyên sâu hướng dẫn kỹ sư điện thiết kế hoàn chỉnh hệ thống điều khiển và bảo vệ rơ-le cho trạm biến áp 220/110/11kV. Bài viết giải thích cách phối hợp các tủ bảo vệ để vận hành an toàn hệ thống lưới điện truyền tải.",
       "category": "tech_innovation",
@@ -463,39 +497,6 @@
       "source_name": "EEP – Electrical Engineering Portal",
       "url": "https://electrical-engineering-portal.com/beginners-guide-220kv-transformer-control-relay-panel-schematics",
       "published_at": "2026-11-30T13:23:55Z"
-    },
-    {
-      "title": "Báo cáo Lương IT & Thị trường tuyển dụng IT Việt Nam 2025-2026 từ ITviec",
-      "summary": "Báo cáo tổng quan về xu hướng tuyển dụng, mức lương và biến động thị trường nhân sự IT tại Việt Nam giai đoạn 2025-2026. Đây là tài liệu tham khảo hữu ích cho lập trình viên Fresher đến Senior trong việc định hướng nghề nghiệp.",
-      "category": "job_market",
-      "tags": [
-        "Job Market",
-        "IT Vietnam",
-        "Salary Report"
-      ],
-      "relevance_score": 10,
-      "id": "ee51bc8ae2e1",
-      "domain": "IT & AI",
-      "source_name": "ITviec / Google News",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9Ealo0TDBvNUVrcnlRXzdlajFZS1JZRWJ2YmFEbVltQy1XLVVuUkJPZGY5RHVoc2lDZ0NvOTRHbWVjUGNJLWo4dmRPZVpTeUVndlV0RTVscy0zM0pfOW85eUEtdmRxTVg2R1VFWHdLM0tTdnZoOHdZbzd5cw?oc=5",
-      "published_at": "2024-12-19T05:00:38Z"
-    },
-    {
-      "title": "Tuyển dụng Middle/Senior AI Engineer tại Titan DMS",
-      "summary": "Công ty Titan Dealer Management Solutions (Titan DMS) đang tuyển dụng vị trí Middle/Senior AI Engineer tại Thành phố Hồ Chí Minh, Việt Nam. Vị trí này tập trung vào các giải pháp trí tuệ nhân tạo và kỹ thuật học máy tiên tiến trong lĩnh vực IT & AI.",
-      "category": "job_market",
-      "tags": [
-        "AI Engineer",
-        "Titan DMS",
-        "Ho Chi Minh City",
-        "Job Market"
-      ],
-      "relevance_score": 9,
-      "id": "02461b99aa72",
-      "domain": "IT & AI",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/middle-senior-ai-engineer-at-titan-dealer-management-solutions-titan-dms-4443286351",
-      "published_at": "2026-12-12T12:56:45Z"
     }
   ]
 }
