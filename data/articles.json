@@ -1,8 +1,41 @@
 {
-  "updated_at": "2026-12-14T11:31:16Z",
+  "updated_at": "2026-12-15T17:35:11Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, Avionics, JobMarket, Viettel, CAD; tiêu điểm là \"Tuyển dụng Kỹ sư trưởng Điện & Điện tử tại Viettel Aerospace\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (18 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh 3D IC, Semiconductor, Design, EDA, eVTOL; tiêu điểm là \"Thiết kế cho tương lai: Phá bỏ rào cản trong công nghệ IC 3D\".",
   "articles": [
+    {
+      "title": "Thiết kế cho tương lai: Phá bỏ rào cản trong công nghệ IC 3D",
+      "summary": "Hội thảo chuyên đề khám phá xu hướng phát triển của thiết kế IC 3D hướng tới mô hình tiếp cận tích hợp cấp hệ thống nhằm tối ưu hóa hiệu năng vi mạch.",
+      "category": "tech_innovation",
+      "tags": [
+        "3D IC",
+        "Semiconductor",
+        "Design",
+        "EDA"
+      ],
+      "relevance_score": 10,
+      "id": "3135f3e50fcb",
+      "domain": "Vi mạch",
+      "source_name": "EE Times",
+      "url": "https://www.eetimes.com/designing-whats-next-breaking-down-silos-for-the-future-of-3d-ic",
+      "published_at": "2026-12-15T14:18:52Z"
+    },
+    {
+      "title": "Joby thực hiện chuyến bay eVTOL đầu tiên giữa các bến ở Dubai",
+      "summary": "Joby Aviation đã thử nghiệm thành công taxi bay chạy điện giữa hai bến hạ cánh eVTOL tại Dubai. Đây là bước đệm quan trọng để triển khai hoạt động vận tải hành khách thương mại bằng phương tiện cất hạ cánh thẳng đứng tại UAE.",
+      "category": "tech_innovation",
+      "tags": [
+        "eVTOL",
+        "Joby",
+        "Aerodynamics"
+      ],
+      "relevance_score": 10,
+      "id": "47fe9e1e8db5",
+      "domain": "Hàng không",
+      "source_name": "Aerospace America",
+      "url": "https://aerospaceamerica.aiaa.org/joby-marks-first-flight-between-dubai-vertiports-as-it-eyes-passenger-operations",
+      "published_at": "2026-12-14T16:52:15Z"
+    },
     {
       "title": "Tuyển dụng Kỹ sư trưởng Điện & Điện tử tại Viettel Aerospace",
       "summary": "Viettel Aerospace Institute - VTX tại Thạch Thất, Hà Nội đang tuyển dụng vị trí Kỹ sư trưởng Điện & Điện tử với mức đãi ngộ hấp dẫn lên đến 6000 USD. Vị trí này yêu cầu chuyên môn cao về thiết kế phần cứng và hệ thống điện tử hàng không.",
@@ -202,23 +235,6 @@
       "published_at": "2026-12-09T18:00:08Z"
     },
     {
-      "title": "Độ chính xác cấp độ nanomet ở tốc độ sản xuất công nghiệp bán dẫn",
-      "summary": "Dev Gulati phân tích các thách thức kỹ thuật trong việc chế tạo thiết bị bán dẫn ngày càng phức tạp. Bài viết tập trung vào các giải pháp tiên tiến như chiplet, bộ nhớ băng thông cao HBM và qua silicon xuyên tâm TSV nhằm duy trì độ chính xác nanomet.",
-      "category": "tech_innovation",
-      "tags": [
-        "TSMC",
-        "Chiplet",
-        "HBM",
-        "TSV"
-      ],
-      "relevance_score": 10,
-      "id": "f1dc179ce440",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/semiconductor-manufacturers/377171-nanometer-precision-at-production-speed",
-      "published_at": "2026-12-09T14:00:32Z"
-    },
-    {
       "title": "Ra mắt sách mới: Maturing Design Systems",
       "summary": "Tác giả Ben Callahan giới thiệu cuốn sách mới mang tên Maturing Design Systems. Cuốn sách cung cấp bộ khung phát triển và duy trì tính ổn định cho Design System dựa trên nhiều năm kinh nghiệm thực chiến.",
       "category": "industry_trend",
@@ -265,22 +281,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/ux-ui-designer-at-agapi-4499312573",
       "published_at": "2026-12-09T08:31:26Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư Phần cứng tại Trung tâm Công nghệ Hàng không Viettel (VATC)",
-      "summary": "Vị trí: Kỹ sư Phần cứng. Công ty: Trung tâm Công nghệ Hàng không Viettel - VATC tại khu vực Hà Nội. Lĩnh vực hàng không yêu cầu chuyên môn về thiết kế và phát triển phần cứng điện tử hàng không, mức đãi ngộ cạnh tranh theo năng lực.",
-      "category": "job_market",
-      "tags": [
-        "job_market",
-        "Avionics",
-        "Aerospace"
-      ],
-      "relevance_score": 10,
-      "id": "77206b70f9ad",
-      "domain": "Hàng không",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/hardware-engineer-at-viettel-aviation-technology-center-vatc-4497293927",
-      "published_at": "2026-12-09T08:31:23Z"
     },
     {
       "title": "Tuyển dụng Kỹ sư Thiết kế Cơ khí Robotics tại Autonomous Inc.",
