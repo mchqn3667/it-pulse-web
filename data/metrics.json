@@ -1,11 +1,11 @@
 {
-  "last_run": "2026-12-15T17:35:11Z",
+  "last_run": "2026-12-16T10:33:33Z",
   "engine": "gemini",
   "model": "gemini/gemini-3.5-flash-lite",
   "raw_collected": 137,
-  "duplicates_removed": 12,
+  "duplicates_removed": 10,
   "saved_articles": 30,
-  "execution_seconds": 37.7,
+  "execution_seconds": 27.77,
   "failed_sources": [
     {
       "url": "https://www.therobotreport.com/feed/",
