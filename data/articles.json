@@ -1,8 +1,92 @@
 {
-  "updated_at": "2026-12-16T10:33:33Z",
+  "updated_at": "2026-12-17T03:53:02Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (18 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh 3D IC, Semiconductor, Design, EDA, PLC; tiêu điểm là \"Thiết kế cho tương lai: Phá bỏ rào cản trong công nghệ IC 3D\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (17 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Robotics, Actuator, JobMarket, FPGA, Viettel; tiêu điểm là \"Tuyển dụng Kỹ sư Cơ khí và Robotics tại Physical Robotics\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Kỹ sư Cơ khí và Robotics tại Physical Robotics",
+      "summary": "Vị trí: Junior/Senior Mechanical Engineer/Robotics làm việc trực tiếp tại Physical Robotics, TP. Hồ Chí Minh. Yêu cầu chuyên môn vững về cơ khí, tích hợp hệ thống robot và cơ cấu truyền động.",
+      "category": "job_market",
+      "tags": [
+        "Robotics",
+        "Actuator",
+        "JobMarket"
+      ],
+      "relevance_score": 10,
+      "id": "fb81abaf4673",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/hcmc-onsite-junior-senior-mechanical-engineer-robotics-at-physical-robotics-4500810223",
+      "published_at": "2026-12-17T03:52:37Z"
+    },
+    {
+      "title": "Kỹ sư chính FPGA tại Viettel High Tech",
+      "summary": "Viettel High Tech tuyển dụng Vị trí Kỹ sư chính FPGA tại khu vực Hà Nội. Công việc đòi hỏi chuyên môn vững chắc về thiết kế vi mạch, FPGA, và phát triển hệ thống nhúng trong lĩnh vực bán dẫn với đãi ngộ cạnh tranh.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Viettel",
+        "job_market",
+        "Semiconductor"
+      ],
+      "relevance_score": 10,
+      "id": "16a4ea861678",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-ch%C3%ADnh-fpga-fpga-engineer-at-viettel-high-tech-4352126812",
+      "published_at": "2026-12-17T03:52:31Z"
+    },
+    {
+      "title": "Tuyển dụng Senior FPGA Designer tại Zhone Technologies",
+      "summary": "Zhone Technologies đang tìm kiếm nhân sự vị trí Senior FPGA Designer làm việc tại Hà Nội. Vị trí này yêu cầu kinh nghiệm chuyên sâu về thiết kế phần cứng vi mạch, RTL và tối ưu hóa hệ thống mạng.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "job_market",
+        "RTL",
+        "Zhone"
+      ],
+      "relevance_score": 10,
+      "id": "9ae8d2a94101",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
+      "published_at": "2026-12-17T03:52:31Z"
+    },
+    {
+      "title": "Tuyển dụng AI Engineer chuyên sâu Agentic AI & LangGraph tại Astek Vietnam",
+      "summary": "Astek Vietnam tuyển dụng vị trí AI Engineer với yêu cầu chuyên môn về Agentic AI và LangGraph tại khu vực Hà Nội. Vị trí này phù hợp với các kỹ sư có năng lực phát triển các hệ thống AI tự trị tiên tiến.",
+      "category": "job_market",
+      "tags": [
+        "AI Engineer",
+        "Agentic AI",
+        "LangGraph",
+        "Astek Vietnam"
+      ],
+      "relevance_score": 10,
+      "id": "82bb5f3a9f77",
+      "domain": "IT & AI",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/ai-engineer-agentic-ai-langgraph-at-astek-vietnam-4500388988",
+      "published_at": "2026-12-17T03:52:28Z"
+    },
+    {
+      "title": "TSMC đầu tư xây dựng nhà máy 22,6 tỷ USD tại Texas",
+      "summary": "TSMC đẩy mạnh chiến lược mở rộng sản xuất chip toàn cầu với siêu nhà máy trị giá 22,6 tỷ USD tại Texas để đáp ứng nhu cầu bùng nổ của trí tuệ nhân tạo. Dự án này củng cố chuỗi cung ứng chất bán dẫn tại Mỹ.",
+      "category": "industry_trend",
+      "tags": [
+        "TSMC",
+        "Fab",
+        "Semiconductor",
+        "AI"
+      ],
+      "relevance_score": 10,
+      "id": "fa5a084e3846",
+      "domain": "Vi mạch",
+      "source_name": "EE Times",
+      "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas",
+      "published_at": "2026-12-16T18:37:46Z"
+    },
     {
       "title": "Thiết kế cho tương lai: Phá bỏ rào cản trong công nghệ IC 3D",
       "summary": "Hội thảo chuyên đề khám phá xu hướng phát triển của thiết kế IC 3D hướng tới mô hình tiếp cận tích hợp cấp hệ thống nhằm tối ưu hóa hiệu năng vi mạch.",
@@ -155,21 +239,6 @@
       "published_at": "2026-12-14T08:46:32Z"
     },
     {
-      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies",
-      "summary": "Vị trí tuyển dụng Kỹ sư Phân tích Tài chính Hệ thống và Phần cứng tại Infineon Technologies, Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu kỹ năng chuyên môn trong ngành vi mạch với mức đãi ngộ cạnh tranh.",
-      "category": "job_market",
-      "tags": [
-        "Semiconductor",
-        "FPGA"
-      ],
-      "relevance_score": 10,
-      "id": "c4dfa360cab0",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/system-fp-a-hardware-engineer-senior-engineer-at-infineon-technologies-4459303122",
-      "published_at": "2026-12-12T12:56:48Z"
-    },
-    {
       "title": "Đo lường thời gian thực tế của AI Agent Runtime",
       "summary": "Bài viết phân tích thực tế về thời gian chạy của AI Agent, vượt ra ngoài các phỏng đoán về độ dài ngữ cảnh hay kích thước mô hình. Bằng cách sử dụng các script Python tự động hóa gọi API, tác giả đo lường chính xác thời gian CPU thực tế tiêu tốn trong các tác vụ lập lịch.",
       "category": "tech_innovation",
@@ -203,19 +272,21 @@
       "published_at": "2026-12-12T12:15:22Z"
     },
     {
-      "title": "Tuyển dụng FPGA Emulation Engineer tại Qualcomm",
-      "summary": "Vị trí tuyển dụng: FPGA Emulation Engineer (Staff/ Senior Staff/ Principal). Công ty: Qualcomm. Khu vực: Ho Chi Minh City Metropolitan Area. Kỹ năng chính yêu cầu liên quan đến thiết kế FPGA và mô phỏng hệ thống vi mạch.",
-      "category": "job_market",
+      "title": "Bí mật tương lai: Vượt qua thiết kế phẳng để đến với trải nghiệm tương tác",
+      "summary": "Khám phá sự tiến hóa của thiết kế giao diện từ skeuomorphism, thiết kế phẳng đến neumorphism, glassmorphism và Liquid Glass. Bài viết giúp kết hợp điểm mạnh của các phong cách để tạo ra giao diện trực quan và dễ tiếp cận hơn.",
+      "category": "industry_trend",
       "tags": [
-        "FPGA",
-        "Semiconductor"
+        "UI/UX",
+        "Motion Design",
+        "Design System",
+        "Trend"
       ],
       "relevance_score": 10,
-      "id": "7d5f3d55de72",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
-      "published_at": "2026-12-11T12:46:19Z"
+      "id": "8cec0d86d6ee",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "Articles on Smashing Magazine — For Web Designers And De",
+      "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences",
+      "published_at": "2026-12-11T08:00:00Z"
     },
     {
       "title": "Tuyển dụng Systems Engineering Expert tại Viettel Aerospace Institute",
@@ -233,23 +304,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/systems-engineering-expert-at-viettel-aerospace-institute-vtx-4495696517",
       "published_at": "2026-12-10T11:59:37Z"
-    },
-    {
-      "title": "Điện toán trong bộ nhớ dựa trên FeFET đạt 1.887 TOPS/W trên quy trình 28nm CMOS",
-      "summary": "Các nhà nghiên cứu từ Technion và GlobalFoundries đã phát triển kiến trúc điện toán trong bộ nhớ không bay hơi sử dụng transistor hiệu ứng trường sắt điện (FeFET). Công nghệ này tính toán trong miền thời gian, mang lại hiệu quả năng lượng vượt trội trên tiến trình 28nm CMOS.",
-      "category": "tech_innovation",
-      "tags": [
-        "FeFET",
-        "CMOS",
-        "Semiconductor",
-        "IMC"
-      ],
-      "relevance_score": 10,
-      "id": "6a7b7d237f0b",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/semiconductor-manufacturers/globalfoundries/376989-fefet-based-time-domain-in-memory-computing-achieves-1887-tops-w-in-28nm-cmos",
-      "published_at": "2026-12-09T18:00:08Z"
     },
     {
       "title": "Ra mắt sách mới: Maturing Design Systems",
@@ -382,21 +436,6 @@
       "published_at": "2026-12-08T08:58:46Z"
     },
     {
-      "title": "Tuyển dụng UI/UX Designer tại Madison Technologies Đà Nẵng",
-      "summary": "Vị trí tuyển dụng: UI/UX Designer. Công ty: Madison Technologies. Khu vực: Đà Nẵng, Việt Nam. Kỹ năng chính: UI/UX, Figma, thiết kế giao diện. Mức đãi ngộ: Cạnh tranh theo năng lực ứng viên.",
-      "category": "job_market",
-      "tags": [
-        "UI/UX",
-        "Figma"
-      ],
-      "relevance_score": 10,
-      "id": "811df5a2c4f8",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-at-madison-technologies-4495119966",
-      "published_at": "2026-12-07T05:08:10Z"
-    },
-    {
       "title": "Tuyển dụng R&D Expert Professional về Điện từ và Ngắn mạch tại Hitachi Energy Bắc Ninh",
       "summary": "Vị trí tuyển dụng R&D Expert Professional – Electromagnetic & Short-Circuit Behavior for DTR Liquid-filled Distribution Transformers tại công ty Hitachi Energy, khu vực Bắc Ninh. Yêu cầu chuyên môn cao về thiết kế máy biến áp phân phối, mô phỏng điện từ và phân tích dòng ngắn mạch. Mức đãi ngộ cạnh tranh theo năng lực.",
       "category": "job_market",
@@ -431,23 +470,6 @@
       "published_at": "2026-12-07T05:08:01Z"
     },
     {
-      "title": "Tuyển dụng Senior AI/LLM Engineer (Python) tại Kake",
-      "summary": "Vị trí tuyển dụng Senior AI/LLM Engineer làm việc Remote cho công ty Kake tại TP. Hồ Chí Minh. Yêu cầu kỹ năng chuyên sâu về Python và LLM, với mức đãi ngộ cạnh tranh trong lĩnh vực IT & AI.",
-      "category": "job_market",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "LLM",
-        "Remote"
-      ],
-      "relevance_score": 10,
-      "id": "b584acbb6aad",
-      "domain": "IT & AI",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-ai-llm-engineer-python-remote-at-kake-4488245942",
-      "published_at": "2026-12-07T05:07:55Z"
-    },
-    {
       "title": "Giải pháp chế tạo máy bơm tuabin tự làm mát chống quá nhiệt",
       "summary": "Bài viết phân tích thách thức trong quá trình thiết kế máy bơm tuabin tên lửa - một trong những linh kiện cơ khí phức tạp nhất với điều kiện vận hành khắc nghiệt chịu nhiệt độ và áp suất cao. Giải pháp chế tạo tự chế giúp duy trì độ bền và ngăn ngừa hiện tượng tan chảy vật liệu trong quá trình đốt cháy.",
       "category": "tech_innovation",
@@ -479,23 +501,6 @@
       "domain": "Cơ khí",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-c%C6%A1-kh%C3%AD-%E2%80%93-thi%E1%BA%BFt-k%E1%BA%BF-robot-mechanical-engineer-at-phenikaa-x-4448031048",
-      "published_at": "2026-12-05T05:08:43Z"
-    },
-    {
-      "title": "Kỹ sư giải pháp cơ khí tại ABB khu vực TP.HCM",
-      "summary": "Vị trí Mechanical Solution Engineer tại xưởng robot ABB thuộc Khu Công nghệ Cao, Quận 9, TP.HCM. Công việc tập trung vào việc phát triển và tích hợp các giải pháp cơ khí và robotics tiên tiến trong môi trường công nghiệp.",
-      "category": "job_market",
-      "tags": [
-        "Robotics",
-        "Cơ khí",
-        "ABB",
-        "TP.HCM"
-      ],
-      "relevance_score": 10,
-      "id": "37dd443bee50",
-      "domain": "Cơ khí",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/mechanical-solution-engineer-robotics-worshop-hi-tech-park-q9-hcm-at-abb-4495830545",
       "published_at": "2026-12-05T05:08:43Z"
     }
   ]
