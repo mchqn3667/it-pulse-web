@@ -1,8 +1,24 @@
 {
-  "updated_at": "2026-12-17T03:53:02Z",
+  "updated_at": "2026-12-18T03:09:29Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (17 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Robotics, Actuator, JobMarket, FPGA, Viettel; tiêu điểm là \"Tuyển dụng Kỹ sư Cơ khí và Robotics tại Physical Robotics\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (16 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Jet Engine, Aerodynamics, Boeing, Robotics, Actuator; tiêu điểm là \"Công nghệ động cơ đặc biệt trên chuyên cơ Air Force One\".",
   "articles": [
+    {
+      "title": "Công nghệ động cơ đặc biệt trên chuyên cơ Air Force One",
+      "summary": "Phân tích độ tin cậy của dòng động cơ phản lực CF6 và những cải tiến từ công nghệ GEnx trên máy bay Boeing. Công nghệ này đảm bảo an toàn tuyệt đối cho tổng thống Mỹ ở độ cao 40.000 feet.",
+      "category": "tech_innovation",
+      "tags": [
+        "Jet Engine",
+        "Aerodynamics",
+        "Boeing"
+      ],
+      "relevance_score": 10,
+      "id": "3da7c7258f37",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/af1-special-engines-technology-keeping-president-safe-40000-feet",
+      "published_at": "2026-12-18T02:45:17Z"
+    },
     {
       "title": "Tuyển dụng Kỹ sư Cơ khí và Robotics tại Physical Robotics",
       "summary": "Vị trí: Junior/Senior Mechanical Engineer/Robotics làm việc trực tiếp tại Physical Robotics, TP. Hồ Chí Minh. Yêu cầu chuyên môn vững về cơ khí, tích hợp hệ thống robot và cơ cấu truyền động.",
@@ -287,23 +303,6 @@
       "source_name": "Articles on Smashing Magazine — For Web Designers And De",
       "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences",
       "published_at": "2026-12-11T08:00:00Z"
-    },
-    {
-      "title": "Tuyển dụng Systems Engineering Expert tại Viettel Aerospace Institute",
-      "summary": "Viện Hàng không Viettel (VTX) tại Thạch Thất, Hà Nội đang tuyển dụng vị trí Chuyên gia Kỹ thuật Hệ thống (Systems Engineering Expert) trong lĩnh vực hàng không. Yêu cầu kỹ năng chuyên sâu về kỹ thuật hệ thống hàng không vũ trụ với chế độ đãi ngộ cạnh tranh.",
-      "category": "job_market",
-      "tags": [
-        "Aerospace",
-        "JobMarket",
-        "SystemsEngineering",
-        "Viettel"
-      ],
-      "relevance_score": 10,
-      "id": "ca0028c564d9",
-      "domain": "Hàng không",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/systems-engineering-expert-at-viettel-aerospace-institute-vtx-4495696517",
-      "published_at": "2026-12-10T11:59:37Z"
     },
     {
       "title": "Ra mắt sách mới: Maturing Design Systems",
