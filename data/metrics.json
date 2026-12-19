@@ -1,15 +1,15 @@
 {
-  "last_run": "2026-12-18T03:09:29Z",
+  "last_run": "2026-12-19T03:02:49Z",
   "engine": "gemini",
   "model": "gemini/gemini-3.5-flash-lite",
   "raw_collected": 137,
-  "duplicates_removed": 12,
+  "duplicates_removed": 13,
   "saved_articles": 30,
-  "execution_seconds": 38.19,
+  "execution_seconds": 42.17,
   "failed_sources": [
     {
-      "url": "https://www.therobotreport.com/feed/",
-      "error": "403 Client Error: Forbidden for url: https://www.therobotreport.com/feed/"
+      "url": "https://hnrss.org/frontpage?points=100",
+      "error": "HTTPSConnectionPool(host='hnrss.org', port=443): Max retries exceeded with url: /frontpage?points=100 (Caused by ConnectTimeoutError(<HTTPSC"
     },
     {
       "url": "https://www.itsnicethat.com/rss",

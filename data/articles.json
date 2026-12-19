@@ -1,8 +1,74 @@
 {
-  "updated_at": "2026-12-18T03:09:29Z",
+  "updated_at": "2026-12-19T03:02:49Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (16 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Jet Engine, Aerodynamics, Boeing, Robotics, Actuator; tiêu điểm là \"Công nghệ động cơ đặc biệt trên chuyên cơ Air Force One\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (16 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh job_market, Smart Grid, PLC, SCADA, Embedded; tiêu điểm là \"Tuyển dụng Electrical Design Engineer tại Hitachi Energy\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Electrical Design Engineer tại Hitachi Energy",
+      "summary": "Vị trí tuyển dụng: Electrical Design Engineer. Công ty: Hitachi Energy. Khu vực: Thành Phố Bắc Ninh, Việt Nam. Kỹ năng chính yêu cầu bao gồm thiết kế hệ thống điện, Power Electronics và tiêu chuẩn công nghiệp. Mức đãi ngộ cạnh tranh theo năng lực ứng viên.",
+      "category": "job_market",
+      "tags": [
+        "job_market",
+        "Smart Grid",
+        "PLC"
+      ],
+      "relevance_score": 10,
+      "id": "6ff1f7f0f993",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/electrical-design-engineer-at-hitachi-energy-4503980552",
+      "published_at": "2026-12-19T03:02:21Z"
+    },
+    {
+      "title": "Tuyển dụng Electrical Engineer tại Aurecon",
+      "summary": "Vị trí tuyển dụng: Electrical Engineer. Công ty: Aurecon. Khu vực: Việt Nam. Kỹ năng chính bao gồm thiết kế hệ thống điện hạ thế và cao thế, SCADA, và quản lý dự án kỹ thuật. Mức đãi ngộ hấp dẫn với các phúc lợi toàn diện cho kỹ sư giàu kinh nghiệm.",
+      "category": "job_market",
+      "tags": [
+        "job_market",
+        "SCADA",
+        "Embedded"
+      ],
+      "relevance_score": 10,
+      "id": "29aa5c2f9088",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/electrical-engineer-at-aurecon-4492780718",
+      "published_at": "2026-12-19T03:02:21Z"
+    },
+    {
+      "title": "Tuyển dụng kỹ sư FPGA Emulation tại Qualcomm khu vực TP. Hồ Chí Minh",
+      "summary": "Qualcomm đang tuyển dụng vị trí FPGA Emulation Engineer các cấp bậc Staff, Senior Staff và Principal tại khu vực Thành phố Hồ Chí Minh. Yêu cầu chuyên môn sâu về vi mạch, kỹ năng mô phỏng phần cứng và thiết kế FPGA tiên tiến với mức đãi ngộ cạnh tranh.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Qualcomm",
+        "RTL",
+        "Verilog"
+      ],
+      "relevance_score": 10,
+      "id": "7d5f3d55de72",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
+      "published_at": "2026-12-19T03:02:18Z"
+    },
+    {
+      "title": "Công nghệ A14 của TSMC tại IEDM 2026: SRAM nhỏ hơn và tích hợp 3D tinh vi hơn",
+      "summary": "TSMC công bố chi tiết về nền tảng CMOS 1.4 nm cho máy tính hiệu năng cao và bộ tăng tốc AI. Công nghệ sử dụng bóng bán dẫn nanosheet thế hệ thứ hai và chuẩn NanoFlex Pro giúp tối ưu hóa diện tích vi mạch.",
+      "category": "tech_innovation",
+      "tags": [
+        "TSMC",
+        "Semiconductor",
+        "ASIC",
+        "EDA"
+      ],
+      "relevance_score": 10,
+      "id": "648fbd208763",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/377503-tsmcs-a14-at-iedm-2026-smaller-sram-and-finer-pitch-3d-integration",
+      "published_at": "2026-12-18T14:00:32Z"
+    },
     {
       "title": "Công nghệ động cơ đặc biệt trên chuyên cơ Air Force One",
       "summary": "Phân tích độ tin cậy của dòng động cơ phản lực CF6 và những cải tiến từ công nghệ GEnx trên máy bay Boeing. Công nghệ này đảm bảo an toàn tuyệt đối cho tổng thống Mỹ ở độ cao 40.000 feet.",
@@ -104,23 +170,6 @@
       "published_at": "2026-12-16T18:37:46Z"
     },
     {
-      "title": "Thiết kế cho tương lai: Phá bỏ rào cản trong công nghệ IC 3D",
-      "summary": "Hội thảo chuyên đề khám phá xu hướng phát triển của thiết kế IC 3D hướng tới mô hình tiếp cận tích hợp cấp hệ thống nhằm tối ưu hóa hiệu năng vi mạch.",
-      "category": "tech_innovation",
-      "tags": [
-        "3D IC",
-        "Semiconductor",
-        "Design",
-        "EDA"
-      ],
-      "relevance_score": 10,
-      "id": "3135f3e50fcb",
-      "domain": "Vi mạch",
-      "source_name": "EE Times",
-      "url": "https://www.eetimes.com/designing-whats-next-breaking-down-silos-for-the-future-of-3d-ic",
-      "published_at": "2026-12-15T14:18:52Z"
-    },
-    {
       "title": "Hướng dẫn sơ đồ tủ điều khiển và rơ le máy biến áp 220kV",
       "summary": "Bài viết đi sâu vào hệ thống bảo vệ, cách các bảng điều khiển phát hiện sự cố điện và cơ khí để ngắt an toàn máy biến áp 100MVA sử dụng sáu rơ le bảo vệ số.",
       "category": "tech_innovation",
@@ -186,23 +235,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/mechanical-design-leader-tr%C6%B0%E1%BB%9Fng-nh%C3%B3m-gi%E1%BA%A3i-ph%C3%A1p-v%C3%A0-thi%E1%BA%BFt-k%E1%BA%BF-at-viet-dynamic-jsc-4497120733",
       "published_at": "2026-12-14T11:30:46Z"
-    },
-    {
-      "title": "Tuyển dụng FPGA Design Engineer tại Viettel High Tech",
-      "summary": "Vị trí tuyển dụng FPGA Design Engineer tại Viettel High Tech thuộc khu vực Thủ đô Hà Nội. Công việc tập trung vào nghiên cứu và phát triển hệ thống vi mạch số, đòi hỏi kỹ năng vững chắc về ngôn ngữ mô tả phần cứng Verilog và thiết kế FPGA.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Viettel",
-        "RTL",
-        "Verilog"
-      ],
-      "relevance_score": 10,
-      "id": "d27049ab3127",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/fpga-design-engineer-at-viettel-high-tech-4500937571",
-      "published_at": "2026-12-14T11:30:40Z"
     },
     {
       "title": "Tối ưu hóa quy trình phân phối phần mềm khi kết hợp AI Agent với Jira",
@@ -433,40 +465,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/principal-software-engineer-agentic-ai-at-l4-studio-software-development-company-4498068997",
       "published_at": "2026-12-08T08:58:46Z"
-    },
-    {
-      "title": "Tuyển dụng R&D Expert Professional về Điện từ và Ngắn mạch tại Hitachi Energy Bắc Ninh",
-      "summary": "Vị trí tuyển dụng R&D Expert Professional – Electromagnetic & Short-Circuit Behavior for DTR Liquid-filled Distribution Transformers tại công ty Hitachi Energy, khu vực Bắc Ninh. Yêu cầu chuyên môn cao về thiết kế máy biến áp phân phối, mô phỏng điện từ và phân tích dòng ngắn mạch. Mức đãi ngộ cạnh tranh theo năng lực.",
-      "category": "job_market",
-      "tags": [
-        "Hitachi Energy",
-        "Biến áp phân phối",
-        "Điện từ",
-        "R&D"
-      ],
-      "relevance_score": 10,
-      "id": "e291a2867b4c",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
-      "published_at": "2026-12-07T05:08:01Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư chuyên ngành Truyền tải điện cao thế và Cáp ngầm tại Fichtner Hà Nội",
-      "summary": "Vị trí tuyển dụng Specialist Engineer for High-Voltage Power Transmission and Cable Systems (m/f/x) tại công ty Fichtner, khu vực Hà Nội. Yêu cầu chuyên môn sâu về hệ thống truyền tải điện cao thế, cáp ngầm và thiết kế lưới điện. Mức đãi ngộ hấp dẫn cho kỹ sư giàu kinh nghiệm.",
-      "category": "job_market",
-      "tags": [
-        "Fichtner",
-        "Truyền tải điện",
-        "Cáp ngầm",
-        "Cao thế"
-      ],
-      "relevance_score": 10,
-      "id": "2a6a760bd3c5",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/specialist-engineer-for-high-voltage-power-transmission-and-cable-systems-m-f-x-at-fichtner-4342131042",
-      "published_at": "2026-12-07T05:08:01Z"
     },
     {
       "title": "Giải pháp chế tạo máy bơm tuabin tự làm mát chống quá nhiệt",
