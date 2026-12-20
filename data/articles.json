@@ -1,8 +1,90 @@
 {
-  "updated_at": "2026-12-19T03:02:49Z",
+  "updated_at": "2026-12-20T02:48:07Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (16 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh job_market, Smart Grid, PLC, SCADA, Embedded; tiêu điểm là \"Tuyển dụng Electrical Design Engineer tại Hitachi Energy\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh UI/UX, Job Market, User Experience, Design System, CAD; tiêu điểm là \"Tuyển dụng User Experience Designer tại Astek Vietnam TP. Hồ Chí Minh\".",
   "articles": [
+    {
+      "title": "Tuyển dụng User Experience Designer tại Astek Vietnam TP. Hồ Chí Minh",
+      "summary": "Vị trí tuyển dụng User Experience Designer tại Astek Vietnam ở Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu chuyên sâu về nghiên cứu người dùng, luồng trải nghiệm và thiết kế hệ thống tương tác.",
+      "category": "job_market",
+      "tags": [
+        "UI/UX",
+        "Job Market",
+        "User Experience",
+        "Design System"
+      ],
+      "relevance_score": 10,
+      "id": "3558b6e168a2",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/user-experience-designer-at-astek-vietnam-4347638670",
+      "published_at": "2026-12-20T02:47:43Z"
+    },
+    {
+      "title": "Tuyển dụng Mechanical Machine Design Engineer tại HCLTech Việt Nam",
+      "summary": "Vị trí Mechanical Machine Design Engineer tại HCLTech Việt Nam, TP.HCM. Yêu cầu kỹ năng thiết kế máy, sử dụng thành thạo CAD và FEA. Mức đãi ngộ hấp dẫn.",
+      "category": "job_market",
+      "tags": [
+        "CAD",
+        "FEA",
+        "Mechanical Design"
+      ],
+      "relevance_score": 10,
+      "id": "540e46f5839c",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/mechanical-machine-design-engineer-at-hcltech-vietnam-4497517307",
+      "published_at": "2026-12-20T02:47:37Z"
+    },
+    {
+      "title": "Tuyển dụng Mechanical Design Leader tại Viet Dynamic",
+      "summary": "Vị trí Trưởng nhóm Thiết kế Cơ khí tại Viet Dynamic JSC, TP.HCM. Yêu cầu kỹ năng lãnh đạo dự án, thiết kế máy và thành thạo CAD/FEA. Mức lương thỏa thuận theo năng lực.",
+      "category": "job_market",
+      "tags": [
+        "CAD",
+        "FEA",
+        "Leadership"
+      ],
+      "relevance_score": 10,
+      "id": "2b97e8ec65d2",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/mechanical-design-leader-tr%C6%B0%E1%BB%9Fng-nh%C3%B3m-gi%E1%BA%A3i-ph%C3%A1p-v%C3%A0-thi%E1%BA%BFt-k%E1%BA%BF-at-viet-dynamic-jsc-4503355477",
+      "published_at": "2026-12-20T02:47:37Z"
+    },
+    {
+      "title": "Tuyển dụng R&D Expert Professional tại Hitachi Energy Bắc Ninh",
+      "summary": "Vị trí tuyển dụng Chuyên gia R&D về hành vi điện từ và ngắn mạch cho máy biến áp phân phối ngâm dầu DTR tại Hitachi Energy, khu vực Bắc Ninh, Việt Nam. Yêu cầu chuyên môn cao về thiết kế máy biến áp lực và kỹ năng mô phỏng điện từ nâng cao.",
+      "category": "job_market",
+      "tags": [
+        "PLC",
+        "SCADA",
+        "Transformer",
+        "Hitachi Energy"
+      ],
+      "relevance_score": 10,
+      "id": "e291a2867b4c",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
+      "published_at": "2026-12-20T02:47:34Z"
+    },
+    {
+      "title": "Tuyển dụng kỹ sư thiết kế FPGA tại Viettel High Tech",
+      "summary": "Viettel High Tech đang tuyển dụng vị trí FPGA Design Engineer tại khu vực Hà Nội. Công việc tập trung vào lĩnh vực vi mạch với yêu cầu kỹ năng chuyên môn vững chắc về ngôn ngữ mô tả phần cứng và quy trình thiết kế số.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "RTL",
+        "Verilog"
+      ],
+      "relevance_score": 10,
+      "id": "d27049ab3127",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/fpga-design-engineer-at-viettel-high-tech-4500937571",
+      "published_at": "2026-12-20T02:47:31Z"
+    },
     {
       "title": "Tuyển dụng Electrical Design Engineer tại Hitachi Energy",
       "summary": "Vị trí tuyển dụng: Electrical Design Engineer. Công ty: Hitachi Energy. Khu vực: Thành Phố Bắc Ninh, Việt Nam. Kỹ năng chính yêu cầu bao gồm thiết kế hệ thống điện, Power Electronics và tiêu chuẩn công nghiệp. Mức đãi ngộ cạnh tranh theo năng lực ứng viên.",
@@ -151,23 +233,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/ai-engineer-agentic-ai-langgraph-at-astek-vietnam-4500388988",
       "published_at": "2026-12-17T03:52:28Z"
-    },
-    {
-      "title": "TSMC đầu tư xây dựng nhà máy 22,6 tỷ USD tại Texas",
-      "summary": "TSMC đẩy mạnh chiến lược mở rộng sản xuất chip toàn cầu với siêu nhà máy trị giá 22,6 tỷ USD tại Texas để đáp ứng nhu cầu bùng nổ của trí tuệ nhân tạo. Dự án này củng cố chuỗi cung ứng chất bán dẫn tại Mỹ.",
-      "category": "industry_trend",
-      "tags": [
-        "TSMC",
-        "Fab",
-        "Semiconductor",
-        "AI"
-      ],
-      "relevance_score": 10,
-      "id": "fa5a084e3846",
-      "domain": "Vi mạch",
-      "source_name": "EE Times",
-      "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas",
-      "published_at": "2026-12-16T18:37:46Z"
     },
     {
       "title": "Hướng dẫn sơ đồ tủ điều khiển và rơ le máy biến áp 220kV",
@@ -419,38 +484,6 @@
       "published_at": "2026-12-09T08:31:17Z"
     },
     {
-      "title": "Rủi ro nguy hiểm trong trạm biến áp 400 kV (Phần 2)",
-      "summary": "Phân tích các mối đe dọa chí mạng trong trạm biến áp 400 kV xuất phát từ các thiết bị tĩnh như máy biến dòng điện cách điện dầu-giấy và máy biến áp tự ngẫu công suất lớn. Bài viết nhấn mạnh sự nguy hiểm của hiện tượng đánh thủng điện môi tiến triển.",
-      "category": "industry_trend",
-      "tags": [
-        "Substation",
-        "Power Electronics",
-        "An toàn điện"
-      ],
-      "relevance_score": 10,
-      "id": "a86f5169d966",
-      "domain": "Điện",
-      "source_name": "EEP – Electrical Engineering Portal",
-      "url": "https://electrical-engineering-portal.com/greatest-danger-operating-400-kv-power-substation-part-2",
-      "published_at": "2026-12-08T11:43:08Z"
-    },
-    {
-      "title": "Tối ưu hóa tài liệu Design System cho Trí tuệ Nhân tạo AI",
-      "summary": "Nghiên cứu của Luke Murphy chỉ ra cách các trợ lý AI đọc hiểu tài liệu Design System của bạn. Bài viết đề xuất những thay đổi cần thiết trên trang tài liệu để tương thích tốt hơn với các AI agents.",
-      "category": "tech_innovation",
-      "tags": [
-        "Design System",
-        "AI",
-        "Tech"
-      ],
-      "relevance_score": 10,
-      "id": "7549c7f0c33f",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "Articles on Smashing Magazine — For Web Designers And De",
-      "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready",
-      "published_at": "2026-12-08T10:00:00Z"
-    },
-    {
       "title": "Tuyển dụng Principal Software Engineer (Agentic AI) tại L4 Studio",
       "summary": "Vị trí tuyển dụng: Principal Software Engineer (Agentic AI). Công ty: L4 Studio tại Phường Ngọc Hà, Hà Nội, Việt Nam. Kỹ năng chính yêu cầu chuyên sâu về AI Agent và kiến trúc phần mềm cao cấp, mức đãi ngộ cạnh tranh cho nhân sự cấp cao.",
       "category": "job_market",
@@ -465,40 +498,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/principal-software-engineer-agentic-ai-at-l4-studio-software-development-company-4498068997",
       "published_at": "2026-12-08T08:58:46Z"
-    },
-    {
-      "title": "Giải pháp chế tạo máy bơm tuabin tự làm mát chống quá nhiệt",
-      "summary": "Bài viết phân tích thách thức trong quá trình thiết kế máy bơm tuabin tên lửa - một trong những linh kiện cơ khí phức tạp nhất với điều kiện vận hành khắc nghiệt chịu nhiệt độ và áp suất cao. Giải pháp chế tạo tự chế giúp duy trì độ bền và ngăn ngừa hiện tượng tan chảy vật liệu trong quá trình đốt cháy.",
-      "category": "tech_innovation",
-      "tags": [
-        "Cơ khí",
-        "Nhiệt động lực học",
-        "Chế tạo",
-        "Vật liệu"
-      ],
-      "relevance_score": 10,
-      "id": "2aebaf07fc0b",
-      "domain": "Cơ khí",
-      "source_name": "Blog – Hackaday",
-      "url": "https://hackaday.com/2026/12/05/homemade-turbopump-keeps-itself-from-melting",
-      "published_at": "2026-12-05T21:00:00Z"
-    },
-    {
-      "title": "Kỹ sư cơ khí thiết kế robot tại Phenikaa-X",
-      "summary": "Vị trí tuyển dụng Kỹ sư cơ khí – Thiết kế Robot làm việc tại Phenikaa-X, khu vực Hà Nội. Công việc đòi hỏi kỹ năng chuyên môn về cơ khí và thiết kế robot, đóng góp vào sự phát triển của công nghệ tự động hóa trong nước.",
-      "category": "job_market",
-      "tags": [
-        "Robotics",
-        "Cơ khí",
-        "Tuyển dụng",
-        "CAD"
-      ],
-      "relevance_score": 10,
-      "id": "e762bce61e1c",
-      "domain": "Cơ khí",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-c%C6%A1-kh%C3%AD-%E2%80%93-thi%E1%BA%BFt-k%E1%BA%BF-robot-mechanical-engineer-at-phenikaa-x-4448031048",
-      "published_at": "2026-12-05T05:08:43Z"
     }
   ]
 }
