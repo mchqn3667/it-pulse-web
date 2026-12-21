@@ -1,8 +1,40 @@
 {
-  "updated_at": "2026-12-20T02:48:07Z",
+  "updated_at": "2026-12-21T03:04:35Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh UI/UX, Job Market, User Experience, Design System, CAD; tiêu điểm là \"Tuyển dụng User Experience Designer tại Astek Vietnam TP. Hồ Chí Minh\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, JobMarket, Viettel, Semiconductor, 3D Integration; tiêu điểm là \"Tuyển dụng Chuyên gia Kỹ thuật Hệ thống tại Viện Hàng không Vũ trụ Viettel\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Chuyên gia Kỹ thuật Hệ thống tại Viện Hàng không Vũ trụ Viettel",
+      "summary": "Vị trí: Systems Engineering Expert. Công ty: Viettel Aerospace Institute - VTX. Khu vực: Thạch Thất, Hà Nội, Việt Nam. Kỹ năng chính: Kỹ thuật hệ thống hàng không vũ trụ (Aerospace). Mức đãi ngộ cao, chế độ đãi ngộ tốt.",
+      "category": "job_market",
+      "tags": [
+        "Aerospace",
+        "JobMarket",
+        "Viettel"
+      ],
+      "relevance_score": 10,
+      "id": "ca0028c564d9",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/systems-engineering-expert-at-viettel-aerospace-institute-vtx-4495696517",
+      "published_at": "2026-12-21T03:04:05Z"
+    },
+    {
+      "title": "Bonding lai: Vượt xa mật độ kết nối nội bộ",
+      "summary": "Công nghệ bonding lai đang nổi lên như giải pháp cốt lõi cho tích hợp bán dẫn 3D và gia tốc AI. Thay thế kết nối hàn truyền thống bằng đồng nguyên chất giúp tối ưu hóa hiệu năng vi mạch.",
+      "category": "tech_innovation",
+      "tags": [
+        "Semiconductor",
+        "3D Integration",
+        "AI Accelerators"
+      ],
+      "relevance_score": 10,
+      "id": "7acf7b9b7ff0",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/3dic/377564-hybrid-bonding-beyond-interconnect-density",
+      "published_at": "2026-12-20T16:00:31Z"
+    },
     {
       "title": "Tuyển dụng User Experience Designer tại Astek Vietnam TP. Hồ Chí Minh",
       "summary": "Vị trí tuyển dụng User Experience Designer tại Astek Vietnam ở Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu chuyên sâu về nghiên cứu người dùng, luồng trải nghiệm và thiết kế hệ thống tương tác.",
@@ -201,23 +233,6 @@
       "published_at": "2026-12-17T03:52:31Z"
     },
     {
-      "title": "Tuyển dụng Senior FPGA Designer tại Zhone Technologies",
-      "summary": "Zhone Technologies đang tìm kiếm nhân sự vị trí Senior FPGA Designer làm việc tại Hà Nội. Vị trí này yêu cầu kinh nghiệm chuyên sâu về thiết kế phần cứng vi mạch, RTL và tối ưu hóa hệ thống mạng.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "job_market",
-        "RTL",
-        "Zhone"
-      ],
-      "relevance_score": 10,
-      "id": "9ae8d2a94101",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
-      "published_at": "2026-12-17T03:52:31Z"
-    },
-    {
       "title": "Tuyển dụng AI Engineer chuyên sâu Agentic AI & LangGraph tại Astek Vietnam",
       "summary": "Astek Vietnam tuyển dụng vị trí AI Engineer với yêu cầu chuyên môn về Agentic AI và LangGraph tại khu vực Hà Nội. Vị trí này phù hợp với các kỹ sư có năng lực phát triển các hệ thống AI tự trị tiên tiến.",
       "category": "job_market",
@@ -367,22 +382,6 @@
       "source_name": "DEV Community: ai",
       "url": "https://dev.to/enjoy_kumawat/if-you-think-an-agents-runtime-is-mostly-the-model-thinking-time-the-actual-run-oea",
       "published_at": "2026-12-12T12:51:12Z"
-    },
-    {
-      "title": "Máy bay Boeing 737 của American Airlines hạ cánh khẩn cấp do lỗi động cơ",
-      "summary": "Một chiếc Boeing 737 đã gặp sự cố động cơ phải hoạt động ở mức lực đẩy cao không kiểm soát, buộc phi hành đoàn phải tuyên bố tình trạng khẩn cấp. Sự cố này nhấn mạnh tầm quan trọng của việc kiểm tra hệ thống động cơ phản lực và bảo dưỡng định kỳ.",
-      "category": "tech_innovation",
-      "tags": [
-        "Boeing",
-        "Jet Engine",
-        "Avionics"
-      ],
-      "relevance_score": 10,
-      "id": "6986d6ecc16a",
-      "domain": "Hàng không",
-      "source_name": "Simple Flying",
-      "url": "https://simpleflying.com/american-airlines-boeing-737-runaway-engine-overspeed-emergency",
-      "published_at": "2026-12-12T12:15:22Z"
     },
     {
       "title": "Bí mật tương lai: Vượt qua thiết kế phẳng để đến với trải nghiệm tương tác",
