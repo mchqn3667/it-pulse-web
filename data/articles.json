@@ -1,8 +1,59 @@
 {
-  "updated_at": "2026-12-21T03:04:35Z",
+  "updated_at": "2026-12-22T04:50:15Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, JobMarket, Viettel, Semiconductor, 3D Integration; tiêu điểm là \"Tuyển dụng Chuyên gia Kỹ thuật Hệ thống tại Viện Hàng không Vũ trụ Viettel\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Robotics, Mechanical Engineer, Phenikaa-X, CAD, ABB; tiêu điểm là \"Kỹ sư cơ khí – Thiết kế Robot tại Phenikaa-X\".",
   "articles": [
+    {
+      "title": "Kỹ sư cơ khí – Thiết kế Robot tại Phenikaa-X",
+      "summary": "Vị trí tuyển dụng Kỹ sư cơ khí – Thiết kế Robot tại công ty Phenikaa-X ở khu vực Hà Nội, Việt Nam. Công việc đòi hỏi các kỹ năng chuyên môn về thiết kế cơ khí và robotics, phục vụ cho việc phát triển các giải pháp robot tự hành tiên tiến.",
+      "category": "job_market",
+      "tags": [
+        "Robotics",
+        "Mechanical Engineer",
+        "Phenikaa-X",
+        "CAD"
+      ],
+      "relevance_score": 10,
+      "id": "e762bce61e1c",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-c%C6%A1-kh%C3%AD-%E2%80%93-thi%E1%BA%BFt-k%E1%BA%BF-robot-mechanical-engineer-at-phenikaa-x-4448031048",
+      "published_at": "2026-12-22T04:49:46Z"
+    },
+    {
+      "title": "Mechanical Solution Engineer tại ABB Khu công nghệ cao Q9",
+      "summary": "Vị trí Mechanical Solution Engineer làm việc tại xưởng Robotics thuộc ABB tại Khu công nghệ cao Quận 9, TP.HCM. Công việc yêu cầu kỹ năng kỹ thuật cao về giải pháp cơ khí và tích hợp hệ thống robot tự động hóa trong môi trường công nghiệp hiện đại.",
+      "category": "job_market",
+      "tags": [
+        "Robotics",
+        "ABB",
+        "CNC",
+        "Actuator"
+      ],
+      "relevance_score": 10,
+      "id": "37dd443bee50",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/mechanical-solution-engineer-robotics-worshop-hi-tech-park-q9-hcm-at-abb-4495830545",
+      "published_at": "2026-12-22T04:49:46Z"
+    },
+    {
+      "title": "Kỹ sư thiết kế và lắp ráp cơ khí tại SUN AUTOMATION",
+      "summary": "Vị trí tuyển dụng Kỹ sư Thiết kế & Lắp ráp Cơ khí tại SUN AUTOMATION CO.,LTD tọa lạc tại Phường Đông Hưng Thuận, TP.HCM. Vị trí này đòi hỏi kỹ năng sử dụng CAD, lắp ráp hệ thống cơ khí và am hiểu quy trình sản xuất tự động hóa.",
+      "category": "job_market",
+      "tags": [
+        "CAD",
+        "Mechanical Engineer",
+        "Automation",
+        "CNC"
+      ],
+      "relevance_score": 10,
+      "id": "06d12d9492b3",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-thi%E1%BA%BFt-k%E1%BA%BF-l%E1%BA%AFp-r%C3%A1p-c%C6%A1-kh%C3%AD-at-sun-automation-co-ltd-4503620933",
+      "published_at": "2026-12-22T04:49:46Z"
+    },
     {
       "title": "Tuyển dụng Chuyên gia Kỹ thuật Hệ thống tại Viện Hàng không Vũ trụ Viettel",
       "summary": "Vị trí: Systems Engineering Expert. Công ty: Viettel Aerospace Institute - VTX. Khu vực: Thạch Thất, Hà Nội, Việt Nam. Kỹ năng chính: Kỹ thuật hệ thống hàng không vũ trụ (Aerospace). Mức đãi ngộ cao, chế độ đãi ngộ tốt.",
@@ -200,20 +251,20 @@
       "published_at": "2026-12-18T02:45:17Z"
     },
     {
-      "title": "Tuyển dụng Kỹ sư Cơ khí và Robotics tại Physical Robotics",
-      "summary": "Vị trí: Junior/Senior Mechanical Engineer/Robotics làm việc trực tiếp tại Physical Robotics, TP. Hồ Chí Minh. Yêu cầu chuyên môn vững về cơ khí, tích hợp hệ thống robot và cơ cấu truyền động.",
-      "category": "job_market",
+      "title": "Moog cung cấp hệ thống đẩy tầng hành trình cho sứ mệnh khám phá Sao Hỏa SkyFall của NASA",
+      "summary": "Moog Inc. đã được Phòng thí nghiệm Sức đẩy Phản lực JPL của NASA lựa chọn để cung cấp hệ thống điều khiển phản ứng RCS cho sứ mệnh SkyFall. Hợp đồng này khẳng định năng lực chế tạo hệ thống đẩy và động cơ phản lực đỉnh cao của hãng.",
+      "category": "tech_innovation",
       "tags": [
-        "Robotics",
-        "Actuator",
-        "JobMarket"
+        "Propulsion",
+        "Aerospace",
+        "Jet Engine"
       ],
       "relevance_score": 10,
-      "id": "fb81abaf4673",
-      "domain": "Cơ khí",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/hcmc-onsite-junior-senior-mechanical-engineer-robotics-at-physical-robotics-4500810223",
-      "published_at": "2026-12-17T03:52:37Z"
+      "id": "2820ac7f7978",
+      "domain": "Hàng không",
+      "source_name": "SpaceNews",
+      "url": "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission",
+      "published_at": "2026-12-17T15:52:56Z"
     },
     {
       "title": "Kỹ sư chính FPGA tại Viettel High Tech",
@@ -300,23 +351,6 @@
       "published_at": "2026-12-14T11:30:49Z"
     },
     {
-      "title": "Tuyển Dụng Mechanical Design Leader Tại Viet Dynamic JSC",
-      "summary": "Vị trí tuyển dụng: Trưởng nhóm Giải pháp và Thiết kế (Mechanical Design Leader) tại Viet Dynamic JSC, khu vực Hà Nội. Yêu cầu kỹ năng chuyên sâu về thiết kế cơ khí, CAD, và quản lý dự án. Mức đãi ngộ cạnh tranh theo năng lực ứng viên.",
-      "category": "job_market",
-      "tags": [
-        "CAD",
-        "Mechanical Design",
-        "Job Market",
-        "Hanoi"
-      ],
-      "relevance_score": 10,
-      "id": "4172d90bbcda",
-      "domain": "Cơ khí",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/mechanical-design-leader-tr%C6%B0%E1%BB%9Fng-nh%C3%B3m-gi%E1%BA%A3i-ph%C3%A1p-v%C3%A0-thi%E1%BA%BFt-k%E1%BA%BF-at-viet-dynamic-jsc-4497120733",
-      "published_at": "2026-12-14T11:30:46Z"
-    },
-    {
       "title": "Tối ưu hóa quy trình phân phối phần mềm khi kết hợp AI Agent với Jira",
       "summary": "Dù AI Agent có khả năng tạo mã nguồn chỉ trong vài phút, tốc độ bàn giao sản phẩm thực tế vẫn bị chậm lại do các khâu quy trình. Bài viết phân tích cách tích hợp AI agent vào hệ thống quản lý Jira để tối ưu hóa toàn bộ vòng đời phát triển phần mềm.",
       "category": "tech_innovation",
@@ -332,22 +366,6 @@
       "source_name": "DEV Community: ai",
       "url": "https://dev.to/pranav_bharti/your-ai-agents-are-fast-your-delivery-isnt-lessons-on-making-agentic-software-delivery-work-with-3boi",
       "published_at": "2026-12-14T11:28:19Z"
-    },
-    {
-      "title": "Các dòng máy bay tiềm năng thay thế huyền thoại Boeing 777-300ER",
-      "summary": "Các hãng hàng không đang đối mặt với bài toán thay thế dòng máy bay thân rộng mang tính biểu tượng Boeing 777-300ER. Nhiều lựa chọn máy bay thế hệ mới với động cơ hiệu suất cao và khí động học tối ưu đang được cân nhắc.",
-      "category": "industry_trend",
-      "tags": [
-        "Boeing",
-        "Jet Engine",
-        "Aerodynamics"
-      ],
-      "relevance_score": 10,
-      "id": "9023adafb517",
-      "domain": "Hàng không",
-      "source_name": "Simple Flying",
-      "url": "https://simpleflying.com/the-aircraft-set-to-replace-iconic-boeing-777-300er",
-      "published_at": "2026-12-14T10:15:17Z"
     },
     {
       "title": "F88 tuyển dụng chương trình IT Freshers 2027 dành cho nhân tài công nghệ",
@@ -447,23 +465,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/ux-ui-designer-at-agapi-4499312573",
       "published_at": "2026-12-09T08:31:26Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư Thiết kế Cơ khí Robotics tại Autonomous Inc.",
-      "summary": "Autonomous Inc. tại Thành phố Hồ Chí Minh, Việt Nam đang tuyển dụng vị trí Mechanical Design Engineer - Robotics. Công việc yêu cầu kỹ năng chuyên môn về thiết kế cơ khí robot, CAD và tích hợp bộ chấp hành (actuator), với mức đãi ngộ cạnh tranh trong lĩnh vực cơ khí.",
-      "category": "job_market",
-      "tags": [
-        "job_market",
-        "Robotics",
-        "CAD",
-        "Actuator"
-      ],
-      "relevance_score": 10,
-      "id": "a0cd74bd3239",
-      "domain": "Cơ khí",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/mechanical-design-engineer-robotics-at-autonomous-inc-4498080646",
-      "published_at": "2026-12-09T08:31:20Z"
     },
     {
       "title": "Kỹ sư Điện Trưởng - Máy biến áp tại GE Vernova (Hải Phòng)",
