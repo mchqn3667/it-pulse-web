@@ -1,8 +1,59 @@
 {
-  "updated_at": "2026-12-23T03:59:03Z",
+  "updated_at": "2026-12-24T04:04:01Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh TSMC, Semiconductor, ASIC, Robotics, Mechanical Engineer; tiêu điểm là \"Tích hợp Chiplet: Từ tham vọng kiến trúc đến thực tế sản xuất\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh FPGA, Viettel, Vi mạch, Tuyển dụng, Designer; tiêu điểm là \"Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech",
+      "summary": "Vị trí Kỹ sư chính FPGA đang được tuyển dụng tại Viettel High Tech khu vực Hà Nội. Công việc đòi hỏi chuyên môn sâu về thiết kế FPGA và phát triển hệ thống vi mạch, với mức đãi ngộ cạnh tranh trong ngành.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Viettel",
+        "Vi mạch",
+        "Tuyển dụng"
+      ],
+      "relevance_score": 10,
+      "id": "16a4ea861678",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-ch%C3%ADnh-fpga-fpga-engineer-at-viettel-high-tech-4352126812",
+      "published_at": "2026-12-24T04:03:26Z"
+    },
+    {
+      "title": "Tuyển dụng Senior FPGA Designer tại Zhone Technologies",
+      "summary": "Zhone Technologies đang tìm kiếm nhân sự vị trí Senior FPGA Designer tại khu vực Hà Nội. Vị trí này yêu cầu kỹ năng thiết kế phần cứng và lập trình phần mềm nhúng vững chắc cho các ứng dụng vi mạch cao cấp.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Designer",
+        "Zhone",
+        "Vi mạch"
+      ],
+      "relevance_score": 10,
+      "id": "9ae8d2a94101",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
+      "published_at": "2026-12-24T04:03:26Z"
+    },
+    {
+      "title": "Báo cáo Lương IT và Thị trường tuyển dụng IT Việt Nam 2025-2026",
+      "summary": "Tổng quan thị trường tuyển dụng IT Việt Nam giai đoạn 2025-2026 từ ITviec, tập trung vào mức lương và nhu cầu nhân sự cho Backend, Data Engineering và AI. Cẩm nang hữu ích cho Fresher và kỹ sư IT.",
+      "category": "job_market",
+      "tags": [
+        "Job Market",
+        "IT Vietnam",
+        "Salary",
+        "Fresher"
+      ],
+      "relevance_score": 10,
+      "id": "d56be8072864",
+      "domain": "IT & AI",
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaFNtOVFnZUZzcVRtMDN2M1ZRNk5fMzBVcjhuQlcxaExKSS1ESjg5aWhHRFQyOVZqWW1VbzZMdXlMcDU4amZ0WnVDWWZoYTBxN1VIT19VRGtfLUJXV3V1bUNITzRfSlkwanlLbW11ZHdUelVBSmlhQnVEaWdnVGcwRkVLUFNnaWd4?oc=5",
+      "published_at": "2026-12-23T01:53:00Z"
+    },
     {
       "title": "Tích hợp Chiplet: Từ tham vọng kiến trúc đến thực tế sản xuất",
       "summary": "Công nghệ chiplet mang lại cơ hội phát triển hệ thống vi mạch phức tạp thông qua chuyên môn hóa chức năng và tái sử dụng IP. Xu hướng này đóng vai trò trọng yếu trong việc tăng tốc các ứng dụng AI.",
@@ -215,40 +266,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/electrical-engineer-at-aurecon-4492780718",
       "published_at": "2026-12-19T03:02:21Z"
-    },
-    {
-      "title": "Tuyển dụng kỹ sư FPGA Emulation tại Qualcomm khu vực TP. Hồ Chí Minh",
-      "summary": "Qualcomm đang tuyển dụng vị trí FPGA Emulation Engineer các cấp bậc Staff, Senior Staff và Principal tại khu vực Thành phố Hồ Chí Minh. Yêu cầu chuyên môn sâu về vi mạch, kỹ năng mô phỏng phần cứng và thiết kế FPGA tiên tiến với mức đãi ngộ cạnh tranh.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Qualcomm",
-        "RTL",
-        "Verilog"
-      ],
-      "relevance_score": 10,
-      "id": "7d5f3d55de72",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
-      "published_at": "2026-12-19T03:02:18Z"
-    },
-    {
-      "title": "Công nghệ A14 của TSMC tại IEDM 2026: SRAM nhỏ hơn và tích hợp 3D tinh vi hơn",
-      "summary": "TSMC công bố chi tiết về nền tảng CMOS 1.4 nm cho máy tính hiệu năng cao và bộ tăng tốc AI. Công nghệ sử dụng bóng bán dẫn nanosheet thế hệ thứ hai và chuẩn NanoFlex Pro giúp tối ưu hóa diện tích vi mạch.",
-      "category": "tech_innovation",
-      "tags": [
-        "TSMC",
-        "Semiconductor",
-        "ASIC",
-        "EDA"
-      ],
-      "relevance_score": 10,
-      "id": "648fbd208763",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/377503-tsmcs-a14-at-iedm-2026-smaller-sram-and-finer-pitch-3d-integration",
-      "published_at": "2026-12-18T14:00:32Z"
     },
     {
       "title": "Công nghệ động cơ đặc biệt trên chuyên cơ Air Force One",
@@ -481,22 +498,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/lead-electrical-engineer-transformer-haiphong-vietnam-at-ge-vernova-4489753426",
       "published_at": "2026-12-09T08:31:17Z"
-    },
-    {
-      "title": "Tuyển dụng Principal Software Engineer (Agentic AI) tại L4 Studio",
-      "summary": "Vị trí tuyển dụng: Principal Software Engineer (Agentic AI). Công ty: L4 Studio tại Phường Ngọc Hà, Hà Nội, Việt Nam. Kỹ năng chính yêu cầu chuyên sâu về AI Agent và kiến trúc phần mềm cao cấp, mức đãi ngộ cạnh tranh cho nhân sự cấp cao.",
-      "category": "job_market",
-      "tags": [
-        "AI Agent",
-        "Job Market",
-        "Vietnam"
-      ],
-      "relevance_score": 10,
-      "id": "de7387ca1017",
-      "domain": "IT & AI",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/principal-software-engineer-agentic-ai-at-l4-studio-software-development-company-4498068997",
-      "published_at": "2026-12-08T08:58:46Z"
     }
   ]
 }
