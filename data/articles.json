@@ -1,8 +1,41 @@
 {
-  "updated_at": "2026-12-24T04:04:01Z",
+  "updated_at": "2026-12-25T03:50:55Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh FPGA, Viettel, Vi mạch, Tuyển dụng, Designer; tiêu điểm là \"Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh CAD, Mechanical Engineer, Hanoi, FPGA, Qualcomm; tiêu điểm là \"Tuyển dụng Mechanical Engineer tại Qode Solutions\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Mechanical Engineer tại Qode Solutions",
+      "summary": "Vị trí tuyển dụng Mechanical Engineer tại công ty Qode Solutions khu vực Hà Nội, Việt Nam. Kỹ năng chính bao gồm thiết kế cơ khí và CAD. Mức đãi ngộ cạnh tranh theo năng lực ứng viên.",
+      "category": "job_market",
+      "tags": [
+        "CAD",
+        "Mechanical Engineer",
+        "Hanoi"
+      ],
+      "relevance_score": 10,
+      "id": "420573029f87",
+      "domain": "Cơ khí",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/mechanical-engineer-at-qode-solutions-4479810690",
+      "published_at": "2026-12-25T03:50:25Z"
+    },
+    {
+      "title": "Tuyển dụng FPGA Emulation Engineer tại Qualcomm",
+      "summary": "Vị trí tuyển dụng FPGA Emulation Engineer (Cấp độ Staff/ Senior Staff/ Principal) tại Qualcomm, khu vực TP. Hồ Chí Minh. Yêu cầu chuyên môn cao về FPGA và xác thực phần cứng vi mạch với mức đãi ngộ hấp dẫn.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Qualcomm",
+        "Job_Market",
+        "Emulation"
+      ],
+      "relevance_score": 10,
+      "id": "7d5f3d55de72",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
+      "published_at": "2026-12-25T03:50:20Z"
+    },
     {
       "title": "Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech",
       "summary": "Vị trí Kỹ sư chính FPGA đang được tuyển dụng tại Viettel High Tech khu vực Hà Nội. Công việc đòi hỏi chuyên môn sâu về thiết kế FPGA và phát triển hệ thống vi mạch, với mức đãi ngộ cạnh tranh trong ngành.",
@@ -187,22 +220,6 @@
       "published_at": "2026-12-20T02:47:37Z"
     },
     {
-      "title": "Tuyển dụng Mechanical Design Leader tại Viet Dynamic",
-      "summary": "Vị trí Trưởng nhóm Thiết kế Cơ khí tại Viet Dynamic JSC, TP.HCM. Yêu cầu kỹ năng lãnh đạo dự án, thiết kế máy và thành thạo CAD/FEA. Mức lương thỏa thuận theo năng lực.",
-      "category": "job_market",
-      "tags": [
-        "CAD",
-        "FEA",
-        "Leadership"
-      ],
-      "relevance_score": 10,
-      "id": "2b97e8ec65d2",
-      "domain": "Cơ khí",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/mechanical-design-leader-tr%C6%B0%E1%BB%9Fng-nh%C3%B3m-gi%E1%BA%A3i-ph%C3%A1p-v%C3%A0-thi%E1%BA%BFt-k%E1%BA%BF-at-viet-dynamic-jsc-4503355477",
-      "published_at": "2026-12-20T02:47:37Z"
-    },
-    {
       "title": "Tuyển dụng R&D Expert Professional tại Hitachi Energy Bắc Ninh",
       "summary": "Vị trí tuyển dụng Chuyên gia R&D về hành vi điện từ và ngắn mạch cho máy biến áp phân phối ngâm dầu DTR tại Hitachi Energy, khu vực Bắc Ninh, Việt Nam. Yêu cầu chuyên môn cao về thiết kế máy biến áp lực và kỹ năng mô phỏng điện từ nâng cao.",
       "category": "job_market",
@@ -218,22 +235,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
       "published_at": "2026-12-20T02:47:34Z"
-    },
-    {
-      "title": "Tuyển dụng kỹ sư thiết kế FPGA tại Viettel High Tech",
-      "summary": "Viettel High Tech đang tuyển dụng vị trí FPGA Design Engineer tại khu vực Hà Nội. Công việc tập trung vào lĩnh vực vi mạch với yêu cầu kỹ năng chuyên môn vững chắc về ngôn ngữ mô tả phần cứng và quy trình thiết kế số.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "RTL",
-        "Verilog"
-      ],
-      "relevance_score": 10,
-      "id": "d27049ab3127",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/fpga-design-engineer-at-viettel-high-tech-4500937571",
-      "published_at": "2026-12-20T02:47:31Z"
     },
     {
       "title": "Tuyển dụng Electrical Design Engineer tại Hitachi Energy",
