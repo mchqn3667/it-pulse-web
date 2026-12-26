@@ -1,8 +1,58 @@
 {
-  "updated_at": "2026-12-25T03:50:55Z",
+  "updated_at": "2026-12-26T03:47:37Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh CAD, Mechanical Engineer, Hanoi, FPGA, Qualcomm; tiêu điểm là \"Tuyển dụng Mechanical Engineer tại Qode Solutions\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (20 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Power Electronics, Smart Grid, EV Battery, FPGA, RTL; tiêu điểm là \"Kỹ sư Điện Năng lượng Tái tạo tại PTSC\".",
   "articles": [
+    {
+      "title": "Kỹ sư Điện Năng lượng Tái tạo tại PTSC",
+      "summary": "Tuyển dụng vị trí Kỹ sư Điện Năng lượng Tái tạo tại công ty PTSC, TP. Hồ Chí Minh. Công việc yêu cầu chuyên môn về hệ thống điện và năng lượng sạch, phù hợp với các kỹ sư có kinh nghiệm trong ngành.",
+      "category": "job_market",
+      "tags": [
+        "Power Electronics",
+        "Smart Grid",
+        "EV Battery"
+      ],
+      "relevance_score": 10,
+      "id": "406add682196",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/electrical-engineer-%E2%80%93-renewable-energy-at-ptsc-4505223954",
+      "published_at": "2026-12-26T03:46:59Z"
+    },
+    {
+      "title": "Tuyển dụng kỹ sư thiết kế FPGA tại Viettel High Tech",
+      "summary": "Vị trí tuyển dụng: Kỹ sư thiết kế FPGA. Công ty: Viettel High Tech. Khu vực: Hà Nội. Kỹ năng chính bao gồm thiết kế RTL, Verilog và xử lý tín hiệu số. Lĩnh vực: Vi mạch bán dẫn với cơ hội phát triển sự nghiệp hấp dẫn.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "RTL",
+        "Verilog",
+        "job_market"
+      ],
+      "relevance_score": 10,
+      "id": "d27049ab3127",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/fpga-design-engineer-at-viettel-high-tech-4500937571",
+      "published_at": "2026-12-26T03:46:56Z"
+    },
+    {
+      "title": "Hiệu suất cất hạ cánh đường băng ngắn ấn tượng của máy bay thân rộng Airbus A350",
+      "summary": "Airbus A350 sở hữu thiết kế khí động học (Aerodynamics) vượt trội cùng công nghệ cánh gập thích ứng và vật liệu siêu nhẹ. Những cải tiến này giúp máy bay thân rộng đạt hiệu suất vận hành đường băng ngắn vô cùng ấn tượng.",
+      "category": "tech_innovation",
+      "tags": [
+        "Airbus",
+        "Aerodynamics",
+        "Propulsion",
+        "Widebody"
+      ],
+      "relevance_score": 10,
+      "id": "08ccb9a633f2",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/why-airbus-a350-remarkably-strong-short-field-performace-widebody-airliner",
+      "published_at": "2026-12-26T01:00:17Z"
+    },
     {
       "title": "Tuyển dụng Mechanical Engineer tại Qode Solutions",
       "summary": "Vị trí tuyển dụng Mechanical Engineer tại công ty Qode Solutions khu vực Hà Nội, Việt Nam. Kỹ năng chính bao gồm thiết kế cơ khí và CAD. Mức đãi ngộ cạnh tranh theo năng lực ứng viên.",
@@ -171,22 +221,6 @@
       "published_at": "2026-12-21T03:04:05Z"
     },
     {
-      "title": "Bonding lai: Vượt xa mật độ kết nối nội bộ",
-      "summary": "Công nghệ bonding lai đang nổi lên như giải pháp cốt lõi cho tích hợp bán dẫn 3D và gia tốc AI. Thay thế kết nối hàn truyền thống bằng đồng nguyên chất giúp tối ưu hóa hiệu năng vi mạch.",
-      "category": "tech_innovation",
-      "tags": [
-        "Semiconductor",
-        "3D Integration",
-        "AI Accelerators"
-      ],
-      "relevance_score": 10,
-      "id": "7acf7b9b7ff0",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/3dic/377564-hybrid-bonding-beyond-interconnect-density",
-      "published_at": "2026-12-20T16:00:31Z"
-    },
-    {
       "title": "Tuyển dụng User Experience Designer tại Astek Vietnam TP. Hồ Chí Minh",
       "summary": "Vị trí tuyển dụng User Experience Designer tại Astek Vietnam ở Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu chuyên sâu về nghiên cứu người dùng, luồng trải nghiệm và thiết kế hệ thống tương tác.",
       "category": "job_market",
@@ -351,23 +385,6 @@
       "published_at": "2026-12-14T16:52:15Z"
     },
     {
-      "title": "Tuyển dụng Kỹ sư trưởng Điện & Điện tử tại Viettel Aerospace",
-      "summary": "Viettel Aerospace Institute - VTX tại Thạch Thất, Hà Nội đang tuyển dụng vị trí Kỹ sư trưởng Điện & Điện tử với mức đãi ngộ hấp dẫn lên đến 6000 USD. Vị trí này yêu cầu chuyên môn cao về thiết kế phần cứng và hệ thống điện tử hàng không.",
-      "category": "job_market",
-      "tags": [
-        "Aerospace",
-        "Avionics",
-        "JobMarket",
-        "Viettel"
-      ],
-      "relevance_score": 10,
-      "id": "41a01a14a852",
-      "domain": "Hàng không",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/principal-electrical-electronics-engineer-upto-%246000-at-viettel-aerospace-institute-vtx-4494788025",
-      "published_at": "2026-12-14T11:30:49Z"
-    },
-    {
       "title": "Tối ưu hóa quy trình phân phối phần mềm khi kết hợp AI Agent với Jira",
       "summary": "Dù AI Agent có khả năng tạo mã nguồn chỉ trong vài phút, tốc độ bàn giao sản phẩm thực tế vẫn bị chậm lại do các khâu quy trình. Bài viết phân tích cách tích hợp AI agent vào hệ thống quản lý Jira để tối ưu hóa toàn bộ vòng đời phát triển phần mềm.",
       "category": "tech_innovation",
@@ -482,23 +499,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/ux-ui-designer-at-agapi-4499312573",
       "published_at": "2026-12-09T08:31:26Z"
-    },
-    {
-      "title": "Kỹ sư Điện Trưởng - Máy biến áp tại GE Vernova (Hải Phòng)",
-      "summary": "Vị trí tuyển dụng Kỹ sư Điện Trưởng mảng Máy biến áp tại GE Vernova, khu vực Tiền Hải, Thái Bình, Việt Nam. Yêu cầu chuyên môn cao về thiết kế và vận hành thiết bị điện công nghiệp.",
-      "category": "job_market",
-      "tags": [
-        "GE Vernova",
-        "Transformer",
-        "Kỹ sư điện",
-        "Việc làm điện"
-      ],
-      "relevance_score": 10,
-      "id": "22437c976b95",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/lead-electrical-engineer-transformer-haiphong-vietnam-at-ge-vernova-4489753426",
-      "published_at": "2026-12-09T08:31:17Z"
     }
   ]
 }
