@@ -1,11 +1,11 @@
 {
-  "last_run": "2026-12-27T03:22:36Z",
+  "last_run": "2026-12-28T03:52:04Z",
   "engine": "gemini",
   "model": "gemini/gemini-3.5-flash-lite",
-  "raw_collected": 141,
-  "duplicates_removed": 16,
+  "raw_collected": 137,
+  "duplicates_removed": 11,
   "saved_articles": 30,
-  "execution_seconds": 34.15,
+  "execution_seconds": 35.88,
   "failed_sources": [
     {
       "url": "https://www.controleng.com/feed/",
