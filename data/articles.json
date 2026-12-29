@@ -1,8 +1,23 @@
 {
-  "updated_at": "2026-12-28T03:52:04Z",
+  "updated_at": "2026-12-29T05:16:17Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (21 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Job Market, Transformer, GE Vernova, Electrical Engineer, Power Electronics; tiêu điểm là \"Tuyển dụng Lead Electrical Engineer - Transformer tại GE Vernova Hải Phòng\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (22 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh FPGA, Semiconductor, Job Market, Transformer, GE Vernova; tiêu điểm là \"Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies\".",
   "articles": [
+    {
+      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies",
+      "summary": "Vị trí tuyển dụng Kỹ sư Phần cứng kết hợp Phân tích Tài chính Hệ thống tại Infineon Technologies, Thành phố Hồ Chí Minh, Việt Nam. Công việc yêu cầu kỹ năng chuyên môn vững vàng trong ngành vi mạch với mức đãi ngộ cạnh tranh theo tiêu chuẩn tập đoàn bán dẫn toàn cầu.",
+      "category": "job_market",
+      "tags": [
+        "FPGA",
+        "Semiconductor"
+      ],
+      "relevance_score": 10,
+      "id": "c4dfa360cab0",
+      "domain": "Vi mạch",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/system-fp-a-hardware-engineer-senior-engineer-at-infineon-technologies-4459303122",
+      "published_at": "2026-12-29T05:15:39Z"
+    },
     {
       "title": "Tuyển dụng Lead Electrical Engineer - Transformer tại GE Vernova Hải Phòng",
       "summary": "Vị trí tuyển dụng Lead Electrical Engineer - Transformer tại GE Vernova, khu vực Tiền Hải, Thái Bình và Hải Phòng. Yêu cầu kỹ năng chuyên môn sâu về thiết kế và vận hành máy biến áp lực. Đãi ngộ cạnh tranh phù hợp với kỹ sư điện kỳ cựu.",
@@ -153,22 +168,6 @@
       "source_name": "ITviec / Google News",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaFNtOVFnZUZzcVRtMDN2M1ZRNk5fMzBVcjhuQlcxaExKSS1ESjg5aWhHRFQyOVZqWW1VbzZMdXlMcDU4amZ0WnVDWWZoYTBxN1VIT19VRGtfLUJXV3V1bUNITzRfSlkwanlLbW11ZHdUelVBSmlhQnVEaWdnVGcwRkVLUFNnaWd4?oc=5",
       "published_at": "2026-12-23T01:53:00Z"
-    },
-    {
-      "title": "Tích hợp Chiplet: Từ tham vọng kiến trúc đến thực tế sản xuất",
-      "summary": "Công nghệ chiplet mang lại cơ hội phát triển hệ thống vi mạch phức tạp thông qua chuyên môn hóa chức năng và tái sử dụng IP. Xu hướng này đóng vai trò trọng yếu trong việc tăng tốc các ứng dụng AI.",
-      "category": "industry_trend",
-      "tags": [
-        "TSMC",
-        "Semiconductor",
-        "ASIC"
-      ],
-      "relevance_score": 10,
-      "id": "251ec47c606b",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/chiplet/377465-chiplet-integration-from-architectural-ambition-to-manufacturing-reality",
-      "published_at": "2026-12-22T16:00:52Z"
     },
     {
       "title": "Kỹ sư cơ khí – Thiết kế Robot tại Phenikaa-X",
