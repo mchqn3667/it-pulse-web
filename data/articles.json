@@ -1,8 +1,56 @@
 {
-  "updated_at": "2026-12-29T05:16:17Z",
+  "updated_at": "2026-12-30T04:06:05Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (22 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh FPGA, Semiconductor, Job Market, Transformer, GE Vernova; tiêu điểm là \"Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh TSMC, Semiconductor, EDA, Branding, Motion Design; tiêu điểm là \"Quang khắc EUV NA cao và kiểm tra điện cho kết nối Ruthenium 18 nm\".",
   "articles": [
+    {
+      "title": "Quang khắc EUV NA cao và kiểm tra điện cho kết nối Ruthenium 18 nm",
+      "summary": "Nghiên cứu từ imec tại IEDM 2026 đánh dấu bước tiến lớn trong công nghệ BEOL nhờ tích hợp quang khắc EUV NA cao và khắc kim loại Ruthenium trực tiếp. Công nghệ này thúc đẩy định luật Moore tiếp tục tiến xa.",
+      "category": "tech_innovation",
+      "tags": [
+        "TSMC",
+        "Semiconductor",
+        "EDA"
+      ],
+      "relevance_score": 10,
+      "id": "eb621ddebf96",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/377781-high-na-euv-patterning-and-electrical-validation-of-18-nm-pitch-ruthenium-interconnects",
+      "published_at": "2026-12-29T16:00:20Z"
+    },
+    {
+      "title": "Dự án tái nhận diện thương hiệu ấn tượng mang thông điệp thiên nhiên",
+      "summary": "Chiến dịch rebrand của PHS gây ấn tượng mạnh với giới thiết kế nhờ việc sử dụng sách lật flipbook, logo chuyển động linh hoạt và hệ thống minh họa thương hiệu sinh động. Đây là minh họa xuất sắc cho việc ứng dụng Motion Design và Branding.",
+      "category": "industry_trend",
+      "tags": [
+        "Branding",
+        "Motion Design",
+        "3D Rendering"
+      ],
+      "relevance_score": 10,
+      "id": "877fb953c0b7",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "Creative Bloq",
+      "url": "https://www.creativebloq.com/news/the-best-rebrand-of-2026-was-a-beautiful-reminder-to-touch-grass",
+      "published_at": "2026-12-29T14:27:48Z"
+    },
+    {
+      "title": "Phỏng vấn CEO Vincent Markus của hãng Menta",
+      "summary": "Vincent Markus chia sẻ về công nghệ FPGA nhúng và xu hướng phát triển kiến trúc bán dẫn lập trình được. Bài phỏng vấn mang lại góc nhìn chiến lược về thị trường vi mạch có thể lập trình.",
+      "category": "industry_trend",
+      "tags": [
+        "FPGA",
+        "Semiconductor",
+        "ASIC"
+      ],
+      "relevance_score": 10,
+      "id": "12ff51029ada",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/efpga/menta/377570-ceo-interview-with-vincent-markus-of-menta",
+      "published_at": "2026-12-29T14:00:43Z"
+    },
     {
       "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies",
       "summary": "Vị trí tuyển dụng Kỹ sư Phần cứng kết hợp Phân tích Tài chính Hệ thống tại Infineon Technologies, Thành phố Hồ Chí Minh, Việt Nam. Công việc yêu cầu kỹ năng chuyên môn vững vàng trong ngành vi mạch với mức đãi ngộ cạnh tranh theo tiêu chuẩn tập đoàn bán dẫn toàn cầu.",
@@ -117,40 +165,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
       "published_at": "2026-12-25T03:50:20Z"
-    },
-    {
-      "title": "Tuyển dụng Kỹ sư chính FPGA tại Viettel High Tech",
-      "summary": "Vị trí Kỹ sư chính FPGA đang được tuyển dụng tại Viettel High Tech khu vực Hà Nội. Công việc đòi hỏi chuyên môn sâu về thiết kế FPGA và phát triển hệ thống vi mạch, với mức đãi ngộ cạnh tranh trong ngành.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Viettel",
-        "Vi mạch",
-        "Tuyển dụng"
-      ],
-      "relevance_score": 10,
-      "id": "16a4ea861678",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/k%E1%BB%B9-s%C6%B0-ch%C3%ADnh-fpga-fpga-engineer-at-viettel-high-tech-4352126812",
-      "published_at": "2026-12-24T04:03:26Z"
-    },
-    {
-      "title": "Tuyển dụng Senior FPGA Designer tại Zhone Technologies",
-      "summary": "Zhone Technologies đang tìm kiếm nhân sự vị trí Senior FPGA Designer tại khu vực Hà Nội. Vị trí này yêu cầu kỹ năng thiết kế phần cứng và lập trình phần mềm nhúng vững chắc cho các ứng dụng vi mạch cao cấp.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Designer",
-        "Zhone",
-        "Vi mạch"
-      ],
-      "relevance_score": 10,
-      "id": "9ae8d2a94101",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/senior-fpga-designer-at-zhone-technologies-4415329737",
-      "published_at": "2026-12-24T04:03:26Z"
     },
     {
       "title": "Báo cáo Lương IT và Thị trường tuyển dụng IT Việt Nam 2025-2026",
@@ -481,22 +495,6 @@
       "domain": "Thiết kế đồ họa",
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-middle-level-at-golden-owl-digital-4498081830",
-      "published_at": "2026-12-09T08:31:26Z"
-    },
-    {
-      "title": "Tuyển dụng UX/UI Designer tại công ty AGAPI",
-      "summary": "Vị trí tuyển dụng UX/UI Designer tại AGAPI, khu vực Việt Nam trong lĩnh vực thiết kế đồ họa và sản phẩm số. Công việc yêu cầu kỹ năng nghiên cứu người dùng, xây dựng Wireframe, Prototyping và sử dụng thành thạo Figma.",
-      "category": "job_market",
-      "tags": [
-        "UI/UX",
-        "job_market",
-        "Figma"
-      ],
-      "relevance_score": 10,
-      "id": "23fff672b46c",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/ux-ui-designer-at-agapi-4499312573",
       "published_at": "2026-12-09T08:31:26Z"
     }
   ]
