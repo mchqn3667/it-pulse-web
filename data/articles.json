@@ -1,8 +1,76 @@
 {
-  "updated_at": "2026-12-30T04:06:05Z",
+  "updated_at": "2026-12-31T04:18:10Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh TSMC, Semiconductor, EDA, Branding, Motion Design; tiêu điểm là \"Quang khắc EUV NA cao và kiểm tra điện cho kết nối Ruthenium 18 nm\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (22 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, Avionics, Viettel, JobMarket, VATC; tiêu điểm là \"Chuyên gia Hệ thống Điện Hàng không tại Viettel Aerospace Institute - VTX\".",
   "articles": [
+    {
+      "title": "Chuyên gia Hệ thống Điện Hàng không tại Viettel Aerospace Institute - VTX",
+      "summary": "Viettel Aerospace Institute - VTX đang tuyển dụng vị trí Aerospace Electrical Systems Expert tại khu vực Hà Nội. Vị trí này yêu cầu chuyên môn cao về hệ thống điện hàng không và các công nghệ không gian.",
+      "category": "job_market",
+      "tags": [
+        "Aerospace",
+        "Avionics",
+        "Viettel",
+        "JobMarket"
+      ],
+      "relevance_score": 10,
+      "id": "a1051d25b617",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/aerospace-electrical-systems-expert-at-viettel-aerospace-institute-vtx-4506519112",
+      "published_at": "2026-12-31T04:17:29Z"
+    },
+    {
+      "title": "Kỹ sư Phần cứng tại Trung tâm Công nghệ Hàng không Viettel - VATC",
+      "summary": "Trung tâm Công nghệ Hàng không Viettel - VATC tuyển dụng Hardware Engineer tại khu vực Hà Nội. Công việc tập trung phát triển phần cứng cho các hệ thống hàng không và thiết bị bay.",
+      "category": "job_market",
+      "tags": [
+        "Aerospace",
+        "Avionics",
+        "VATC",
+        "JobMarket"
+      ],
+      "relevance_score": 10,
+      "id": "77206b70f9ad",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/hardware-engineer-at-viettel-aviation-technology-center-vatc-4497293927",
+      "published_at": "2026-12-31T04:17:29Z"
+    },
+    {
+      "title": "Kỹ sư Cấp cao Hệ thống Vệ tinh tại VinSpace JSC",
+      "summary": "VinSpace JSC tuyển dụng Senior Satellite Systems Engineer tại khu vực Hà Nội. Công việc đòi hỏi kinh nghiệm chuyên sâu trong việc thiết kế và vận hành hệ thống vệ tinh.",
+      "category": "job_market",
+      "tags": [
+        "Aerospace",
+        "Satellite",
+        "VinSpace",
+        "JobMarket"
+      ],
+      "relevance_score": 10,
+      "id": "44a6e89df094",
+      "domain": "Hàng không",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/senior-satellite-systems-engineer-at-vinspace-jsc-4507550915",
+      "published_at": "2026-12-31T04:17:29Z"
+    },
+    {
+      "title": "Các nhà nghiên cứu Barcelona thúc đẩy siêu máy tính RISC-V tự chủ",
+      "summary": "Trung tâm siêu máy tính Barcelona (BSC) đẩy mạnh phát triển các bộ xử lý RISC-V độc lập tại Châu Âu. Điểm nhấn là việc ra mắt bộ xử lý Sargantana 4.0 và đường ống phát triển silicon hoàn chỉnh.",
+      "category": "tech_innovation",
+      "tags": [
+        "RISC-V",
+        "Supercomputer",
+        "Processor",
+        "Silicon"
+      ],
+      "relevance_score": 10,
+      "id": "db5b964aa5ed",
+      "domain": "Vi mạch",
+      "source_name": "EE Times",
+      "url": "https://www.eetimes.com/barcelona-researchers-press-for-sovereign-risc-v-supercomputers",
+      "published_at": "2026-12-30T11:03:30Z"
+    },
     {
       "title": "Quang khắc EUV NA cao và kiểm tra điện cho kết nối Ruthenium 18 nm",
       "summary": "Nghiên cứu từ imec tại IEDM 2026 đánh dấu bước tiến lớn trong công nghệ BEOL nhờ tích hợp quang khắc EUV NA cao và khắc kim loại Ruthenium trực tiếp. Công nghệ này thúc đẩy định luật Moore tiếp tục tiến xa.",
@@ -150,21 +218,21 @@
       "published_at": "2026-12-25T03:50:25Z"
     },
     {
-      "title": "Tuyển dụng FPGA Emulation Engineer tại Qualcomm",
-      "summary": "Vị trí tuyển dụng FPGA Emulation Engineer (Cấp độ Staff/ Senior Staff/ Principal) tại Qualcomm, khu vực TP. Hồ Chí Minh. Yêu cầu chuyên môn cao về FPGA và xác thực phần cứng vi mạch với mức đãi ngộ hấp dẫn.",
+      "title": "ITviec ra mắt Báo cáo Lương & Thị trường Tuyển dụng IT tại Việt Nam",
+      "summary": "Báo cáo toàn cảnh thị trường tuyển dụng ngành IT tại Việt Nam giai đoạn 2026 - 2027 do ITviec công bố, phân tích sâu sắc xu hướng dịch chuyển nhân sự và mức lương trong kỷ nguyên bùng nổ của Trí tuệ Nhân tạo (AI).",
       "category": "job_market",
       "tags": [
-        "FPGA",
-        "Qualcomm",
-        "Job_Market",
-        "Emulation"
+        "IT Market",
+        "Vietnam",
+        "Salary Report",
+        "AI Era"
       ],
       "relevance_score": 10,
-      "id": "7d5f3d55de72",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/fpga-emulation-engineer-staff-senior-staff-principal-at-qualcomm-4463500510",
-      "published_at": "2026-12-25T03:50:20Z"
+      "id": "180cee7b209f",
+      "domain": "IT & AI",
+      "source_name": "ITviec / Google News",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQTjZWVWE0ZnE1SDJ2YXFJZHBHeWhzeHRJblRiWXVrVTJrMDI4M2diM1EyUmRQb2tBOEpQenMwQjVQM0pYdm16TktZQ3dwdHJsaERBbDFVNnBmN0VRcTVyX1AwZVJheEM4TmFqVGtPT1kzQ0NUVDg3S0ZuamhyOUY0dzdQUlVWOGdoQmtPeTdLVlA1OExzUXRjZS1UZ01TaENaOVlmNHcyZGVwRWNxZE9mWjcwbzhDZ09zSEhKSW1iWkxyZnRSclJZNktQVHlKVnEtb0FoMlZSSlV4V0xqVnYtV3JzRXNvZGJpN3FSbU9USDJoNkQzRTdvak5R?oc=5",
+      "published_at": "2026-12-23T10:27:47Z"
     },
     {
       "title": "Báo cáo Lương IT và Thị trường tuyển dụng IT Việt Nam 2025-2026",
@@ -333,38 +401,6 @@
       "published_at": "2026-12-19T03:02:21Z"
     },
     {
-      "title": "Công nghệ động cơ đặc biệt trên chuyên cơ Air Force One",
-      "summary": "Phân tích độ tin cậy của dòng động cơ phản lực CF6 và những cải tiến từ công nghệ GEnx trên máy bay Boeing. Công nghệ này đảm bảo an toàn tuyệt đối cho tổng thống Mỹ ở độ cao 40.000 feet.",
-      "category": "tech_innovation",
-      "tags": [
-        "Jet Engine",
-        "Aerodynamics",
-        "Boeing"
-      ],
-      "relevance_score": 10,
-      "id": "3da7c7258f37",
-      "domain": "Hàng không",
-      "source_name": "Simple Flying",
-      "url": "https://simpleflying.com/af1-special-engines-technology-keeping-president-safe-40000-feet",
-      "published_at": "2026-12-18T02:45:17Z"
-    },
-    {
-      "title": "Moog cung cấp hệ thống đẩy tầng hành trình cho sứ mệnh khám phá Sao Hỏa SkyFall của NASA",
-      "summary": "Moog Inc. đã được Phòng thí nghiệm Sức đẩy Phản lực JPL của NASA lựa chọn để cung cấp hệ thống điều khiển phản ứng RCS cho sứ mệnh SkyFall. Hợp đồng này khẳng định năng lực chế tạo hệ thống đẩy và động cơ phản lực đỉnh cao của hãng.",
-      "category": "tech_innovation",
-      "tags": [
-        "Propulsion",
-        "Aerospace",
-        "Jet Engine"
-      ],
-      "relevance_score": 10,
-      "id": "2820ac7f7978",
-      "domain": "Hàng không",
-      "source_name": "SpaceNews",
-      "url": "https://spacenews.com/moog-to-provide-cruise-stage-thrusters-for-nasas-skyfall-mars-mission",
-      "published_at": "2026-12-17T15:52:56Z"
-    },
-    {
       "title": "Tuyển dụng AI Engineer chuyên sâu Agentic AI & LangGraph tại Astek Vietnam",
       "summary": "Astek Vietnam tuyển dụng vị trí AI Engineer với yêu cầu chuyên môn về Agentic AI và LangGraph tại khu vực Hà Nội. Vị trí này phù hợp với các kỹ sư có năng lực phát triển các hệ thống AI tự trị tiên tiến.",
       "category": "job_market",
@@ -380,22 +416,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/ai-engineer-agentic-ai-langgraph-at-astek-vietnam-4500388988",
       "published_at": "2026-12-17T03:52:28Z"
-    },
-    {
-      "title": "Joby thực hiện chuyến bay eVTOL đầu tiên giữa các bến ở Dubai",
-      "summary": "Joby Aviation đã thử nghiệm thành công taxi bay chạy điện giữa hai bến hạ cánh eVTOL tại Dubai. Đây là bước đệm quan trọng để triển khai hoạt động vận tải hành khách thương mại bằng phương tiện cất hạ cánh thẳng đứng tại UAE.",
-      "category": "tech_innovation",
-      "tags": [
-        "eVTOL",
-        "Joby",
-        "Aerodynamics"
-      ],
-      "relevance_score": 10,
-      "id": "47fe9e1e8db5",
-      "domain": "Hàng không",
-      "source_name": "Aerospace America",
-      "url": "https://aerospaceamerica.aiaa.org/joby-marks-first-flight-between-dubai-vertiports-as-it-eyes-passenger-operations",
-      "published_at": "2026-12-14T16:52:15Z"
     },
     {
       "title": "Tối ưu hóa quy trình phân phối phần mềm khi kết hợp AI Agent với Jira",
@@ -430,23 +450,6 @@
       "source_name": "ITviec / Google News",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQLVpfRFg3eG9lNGZjejMwVG81YzF1Nk9sYjRWaEJ0UkVUMlpQdnEzN2pEWFJhSXdrR0N5N3J4SldyY1NpMGx0bHN6aGgySFIzVWhlR2NZTF9QbnRrLXZFZWdxb1E3YmxYWExlckpVLVRXUnZaYkV0TkNWTU96UlF0NmQzSVA2OV9PV1BJNnpKRktCVm4yMnRMeTBTU0F2U3FyQW52U2pBYnlCS0RDSnVFak1GTE8?oc=5",
       "published_at": "2026-12-14T08:46:32Z"
-    },
-    {
-      "title": "Đo lường thời gian thực tế của AI Agent Runtime",
-      "summary": "Bài viết phân tích thực tế về thời gian chạy của AI Agent, vượt ra ngoài các phỏng đoán về độ dài ngữ cảnh hay kích thước mô hình. Bằng cách sử dụng các script Python tự động hóa gọi API, tác giả đo lường chính xác thời gian CPU thực tế tiêu tốn trong các tác vụ lập lịch.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI Agent",
-        "Python",
-        "API",
-        "Performance"
-      ],
-      "relevance_score": 10,
-      "id": "eb2bb9736886",
-      "domain": "IT & AI",
-      "source_name": "DEV Community: ai",
-      "url": "https://dev.to/enjoy_kumawat/if-you-think-an-agents-runtime-is-mostly-the-model-thinking-time-the-actual-run-oea",
-      "published_at": "2026-12-12T12:51:12Z"
     },
     {
       "title": "Bí mật tương lai: Vượt qua thiết kế phẳng để đến với trải nghiệm tương tác",

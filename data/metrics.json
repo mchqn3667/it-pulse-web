@@ -1,11 +1,11 @@
 {
-  "last_run": "2026-12-30T04:06:05Z",
+  "last_run": "2026-12-31T04:18:10Z",
   "engine": "gemini",
   "model": "gemini/gemini-3.5-flash-lite",
-  "raw_collected": 139,
-  "duplicates_removed": 11,
+  "raw_collected": 134,
+  "duplicates_removed": 4,
   "saved_articles": 30,
-  "execution_seconds": 38.77,
+  "execution_seconds": 53.28,
   "failed_sources": [
     {
       "url": "https://www.itsnicethat.com/rss",
