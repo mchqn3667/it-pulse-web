@@ -1,8 +1,57 @@
 {
-  "updated_at": "2026-12-31T04:18:10Z",
+  "updated_at": "2027-01-01T04:36:48Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (22 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Aerospace, Avionics, Viettel, JobMarket, VATC; tiêu điểm là \"Chuyên gia Hệ thống Điện Hàng không tại Viettel Aerospace Institute - VTX\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Smart Grid, Power Electronics, AI Agent, API, Python; tiêu điểm là \"Tuyển dụng Kỹ sư Điện - Năng lượng Tái tạo tại TTVN GROUP\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Kỹ sư Điện - Năng lượng Tái tạo tại TTVN GROUP",
+      "summary": "Vị trí tuyển dụng Kỹ sư Điện thuộc lĩnh vực Năng lượng Tái tạo làm việc tại TTVN GROUP khu vực Hà Nội, Việt Nam. Công việc đòi hỏi chuyên môn kỹ thuật về ngành điện và năng lượng xanh với các quyền lợi hấp dẫn theo chính sách công ty.",
+      "category": "job_market",
+      "tags": [
+        "Smart Grid",
+        "Power Electronics"
+      ],
+      "relevance_score": 10,
+      "id": "a982b702275a",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/electrical-engineer-renewable-energy-at-ttvn-group-4474255701",
+      "published_at": "2027-01-01T04:36:14Z"
+    },
+    {
+      "title": "Đồng bộ hóa API và Client khi sử dụng Claude Code đa kho lưu trữ",
+      "summary": "Phân tích cách các AI agent xử lý thay đổi schema API trên nhiều kho mã nguồn khác nhau nhưng dễ gây lỗi ở client. Đề xuất giải pháp kiểm tra đồng bộ tự động trước khi triển khai để tránh gián đoạn hệ thống.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "API",
+        "Python",
+        "Backend"
+      ],
+      "relevance_score": 10,
+      "id": "8f54cd53f77c",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/mnzs/claude-code-across-multiple-repos-keep-an-api-and-its-client-in-agreement-28fa",
+      "published_at": "2027-01-01T04:34:17Z"
+    },
+    {
+      "title": "Giải pháp cải tiến động cơ Rolls-Royce giúp các hãng hàng không tiết kiệm 450.000 USD mỗi máy bay hằng năm",
+      "summary": "Rolls-Royce đã khắc phục thành công các vấn đề kỹ thuật động cơ, giúp nhà sản xuất lấy lại niềm tin từ khách hàng. Giải pháp cải tiến này mang lại hiệu quả kinh tế lớn và tối ưu hóa vận hành cho các dòng động cơ phản lực.",
+      "category": "industry_trend",
+      "tags": [
+        "Jet Engine",
+        "Rolls-Royce",
+        "Propulsion",
+        "Airlines"
+      ],
+      "relevance_score": 10,
+      "id": "5801fb2fbf6d",
+      "domain": "Hàng không",
+      "source_name": "Simple Flying",
+      "url": "https://simpleflying.com/rolls-royce-engine-fix-saves-airlines-year",
+      "published_at": "2027-01-01T03:00:31Z"
+    },
     {
       "title": "Chuyên gia Hệ thống Điện Hàng không tại Viettel Aerospace Institute - VTX",
       "summary": "Viettel Aerospace Institute - VTX đang tuyển dụng vị trí Aerospace Electrical Systems Expert tại khu vực Hà Nội. Vị trí này yêu cầu chuyên môn cao về hệ thống điện hàng không và các công nghệ không gian.",
@@ -53,6 +102,22 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/senior-satellite-systems-engineer-at-vinspace-jsc-4507550915",
       "published_at": "2026-12-31T04:17:29Z"
+    },
+    {
+      "title": "Phân phối DC và sơ đồ giám sát sự cố DC cho tủ mở rộng ngăn lộ 220kV",
+      "summary": "Bài viết chuyên sâu về kiến trúc phân phối điện một chiều và sơ đồ giám sát lỗi do ABB India thiết kế cho tủ điều khiển và rơ-le đường dây 220kV. Đây là tài liệu quan trọng cho các kỹ sư trạm biến áp và hệ thống truyền tải.",
+      "category": "industry_trend",
+      "tags": [
+        "Smart Grid",
+        "SCADA",
+        "PLC"
+      ],
+      "relevance_score": 10,
+      "id": "11fa4d67c8d7",
+      "domain": "Điện",
+      "source_name": "EEP – Electrical Engineering Portal",
+      "url": "https://electrical-engineering-portal.com/dc-distribution-failure-supervision-schemes-for-220kv-bay-extension-panel",
+      "published_at": "2026-12-30T16:25:46Z"
     },
     {
       "title": "Các nhà nghiên cứu Barcelona thúc đẩy siêu máy tính RISC-V tự chủ",
@@ -303,22 +368,6 @@
       "published_at": "2026-12-22T04:49:46Z"
     },
     {
-      "title": "Tuyển dụng Chuyên gia Kỹ thuật Hệ thống tại Viện Hàng không Vũ trụ Viettel",
-      "summary": "Vị trí: Systems Engineering Expert. Công ty: Viettel Aerospace Institute - VTX. Khu vực: Thạch Thất, Hà Nội, Việt Nam. Kỹ năng chính: Kỹ thuật hệ thống hàng không vũ trụ (Aerospace). Mức đãi ngộ cao, chế độ đãi ngộ tốt.",
-      "category": "job_market",
-      "tags": [
-        "Aerospace",
-        "JobMarket",
-        "Viettel"
-      ],
-      "relevance_score": 10,
-      "id": "ca0028c564d9",
-      "domain": "Hàng không",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/systems-engineering-expert-at-viettel-aerospace-institute-vtx-4495696517",
-      "published_at": "2026-12-21T03:04:05Z"
-    },
-    {
       "title": "Tuyển dụng User Experience Designer tại Astek Vietnam TP. Hồ Chí Minh",
       "summary": "Vị trí tuyển dụng User Experience Designer tại Astek Vietnam ở Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu chuyên sâu về nghiên cứu người dùng, luồng trải nghiệm và thiết kế hệ thống tương tác.",
       "category": "job_market",
@@ -369,38 +418,6 @@
       "published_at": "2026-12-20T02:47:34Z"
     },
     {
-      "title": "Tuyển dụng Electrical Design Engineer tại Hitachi Energy",
-      "summary": "Vị trí tuyển dụng: Electrical Design Engineer. Công ty: Hitachi Energy. Khu vực: Thành Phố Bắc Ninh, Việt Nam. Kỹ năng chính yêu cầu bao gồm thiết kế hệ thống điện, Power Electronics và tiêu chuẩn công nghiệp. Mức đãi ngộ cạnh tranh theo năng lực ứng viên.",
-      "category": "job_market",
-      "tags": [
-        "job_market",
-        "Smart Grid",
-        "PLC"
-      ],
-      "relevance_score": 10,
-      "id": "6ff1f7f0f993",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/electrical-design-engineer-at-hitachi-energy-4503980552",
-      "published_at": "2026-12-19T03:02:21Z"
-    },
-    {
-      "title": "Tuyển dụng Electrical Engineer tại Aurecon",
-      "summary": "Vị trí tuyển dụng: Electrical Engineer. Công ty: Aurecon. Khu vực: Việt Nam. Kỹ năng chính bao gồm thiết kế hệ thống điện hạ thế và cao thế, SCADA, và quản lý dự án kỹ thuật. Mức đãi ngộ hấp dẫn với các phúc lợi toàn diện cho kỹ sư giàu kinh nghiệm.",
-      "category": "job_market",
-      "tags": [
-        "job_market",
-        "SCADA",
-        "Embedded"
-      ],
-      "relevance_score": 10,
-      "id": "29aa5c2f9088",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/electrical-engineer-at-aurecon-4492780718",
-      "published_at": "2026-12-19T03:02:21Z"
-    },
-    {
       "title": "Tuyển dụng AI Engineer chuyên sâu Agentic AI & LangGraph tại Astek Vietnam",
       "summary": "Astek Vietnam tuyển dụng vị trí AI Engineer với yêu cầu chuyên môn về Agentic AI và LangGraph tại khu vực Hà Nội. Vị trí này phù hợp với các kỹ sư có năng lực phát triển các hệ thống AI tự trị tiên tiến.",
       "category": "job_market",
@@ -433,23 +450,6 @@
       "source_name": "DEV Community: ai",
       "url": "https://dev.to/pranav_bharti/your-ai-agents-are-fast-your-delivery-isnt-lessons-on-making-agentic-software-delivery-work-with-3boi",
       "published_at": "2026-12-14T11:28:19Z"
-    },
-    {
-      "title": "F88 tuyển dụng chương trình IT Freshers 2027 dành cho nhân tài công nghệ",
-      "summary": "F88 khởi động chương trình tuyển dụng IT Freshers 2027 nhằm tìm kiếm và đào tạo các tài năng trẻ ngành công nghệ tại Việt Nam. Đây là cơ hội bước đệm lý tưởng cho các kỹ sư mới ra trường muốn dấn thân vào lĩnh vực fintech.",
-      "category": "job_market",
-      "tags": [
-        "Fresher",
-        "Intern IT",
-        "F88",
-        "Fintech"
-      ],
-      "relevance_score": 10,
-      "id": "25cd7f4f8fc8",
-      "domain": "IT & AI",
-      "source_name": "ITviec / Google News",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQLVpfRFg3eG9lNGZjejMwVG81YzF1Nk9sYjRWaEJ0UkVUMlpQdnEzN2pEWFJhSXdrR0N5N3J4SldyY1NpMGx0bHN6aGgySFIzVWhlR2NZTF9QbnRrLXZFZWdxb1E3YmxYWExlckpVLVRXUnZaYkV0TkNWTU96UlF0NmQzSVA2OV9PV1BJNnpKRktCVm4yMnRMeTBTU0F2U3FyQW52U2pBYnlCS0RDSnVFak1GTE8?oc=5",
-      "published_at": "2026-12-14T08:46:32Z"
     },
     {
       "title": "Bí mật tương lai: Vượt qua thiết kế phẳng để đến với trải nghiệm tương tác",
