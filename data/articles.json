@@ -1,8 +1,58 @@
 {
-  "updated_at": "2027-01-01T04:36:48Z",
+  "updated_at": "2027-01-02T04:00:28Z",
   "total_articles": 30,
-  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (19 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Smart Grid, Power Electronics, AI Agent, API, Python; tiêu điểm là \"Tuyển dụng Kỹ sư Điện - Năng lượng Tái tạo tại TTVN GROUP\".",
+  "market_pulse_note": "Tổng hợp 30 tín hiệu mới (16 tin thị trường việc làm) trên 6 lĩnh vực xoay quanh Job Market, Electrical Design, Hitachi Energy, AI Agent, NVIDIA; tiêu điểm là \"Tuyển dụng Electrical Design Engineer tại Hitachi Energy\".",
   "articles": [
+    {
+      "title": "Tuyển dụng Electrical Design Engineer tại Hitachi Energy",
+      "summary": "Vị trí tuyển dụng Kỹ sư Thiết kế Điện tại Hitachi Energy, khu vực Thành phố Bắc Ninh, Việt Nam. Yêu cầu kỹ năng thiết kế chuyên sâu ngành điện và hiểu biết về hệ thống lưới điện công nghiệp.",
+      "category": "job_market",
+      "tags": [
+        "Job Market",
+        "Electrical Design",
+        "Hitachi Energy"
+      ],
+      "relevance_score": 10,
+      "id": "6ff1f7f0f993",
+      "domain": "Điện",
+      "source_name": "LinkedIn Jobs",
+      "url": "https://vn.linkedin.com/jobs/view/electrical-design-engineer-at-hitachi-energy-4503980552",
+      "published_at": "2027-01-02T04:00:02Z"
+    },
+    {
+      "title": "Đánh giá hệ thống AI Court qua thực nghiệm với các mô hình ngôn ngữ lớn",
+      "summary": "Nghiên cứu thử nghiệm hệ thống AI đa tác nhân (multi-agent) bao gồm NVIDIA Nemotron và Qwen trong môi trường RagLeap AI Court với 10 trường hợp giả lập. Thử nghiệm này đánh giá khả năng phân tích bằng chứng và độ chính xác tính toán của các Agent AI tiên tiến.",
+      "category": "tech_innovation",
+      "tags": [
+        "AI Agent",
+        "NVIDIA",
+        "Qwen",
+        "RagLeap"
+      ],
+      "relevance_score": 10,
+      "id": "5bc9cc356e95",
+      "domain": "IT & AI",
+      "source_name": "DEV Community: ai",
+      "url": "https://dev.to/ragleap/testing-ai-court-with-real-models-10-cases-3-closures-7-open-questions-394j",
+      "published_at": "2027-01-02T03:57:19Z"
+    },
+    {
+      "title": "Vượt qua định luật Moore: Định hình chiến lược 5 năm tới của TSMC",
+      "summary": "Ngành công nghiệp bán dẫn đang chuyển dịch sang kiến trúc dị thể khi việc thu nhỏ bóng bán dẫn truyền thống chạm giới hạn vật lý. Bài viết phân tích cách TSMC duy trì vị thế thống trị chiến lược trong bối cảnh định luật Moore chững lại.",
+      "category": "industry_trend",
+      "tags": [
+        "TSMC",
+        "Semiconductor",
+        "Moore's Law",
+        "ASIC"
+      ],
+      "relevance_score": 10,
+      "id": "8e646edb10ab",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/tsmc/378103-beyond-moores-law-mapping-the-next-five-years-of-chips-and-tsmcs-strategic-dominance",
+      "published_at": "2027-01-01T14:00:28Z"
+    },
     {
       "title": "Tuyển dụng Kỹ sư Điện - Năng lượng Tái tạo tại TTVN GROUP",
       "summary": "Vị trí tuyển dụng Kỹ sư Điện thuộc lĩnh vực Năng lượng Tái tạo làm việc tại TTVN GROUP khu vực Hà Nội, Việt Nam. Công việc đòi hỏi chuyên môn kỹ thuật về ngành điện và năng lượng xanh với các quyền lợi hấp dẫn theo chính sách công ty.",
@@ -51,6 +101,37 @@
       "source_name": "Simple Flying",
       "url": "https://simpleflying.com/rolls-royce-engine-fix-saves-airlines-year",
       "published_at": "2027-01-01T03:00:31Z"
+    },
+    {
+      "title": "Công nghệ gấp logic ba chiều của Huawei vượt qua định luật Moore",
+      "summary": "Huawei giới thiệu công nghệ tích hợp bán dẫn ba chiều LogicFolding nhằm vượt qua các giới hạn thu nhỏ phẳng truyền thống. Kỹ thuật này giúp tăng mật độ tích hợp thông qua cấu trúc xếp chồng dọc mà không chỉ phụ thuộc vào thu nhỏ transistor.",
+      "category": "tech_innovation",
+      "tags": [
+        "Semiconductor",
+        "ASIC"
+      ],
+      "relevance_score": 10,
+      "id": "5d51fdc51ef0",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/semiconductor-manufacturers/378027-beyond-moores-law-huaweis-three-dimensional-logicfolding-technology",
+      "published_at": "2026-12-31T18:00:24Z"
+    },
+    {
+      "title": "Không gian thiết kế lớn và tầm quan trọng của công cụ EDA",
+      "summary": "Synopsys kết hợp mô phỏng dựa trên vật lý, khám phá bằng AI và quy trình thông minh trong TCAD Sentaurus II. Thiết kế vi mạch hiện đại đòi hỏi các kỹ sư không chỉ tối ưu hiệu năng điện mà còn phải quản lý đóng gói tiên tiến.",
+      "category": "tech_innovation",
+      "tags": [
+        "EDA",
+        "Semiconductor",
+        "RTL"
+      ],
+      "relevance_score": 10,
+      "id": "63a1eff81fc1",
+      "domain": "Vi mạch",
+      "source_name": "SemiWiki",
+      "url": "https://semiwiki.com/artificial-intelligence/378078-a-bigger-design-space-is-only-as-valuable-as-your-ability-to-explore-it",
+      "published_at": "2026-12-31T14:00:30Z"
     },
     {
       "title": "Chuyên gia Hệ thống Điện Hàng không tại Viettel Aerospace Institute - VTX",
@@ -169,37 +250,6 @@
       "published_at": "2026-12-29T14:27:48Z"
     },
     {
-      "title": "Phỏng vấn CEO Vincent Markus của hãng Menta",
-      "summary": "Vincent Markus chia sẻ về công nghệ FPGA nhúng và xu hướng phát triển kiến trúc bán dẫn lập trình được. Bài phỏng vấn mang lại góc nhìn chiến lược về thị trường vi mạch có thể lập trình.",
-      "category": "industry_trend",
-      "tags": [
-        "FPGA",
-        "Semiconductor",
-        "ASIC"
-      ],
-      "relevance_score": 10,
-      "id": "12ff51029ada",
-      "domain": "Vi mạch",
-      "source_name": "SemiWiki",
-      "url": "https://semiwiki.com/efpga/menta/377570-ceo-interview-with-vincent-markus-of-menta",
-      "published_at": "2026-12-29T14:00:43Z"
-    },
-    {
-      "title": "Tuyển dụng System FP&A & Hardware Engineer tại Infineon Technologies",
-      "summary": "Vị trí tuyển dụng Kỹ sư Phần cứng kết hợp Phân tích Tài chính Hệ thống tại Infineon Technologies, Thành phố Hồ Chí Minh, Việt Nam. Công việc yêu cầu kỹ năng chuyên môn vững vàng trong ngành vi mạch với mức đãi ngộ cạnh tranh theo tiêu chuẩn tập đoàn bán dẫn toàn cầu.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "Semiconductor"
-      ],
-      "relevance_score": 10,
-      "id": "c4dfa360cab0",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/system-fp-a-hardware-engineer-senior-engineer-at-infineon-technologies-4459303122",
-      "published_at": "2026-12-29T05:15:39Z"
-    },
-    {
       "title": "Tuyển dụng Lead Electrical Engineer - Transformer tại GE Vernova Hải Phòng",
       "summary": "Vị trí tuyển dụng Lead Electrical Engineer - Transformer tại GE Vernova, khu vực Tiền Hải, Thái Bình và Hải Phòng. Yêu cầu kỹ năng chuyên môn sâu về thiết kế và vận hành máy biến áp lực. Đãi ngộ cạnh tranh phù hợp với kỹ sư điện kỳ cựu.",
       "category": "job_market",
@@ -231,23 +281,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/electrical-engineer-%E2%80%93-renewable-energy-at-ptsc-4505223954",
       "published_at": "2026-12-26T03:46:59Z"
-    },
-    {
-      "title": "Tuyển dụng kỹ sư thiết kế FPGA tại Viettel High Tech",
-      "summary": "Vị trí tuyển dụng: Kỹ sư thiết kế FPGA. Công ty: Viettel High Tech. Khu vực: Hà Nội. Kỹ năng chính bao gồm thiết kế RTL, Verilog và xử lý tín hiệu số. Lĩnh vực: Vi mạch bán dẫn với cơ hội phát triển sự nghiệp hấp dẫn.",
-      "category": "job_market",
-      "tags": [
-        "FPGA",
-        "RTL",
-        "Verilog",
-        "job_market"
-      ],
-      "relevance_score": 10,
-      "id": "d27049ab3127",
-      "domain": "Vi mạch",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/fpga-design-engineer-at-viettel-high-tech-4500937571",
-      "published_at": "2026-12-26T03:46:56Z"
     },
     {
       "title": "Hiệu suất cất hạ cánh đường băng ngắn ấn tượng của máy bay thân rộng Airbus A350",
@@ -315,6 +348,22 @@
       "source_name": "ITviec / Google News",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaFNtOVFnZUZzcVRtMDN2M1ZRNk5fMzBVcjhuQlcxaExKSS1ESjg5aWhHRFQyOVZqWW1VbzZMdXlMcDU4amZ0WnVDWWZoYTBxN1VIT19VRGtfLUJXV3V1bUNITzRfSlkwanlLbW11ZHdUelVBSmlhQnVEaWdnVGcwRkVLUFNnaWd4?oc=5",
       "published_at": "2026-12-23T01:53:00Z"
+    },
+    {
+      "title": "Thiết kế hệ thống gợi ý tích hợp Trí tuệ Nhân tạo cho người dùng",
+      "summary": "Bài viết giới thiệu phương pháp luận gồm năm câu hỏi chẩn đoán hỗ trợ chuyên gia UX xây dựng giao diện gợi ý AI. Thiết kế hệ thống tương tác này giúp người dùng dễ dàng kiểm soát và đưa ra quyết định thông minh.",
+      "category": "tech_innovation",
+      "tags": [
+        "UI/UX",
+        "Design System",
+        "AI"
+      ],
+      "relevance_score": 10,
+      "id": "3ebfea09eb99",
+      "domain": "Thiết kế đồ họa",
+      "source_name": "Articles on Smashing Magazine — For Web Designers And De",
+      "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own",
+      "published_at": "2026-12-22T13:00:00Z"
     },
     {
       "title": "Kỹ sư cơ khí – Thiết kế Robot tại Phenikaa-X",
@@ -401,23 +450,6 @@
       "published_at": "2026-12-20T02:47:37Z"
     },
     {
-      "title": "Tuyển dụng R&D Expert Professional tại Hitachi Energy Bắc Ninh",
-      "summary": "Vị trí tuyển dụng Chuyên gia R&D về hành vi điện từ và ngắn mạch cho máy biến áp phân phối ngâm dầu DTR tại Hitachi Energy, khu vực Bắc Ninh, Việt Nam. Yêu cầu chuyên môn cao về thiết kế máy biến áp lực và kỹ năng mô phỏng điện từ nâng cao.",
-      "category": "job_market",
-      "tags": [
-        "PLC",
-        "SCADA",
-        "Transformer",
-        "Hitachi Energy"
-      ],
-      "relevance_score": 10,
-      "id": "e291a2867b4c",
-      "domain": "Điện",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/r-d-expert-professional-%E2%80%93-electromagnetic-short-circuit-behavior-for-dtr-liquid-filled-distribution-transformers-at-hitachi-energy-4433339751",
-      "published_at": "2026-12-20T02:47:34Z"
-    },
-    {
       "title": "Tuyển dụng AI Engineer chuyên sâu Agentic AI & LangGraph tại Astek Vietnam",
       "summary": "Astek Vietnam tuyển dụng vị trí AI Engineer với yêu cầu chuyên môn về Agentic AI và LangGraph tại khu vực Hà Nội. Vị trí này phù hợp với các kỹ sư có năng lực phát triển các hệ thống AI tự trị tiên tiến.",
       "category": "job_market",
@@ -433,23 +465,6 @@
       "source_name": "LinkedIn Jobs",
       "url": "https://vn.linkedin.com/jobs/view/ai-engineer-agentic-ai-langgraph-at-astek-vietnam-4500388988",
       "published_at": "2026-12-17T03:52:28Z"
-    },
-    {
-      "title": "Tối ưu hóa quy trình phân phối phần mềm khi kết hợp AI Agent với Jira",
-      "summary": "Dù AI Agent có khả năng tạo mã nguồn chỉ trong vài phút, tốc độ bàn giao sản phẩm thực tế vẫn bị chậm lại do các khâu quy trình. Bài viết phân tích cách tích hợp AI agent vào hệ thống quản lý Jira để tối ưu hóa toàn bộ vòng đời phát triển phần mềm.",
-      "category": "tech_innovation",
-      "tags": [
-        "AI Agent",
-        "Jira",
-        "Software Delivery",
-        "Automation"
-      ],
-      "relevance_score": 10,
-      "id": "5beb0b93c0e6",
-      "domain": "IT & AI",
-      "source_name": "DEV Community: ai",
-      "url": "https://dev.to/pranav_bharti/your-ai-agents-are-fast-your-delivery-isnt-lessons-on-making-agentic-software-delivery-work-with-3boi",
-      "published_at": "2026-12-14T11:28:19Z"
     },
     {
       "title": "Bí mật tương lai: Vượt qua thiết kế phẳng để đến với trải nghiệm tương tác",
@@ -483,22 +498,6 @@
       "source_name": "Articles on Smashing Magazine — For Web Designers And De",
       "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release",
       "published_at": "2026-12-09T11:00:00Z"
-    },
-    {
-      "title": "Tuyển dụng UI/UX Designer cấp độ Middle tại Golden Owl Digital",
-      "summary": "Vị trí tuyển dụng UI/UX Designer (Middle Level) tại công ty Golden Owl Digital, khu vực Thành phố Hồ Chí Minh, Việt Nam. Yêu cầu kỹ năng chuyên sâu về UI/UX, Figma và tư duy thiết kế hệ thống sản phẩm số.",
-      "category": "job_market",
-      "tags": [
-        "UI/UX",
-        "job_market",
-        "Figma"
-      ],
-      "relevance_score": 10,
-      "id": "ed934f1f15a9",
-      "domain": "Thiết kế đồ họa",
-      "source_name": "LinkedIn Jobs",
-      "url": "https://vn.linkedin.com/jobs/view/ui-ux-designer-middle-level-at-golden-owl-digital-4498081830",
-      "published_at": "2026-12-09T08:31:26Z"
     }
   ]
 }
